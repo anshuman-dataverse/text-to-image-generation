@@ -55,21 +55,29 @@ def build_pipeline(cfg: dict, scheduler: str):
 
 @torch.no_grad()
 def generate_seeded(pipe, prompts: list[str], seeds: list[int], steps: int, guidance: float,
-                    height: int = 512, width: int = 512) -> list[Image.Image]:
+                    height: int = 512, width: int = 512, embed_fn=None) -> list[Image.Image]:
     """One image per (prompt, seed). guidance <= 1 turns classifier-free guidance off (diffusers),
-    i.e. w = 1 is the purely conditional model."""
+    i.e. w = 1 is the purely conditional model. `embed_fn(texts) -> (B, 77, D)` replaces the
+    pipeline's own CLIP encoding; the unconditional branch then uses embed_fn("")."""
     gens = [torch.Generator(device="cpu").manual_seed(int(s)) for s in seeds]
-    return pipe(prompt=prompts, num_inference_steps=steps, guidance_scale=guidance, generator=gens,
-                height=height, width=width).images
+    kw = dict(num_inference_steps=steps, guidance_scale=guidance, generator=gens, height=height, width=width)
+    if embed_fn is None:
+        kw["prompt"] = prompts
+    else:
+        kw["prompt_embeds"] = embed_fn(prompts)
+        if guidance > 1:
+            kw["negative_prompt_embeds"] = embed_fn([""] * len(prompts))
+    return pipe(**kw).images
 
 
-def run_jobs(pipe, jobs: list[dict], steps: int, guidance: float, cfg: dict, desc: str) -> dict:
+def run_jobs(pipe, jobs: list[dict], steps: int, guidance: float, cfg: dict, desc: str,
+             embed_fn=None) -> dict:
     """Generate every job {'path', 'prompt', 'seed'} whose image is not on disk yet (so a
     disconnected Colab session resumes). Returns timing for the images made in this call."""
     dc = cfg["diffusion"]
     todo = [j for j in jobs if not Path(j["path"]).exists()]
     if todo:  # warm-up so timing excludes CUDA kernel compilation
-        generate_seeded(pipe, [todo[0]["prompt"]], [0], 2, guidance, dc["height"], dc["width"])
+        generate_seeded(pipe, [todo[0]["prompt"]], [0], 2, guidance, dc["height"], dc["width"], embed_fn)
     bs, made, secs = dc["batch_size"], 0, 0.0
     for i in tqdm(range(0, len(todo), bs), desc=desc, disable=not todo):
         b = todo[i:i + bs]
@@ -77,7 +85,7 @@ def run_jobs(pipe, jobs: list[dict], steps: int, guidance: float, cfg: dict, des
             torch.cuda.synchronize()
         t0 = time.time()
         imgs = generate_seeded(pipe, [j["prompt"] for j in b], [j["seed"] for j in b], steps,
-                               guidance, dc["height"], dc["width"])
+                               guidance, dc["height"], dc["width"], embed_fn)
         if pipe.device.type == "cuda":
             torch.cuda.synchronize()
         secs += time.time() - t0

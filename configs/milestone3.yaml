@@ -1,0 +1,68 @@
+# Milestone 3 settings: evaluation. Paths are relative to the repository root.
+prompts:
+  manifest: outputs/milestone1/results/pairs_manifest.csv   # 5,000 COCO val2017 image-caption pairs
+  seed: 42          # same shuffle as Milestone 2, so caption i (and its seed i) is the same prompt
+
+reference:
+  images: data/processed/images   # 512x512 COCO photos from scripts/milestone1/01_prepare_data.py
+  eval_pool: 1000   # shuffle positions 0..999 are the prompts; their photos are the "real" row
+  # positions 1000..4999 (4,000 photos) are the FID/KID reference set, disjoint from every prompt
+
+diffusion:
+  model_id: stable-diffusion-v1-5/stable-diffusion-v1-5
+  scheduler: dpmpp   # DPM-Solver++: matched its 50-step image closely at 25 steps in Milestone 2
+  steps: 20
+  guidance: 7.5
+  height: 512
+  width: 512
+  batch_size: 4
+  attention_slicing: false
+
+outputs: outputs/milestone3/images   # generated images and feature caches (on Colab a link to Drive)
+
+metrics:
+  inception_batch: 50
+  is_splits: 10
+  kid_subset_size: 100
+  kid_subsets: 100
+  clip_model: openai/clip-vit-large-patch14
+  clip_batch: 32
+  detector: google/owlv2-base-patch16-ensemble   # open-vocabulary detector for object presence
+  detector_batch: 8
+  det_threshold: 0.15         # chosen on real photos only (01_real_reference.py, Figure 1 of the report)
+  det_thresholds: [0.1, 0.15, 0.2, 0.3]
+
+# Experiment 1: SD v1.5 at the default settings on 1,000 captions
+main:
+  n_prompts: 1000
+  report_n: [300, 500, 1000]   # FID depends on the sample size, so every set is also scored at these sizes
+
+# Experiment 2: classifier-free guidance scale (w = 7.5 reuses the Experiment 1 images)
+guidance:
+  n_prompts: 500
+  scales: [1, 2, 3, 5, 7.5, 10]
+
+# Experiment 3: BERT -> CLIP adapter used by the bert_adapter variant
+adapter:
+  bert_model: google-bert/bert-base-uncased
+  captions: data/processed/captions.jsonl   # all 25,000 cleaned captions; prompt images are excluded
+  val_images: 200
+  layers: 4
+  heads: 8
+  epochs: 15
+  batch_size: 128
+  lr: 3.0e-4
+  weight_decay: 0.01
+
+# Experiment 4: text embedding fed to the SD v1.5 U-Net ("clip" reuses Experiment 1)
+embedding:
+  n_prompts: 300
+  variants: [clip, clip_penultimate, clip_pooled, bert_raw, bert_adapter]
+
+# Experiment 5: other pre-trained text-to-image models with the same sampler, steps and guidance
+models:
+  n_prompts: 500
+  ids:
+    sd14: CompVis/stable-diffusion-v1-4
+    sd15: stable-diffusion-v1-5/stable-diffusion-v1-5
+    sd21: sd2-community/stable-diffusion-2-1-base   # mirror of stabilityai/stable-diffusion-2-1-base

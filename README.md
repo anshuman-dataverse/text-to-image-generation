@@ -17,8 +17,8 @@ Text-to-image generation with a Transformer text encoder (CLIP ViT-L/14) and a l
 | Milestone | Task | Status | Documents |
 |---|---|---|---|
 | 1 | Dataset, text-to-embedding pipeline, first samples | Done | [Report (PDF)](docs/milestone1/Milestone1_Report.pdf), [Report (Markdown)](docs/milestone1/Milestone1_Report.md), [One-page proposal](docs/milestone1/Milestone1_Proposal.pdf), [Submission (proposal + report)](docs/milestone1/Milestone1_Submission.pdf) |
-| 2 | Baseline generation, guidance, scheduler and noise-schedule tuning | Code ready, Colab run pending | |
-| 3 | FID / IS / CLIP evaluation, sensitivity analysis | Planned | |
+| 2 | Baseline generation, guidance, scheduler and noise-schedule tuning | Done | [Report (PDF)](docs/milestone2/Milestone2_Report.pdf), [Report (Markdown)](docs/milestone2/Milestone2_Report.md) |
+| 3 | FID / KID / IS / CLIP / object-recall evaluation, guidance and embedding sensitivity, model comparison | Code ready, Colab run pending | [Draft report (Markdown)](docs/milestone3/Milestone3_Report.md) |
 | 4 | Final report, gallery, presentation (Dec 13) | Planned | |
 
 ## Repository structure
@@ -26,31 +26,44 @@ Text-to-image generation with a Transformer text encoder (CLIP ViT-L/14) and a l
 ```
 ├── configs/                  settings for each milestone
 │   ├── milestone1.yaml       data, text encoder and diffusion settings
-│   └── milestone2.yaml       experiment settings (prompts, guidance scales, schedulers, steps)
+│   ├── milestone2.yaml       experiment settings (prompts, guidance scales, schedulers, steps)
+│   └── milestone3.yaml       evaluation settings (metrics, detector, guidance, embeddings, models)
 ├── docs/
 │   ├── milestone1/           proposal and report (.md and .pdf), combined submission PDF
+│   ├── milestone2/           report (.md and .pdf)
+│   ├── milestone3/           draft report: methods and results (.md)
 │   └── build/                build_pdfs.sh and the PDF styles
 ├── notebooks/
 │   ├── milestone1_colab.ipynb   Milestone 1 on Google Colab, with the outputs of our run
-│   └── milestone2_colab.ipynb   Milestone 2 experiments on Google Colab
+│   ├── milestone2_colab.ipynb   Milestone 2 experiments on Google Colab
+│   └── milestone3_colab.ipynb   Milestone 3 evaluation notebook
 ├── outputs/
 │   ├── milestone1/
 │   │   ├── results/          dataset_stats.json, pairs_manifest.csv, subset_checks.json,
 │   │   │                     embedding_checks.json, conditioning_check*.json, samples/
 │   │   ├── figures/          figures used in the report
 │   │   └── logs/             console log of each script, with the git commit it ran
-│   └── milestone2/           same layout (generated images stay on Google Drive)
+│   ├── milestone2/           same layout (generated images stay on Google Drive)
+│   └── milestone3/           same layout
 ├── scripts/
 │   ├── milestone1/
 │   │   ├── 01_prepare_data.py      download COCO val2017, clean, build the pair subset, resize
 │   │   ├── 02_encode_captions.py   cache CLIP (or BERT) embeddings for every caption
 │   │   ├── 03_embedding_checks.py  caption similarity and text-to-image retrieval
 │   │   └── 04_sample_prompts.py    5 prompt-to-image samples and the conditioning check
-│   └── milestone2/
-│       ├── 01_baseline.py          baseline over COCO captions with CLIP score
-│       ├── 02_guidance_sweep.py    classifier-free guidance scale sweep
-│       ├── 03_scheduler_sweep.py   scheduler x sampling steps sweep
-│       └── 04_noise_schedule.py    noise schedule shape (timestep / sigma spacing) sweep
+│   ├── milestone2/
+│   │   ├── 01_baseline.py          baseline over COCO captions with CLIP score
+│   │   ├── 02_guidance_sweep.py    classifier-free guidance scale sweep
+│   │   ├── 03_scheduler_sweep.py   scheduler x sampling steps sweep
+│   │   └── 04_noise_schedule.py    noise schedule shape (timestep / sigma spacing) sweep
+│   └── milestone3/
+│       ├── 01_real_reference.py       real COCO photos: FID/KID reference, real-photo row, detector check
+│       ├── 02_main_eval.py            SD v1.5 on 1,000 captions: FID, KID, IS, CLIP, object recall
+│       ├── 03_guidance_sensitivity.py guidance scale sweep with all metrics
+│       ├── 04_train_bert_adapter.py   trains the BERT -> CLIP embedding adapter
+│       ├── 05_embedding_choice.py     text embedding given to the U-Net (CLIP / BERT variants)
+│       ├── 06_model_comparison.py     SD v1.4, v1.5 and v2.1-base
+│       └── 07_summary_tables.py       tables of all configurations, overview figure
 ├── src/t2i/                  shared code
 │   ├── config.py             paths and config loading
 │   ├── data.py               COCO download, caption cleaning, preprocessing, pair checks
@@ -58,7 +71,10 @@ Text-to-image generation with a Transformer text encoder (CLIP ViT-L/14) and a l
 │   ├── generate.py           Stable Diffusion pipeline, schedulers, image grids
 │   ├── plots.py              Milestone 1 figures
 │   ├── experiments.py        Milestone 2 helpers: seeded generation, CLIP score
-│   └── experiment_plots.py   Milestone 2 figures
+│   ├── experiment_plots.py   Milestone 2 figures
+│   ├── evaluation.py         Milestone 3: cached Inception/CLIP/detector features, FID, KID, IS, object recall
+│   ├── text_variants.py      Milestone 3: text-embedding variants and the BERT -> CLIP adapter
+│   └── eval_plots.py         Milestone 3 figures
 ├── data/                     COCO download and processed images (git-ignored, created by script 01)
 └── requirements.txt
 ```
@@ -152,3 +168,24 @@ Four experiments on COCO captions from the Milestone 1 pair manifest. Prompt *i*
 **Report:** [`docs/milestone2/Milestone2_Report.pdf`](docs/milestone2/Milestone2_Report.pdf). The executed run with all outputs is [`notebooks/milestone2_colab_executed.ipynb`](notebooks/milestone2_colab_executed.ipynb).
 
 Locally: `python scripts/milestone2/01_baseline.py` (and 02, 03, 04). `--n` sets the number of prompts and `--score-only` re-scores existing images without a GPU run. Settings are in `configs/milestone2.yaml`.
+
+---
+
+## Milestone 3: evaluation and sensitivity analysis
+
+Every image is scored with FID and KID (Inception-v3, against 4,000 COCO photos that are never prompts), Inception Score, CLIP score, and object recall: the share of the COCO objects named in the caption that an open-vocabulary detector (OWLv2) finds in the image. The real photos of the prompt captions are scored the same way at the same sample size, which gives the best reachable FID at that size. Defaults: SD v1.5, DPM-Solver++, 20 steps, w = 7.5; caption *i* uses seed *i* as in Milestone 2.
+
+| Exp. | Script | Varies | Captions | New images |
+|---|---|---|---|---|
+| 0 | `01_real_reference.py` | real photos only (reference set, detector check, FID cross-check with torchmetrics) | 1,000 + 4,000 | 0 |
+| 1 | `02_main_eval.py` | nothing: SD v1.5 defaults | 1,000 | 1,000 |
+| 2 | `03_guidance_sensitivity.py` | w ∈ {1, 2, 3, 5, 7.5, 10} | 500 | 2,500 |
+| 3 | `04_train_bert_adapter.py`, `05_embedding_choice.py` | CLIP last / penultimate layer, CLIP sentence vector only, BERT raw, BERT + trained adapter | 300 | 1,200 |
+| 4 | `06_model_comparison.py` | SD v1.4, SD v1.5, SD v2.1-base | 500 | 1,000 |
+
+**Run:** open [`notebooks/milestone3_colab.ipynb`](notebooks/milestone3_colab.ipynb) in Colab with a T4 GPU and *Run all* (about 5 GPU hours for 5,700 images; it resumes after a disconnect). Images, feature caches and the adapter go to `MyDrive/IE7615_Project2/milestone3_outputs`; results, figures and logs are zipped to `MyDrive/IE7615_Project2/milestone3_outputs.zip`.
+
+**Report (draft, methods and results):** [`docs/milestone3/Milestone3_Report.md`](docs/milestone3/Milestone3_Report.md).
+
+Locally: `python scripts/milestone3/02_main_eval.py` (and the others). `--n` sets the number of captions and `--score-only` re-scores existing images. Settings are in `configs/milestone3.yaml`; `M3_CONFIG=<file>` points the scripts at another config for quick tests.
+

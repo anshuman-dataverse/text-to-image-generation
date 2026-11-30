@@ -10,4 +10,6 @@ pyyaml
 tqdm
 matplotlib
 # Milestone 3 (evaluation)
-torchmetrics[image]>=1.4
+torchmetrics[image]>=1.4   # FID, KID and IS (Inception-v3 from torch-fidelity)
+torch-fidelity
+scipy
