@@ -21,3 +21,5 @@ checkpoints/
 .env
 *.token
 .huggingface/
+# live demo images (notebooks/demo_live_prompts.ipynb)
+outputs/demo

@@ -36,7 +36,8 @@ Text-to-image generation with a Transformer text encoder (CLIP ViT-L/14) and a l
 ├── notebooks/
 │   ├── milestone1_colab.ipynb   Milestone 1 on Google Colab, with the outputs of our run
 │   ├── milestone2_colab.ipynb   Milestone 2 experiments on Google Colab
-│   └── milestone3_colab.ipynb   Milestone 3 evaluation notebook
+│   ├── milestone3_colab.ipynb   Milestone 3 evaluation notebook
+│   └── demo_live_prompts.ipynb  live demo: any prompt, scored with CLIP score and detected objects
 ├── outputs/
 │   ├── milestone1/
 │   │   ├── results/          dataset_stats.json, pairs_manifest.csv, subset_checks.json,
@@ -63,7 +64,7 @@ Text-to-image generation with a Transformer text encoder (CLIP ViT-L/14) and a l
 │       ├── 04_train_bert_adapter.py   trains the BERT -> CLIP embedding adapter
 │       ├── 05_embedding_choice.py     text embedding given to the U-Net (CLIP / BERT variants)
 │       ├── 06_model_comparison.py     SD v1.4, v1.5 and v2.1-base
-│       └── 07_summary_tables.py       tables of all configurations, overview figure
+│       └── 07_summary_tables.py       tables of all configurations, overview figure, FID sample-size check
 ├── src/t2i/                  shared code
 │   ├── config.py             paths and config loading
 │   ├── data.py               COCO download, caption cleaning, preprocessing, pair checks
@@ -74,6 +75,7 @@ Text-to-image generation with a Transformer text encoder (CLIP ViT-L/14) and a l
 │   ├── experiment_plots.py   Milestone 2 figures
 │   ├── evaluation.py         Milestone 3: cached Inception/CLIP/detector features, FID, KID, IS, object recall
 │   ├── text_variants.py      Milestone 3: text-embedding variants and the BERT -> CLIP adapter
+│   ├── sample_size.py        Milestone 3: FID and KID against the number of images, FID extrapolated to n → ∞
 │   └── eval_plots.py         Milestone 3 figures
 ├── data/                     COCO download and processed images (git-ignored, created by script 01)
 └── requirements.txt
@@ -184,6 +186,10 @@ Every image is scored with FID and KID (Inception-v3, against 4,000 COCO photos 
 | 4 | `06_model_comparison.py` | SD v1.4, SD v1.5, SD v2.1-base | 500 | 1,000 |
 
 **Run:** open [`notebooks/milestone3_colab.ipynb`](notebooks/milestone3_colab.ipynb) in Colab with a T4 GPU and *Run all* (about 5 GPU hours for 5,700 images; it resumes after a disconnect). Images, feature caches and the adapter go to `MyDrive/IE7615_Project2/milestone3_outputs`; results, figures and logs are zipped to `MyDrive/IE7615_Project2/milestone3_outputs.zip`.
+
+**Sample sizes:** 5,700 generated images (300 to 1,000 per configuration) and 5,000 real COCO photos (4,000 as the FID/KID reference set, 1,000 as the real-photo row). Why this is enough for comparing settings, though not for matching published FID-30k values, is checked from the cached features in `src/t2i/sample_size.py` (FID and KID at n = 100 to 1,000, FID extrapolated to infinite n, ranking stability) and explained in Section 2.3 of the report.
+
+**Live demo:** [`notebooks/demo_live_prompts.ipynb`](notebooks/demo_live_prompts.ipynb) generates images for any prompt, with the CLIP score and the detected COCO objects of each image, and compares guidance scales, models and text embeddings on the same prompt. SD's safety checker is on in this notebook.
 
 **Report (draft, methods and results):** [`docs/milestone3/Milestone3_Report.md`](docs/milestone3/Milestone3_Report.md).
 

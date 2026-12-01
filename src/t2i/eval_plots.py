@@ -183,3 +183,29 @@ def clip_vs_objects(rows: list[dict], out: Path):
     ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
     _save(fig, out)
+
+
+def sample_size(res: dict, out: Path):
+    """FID and KID against the number of images, real photos and SD v1.5, with the 1/n fit."""
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.8))
+    for key, label, color in (("real", "real COCO photos", GREEN), ("generated", "SD v1.5 (w = 7.5)", BLUE)):
+        c = res["curves"][key]
+        n = np.array([p["n"] for p in c])
+        axes[0].errorbar(n, [p["fid"] for p in c], yerr=[p["fid_std"] for p in c], marker="o", capsize=3,
+                         color=color, label=label)
+        fit = res["extrapolated"].get(key)
+        if fit:
+            xs = np.linspace(n.min(), n.max() * 3, 200)
+            axes[0].plot(xs, fit["fid_inf"] + fit["slope"] / xs, ls="--", lw=1, color=color)
+            axes[0].axhline(fit["fid_inf"], ls=":", lw=1, color=color)
+            axes[0].annotate(f"FID∞ ≈ {fit['fid_inf']:.1f}", (xs[-1], fit["fid_inf"]), fontsize=8, color=color,
+                             ha="right", va="bottom")
+        axes[1].errorbar(n, [p["kid_x1000"] for p in c], yerr=[p["kid_x1000_std"] for p in c], marker="o",
+                         capsize=3, color=color, label=label)
+    axes[0].set(xlabel="number of images n", ylabel="FID ↓", title="FID falls with n (dashed: FID∞ + a/n fit)")
+    axes[1].set(xlabel="number of images n", ylabel="KID ×1000 ↓", title="KID does not depend on n")
+    for ax in axes:
+        ax.grid(alpha=0.3)
+        ax.legend(fontsize=8)
+    fig.tight_layout()
+    _save(fig, out)

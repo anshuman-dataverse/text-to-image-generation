@@ -13,7 +13,7 @@ Submitted December 4, 2026
 | Rohan Prakash Krishna Prakash | 002317798 |
 | Sree Ramya Pasala | 002301508 |
 
-GitHub repository: <https://github.com/anshuman-dataverse/text-to-image-generation>. The Milestone 3 scripts are in `scripts/milestone3/`, the evaluation code in `src/t2i/evaluation.py`, `src/t2i/text_variants.py` and `src/t2i/eval_plots.py`, the settings in `configs/milestone3.yaml`, and the results, figures and logs in `outputs/milestone3/`. File names such as `results/guidance_summary.json` are relative to that folder. The evaluation notebook is [notebooks/milestone3_colab.ipynb](../../notebooks/milestone3_colab.ipynb).
+GitHub repository: <https://github.com/anshuman-dataverse/text-to-image-generation>. The Milestone 3 scripts are in `scripts/milestone3/`, the evaluation code in `src/t2i/evaluation.py`, `src/t2i/text_variants.py` and `src/t2i/eval_plots.py`, the settings in `configs/milestone3.yaml`, and the results, figures and logs in `outputs/milestone3/`. File names such as `results/guidance_summary.json` are relative to that folder. **Evaluation notebook:** <https://github.com/anshuman-dataverse/text-to-image-generation/blob/main/notebooks/milestone3_colab.ipynb> (it runs every script and shows every table and figure of this report).
 
 > **Draft status.** The Methods section is complete. Results marked TBD are filled in from the Colab run (`results/*.json`, `results/metrics_table.md`).
 
@@ -44,7 +44,28 @@ The 5,000 COCO val2017 photos are split by the same shuffle into two disjoint pa
 
 FID is biased upward for small samples, so a set of 500 real photos already has an FID well above zero against the reference set. The real-photo row gives this floor at every sample size we use. All FID values are compared only at equal *n*, and next to the real-photo value for that *n*. Real photos are the 512×512 center crops from Milestone 1 (JPEG); generated images are PNG.
 
-### 2.3 Quantitative metrics
+### 2.3 Number of images and why it is enough
+
+| Experiment | Generated images | Real images |
+|---|---|---|
+| FID/KID reference set | | 4,000 (shuffle positions 1,000 to 4,999) |
+| 1. SD v1.5 defaults | 1,000, scored at n = 300, 500 and 1,000 | 1,000 prompt photos, scored at the same n |
+| 2. Guidance scale | 500 per scale × 6 scales (2,500 new; w = 7.5 reused) | 500 prompt photos |
+| 3. Embedding choice | 300 per variant × 5 variants (1,200 new) | 300 prompt photos |
+| 4. Model comparison | 500 per model × 3 models (1,000 new) | 500 prompt photos |
+| Total | 5,700 new images | 5,000 (all of COCO val2017) |
+
+FID is unreliable on small samples for two reasons. Its estimator is biased upward, with a bias that falls roughly as 1/n (Chong and Forsyth, 2020), and with 2,048-dimensional Inception features the covariance of fewer than 2,048 images is rank-deficient. Published results use 10,000 or 30,000 images. At about 3.3 s per image on a free Colab T4, 30,000 images for a single configuration would take about 27 GPU hours, so we cannot match that. We therefore do not compare our FID values with published ones, and we make the comparisons between our own settings reliable in five ways:
+
+1. **Reference set larger than the feature dimension.** The 4,000 reference photos are more than 2,048, so the reference covariance has full rank. It is the same set for every comparison, and it is all of COCO val2017 that is not used as a prompt.
+2. **Equal n and a real-photo floor.** FID values are compared only at the same n, and each is shown next to the FID of real photos at that n (Section 2.2). The quantity we interpret is the gap between generated and real at equal n, not the absolute value.
+3. **KID next to FID.** KID is unbiased, so its value does not depend on n, and it has a standard deviation over 100 subsets. Every conclusion we draw from FID is checked against KID.
+4. **Sample-size check** (`src/t2i/sample_size.py`, run by `07_summary_tables.py` from the cached features, Table 2 and Figure 2). For the real photos and SD v1.5 we compute FID and KID at n = 100, 200, 300, 500, 750 and 1,000, with 5 random subsets per n, and fit FID(n) = FID∞ + a/n for n ≥ 200 to extrapolate the value at infinite n. We also recompute the FID of SD v1.5 against reference sets of 1,000 to 4,000 photos.
+5. **Ranking stability.** The FID of every guidance scale is computed on the first 300 and on all 500 captions. We check that the order of the scales, and the scale with the lowest FID, are the same.
+
+We consider n enough for a comparison when the order of the settings does not change between the smaller and the full n, and when the difference between two settings is larger than the spread of FID between random subsets of the same size.
+
+### 2.4 Quantitative metrics
 
 Each image passes once through Inception-v3, CLIP ViT-L/14 and the detector. The outputs are cached per image, so any prefix of a set can be scored without recomputing.
 
@@ -58,15 +79,15 @@ Each image passes once through Inception-v3, CLIP ViT-L/14 and the detector. The
 
 All comparisons between configurations use paired differences over the same captions and seeds (mean ± 95% CI), as in Milestone 2.
 
-### 2.4 Qualitative alignment
+### 2.5 Qualitative alignment
 
-For the prompt-against-image comparison we show, for each caption, the real photo and the generated image with the caption's objects marked as found (✓) or missed (✗) by the detector and the CLIP score (Figures 2 and 3). Figure 2 shows the first eight captions that name at least two objects, with no selection. Figure 3 shows the eight multi-object captions with the lowest object recall among those whose real photo shows every object. We read each figure and describe the errors in Section 3.2.
+For the prompt-against-image comparison we show, for each caption, the real photo and the generated image with the caption's objects marked as found (✓) or missed (✗) by the detector and the CLIP score (Figures 3 and 4). Figure 3 shows the first eight captions that name at least two objects, with no selection. Figure 4 shows the eight multi-object captions with the lowest object recall among those whose real photo shows every object. We read each figure and describe the errors in Section 3.2.
 
-### 2.5 Parameter sensitivity: guidance scale
+### 2.6 Parameter sensitivity: guidance scale
 
 Experiment 2 repeats the guidance sweep of Milestone 2 at w ∈ {1, 2, 3, 5, 7.5, 10} on 500 captions with the full set of metrics. w = 1 is the conditional model without classifier-free guidance. We add w = 2 because FID is usually lowest at small guidance scales, and drop w = 15, which in Milestone 2 only added saturation.
 
-### 2.6 Parameter sensitivity: embedding choice
+### 2.7 Parameter sensitivity: embedding choice
 
 The SD v1.5 U-Net was trained to cross-attend to the 77×768 last-layer output of the CLIP ViT-L/14 text encoder. Experiment 3 keeps the U-Net, sampler, seeds and guidance fixed and changes only this embedding (`src/t2i/text_variants.py`):
 
@@ -80,11 +101,15 @@ The SD v1.5 U-Net was trained to cross-attend to the 77×768 last-layer output o
 
 The unconditional branch of guidance uses the same variant applied to the empty caption. BERT and CLIP have the same width (768) but unrelated embedding spaces, so `bert_raw` tests what happens when the embedding is out of distribution for the U-Net.
 
-**BERT-to-CLIP adapter.** A 4-layer Transformer decoder (d = 768, 8 heads, TBD M parameters) with 77 learned query vectors cross-attends to BERT's token states and is projected to CLIP's width. It is trained to predict the CLIP output of the same caption with mean squared error, after normalizing each position and dimension of the target by its mean and standard deviation. The start-token position is the same vector for every caption and is copied. BERT, CLIP and the U-Net stay frozen. The training captions are the roughly 20,000 cleaned captions of the COCO images that are not prompt images (all five captions of each of the 1,000 prompt images are excluded), with 200 images held out for validation; 15 epochs, AdamW, learning rate 3·10⁻⁴ with warm-up and cosine decay, batch 128. We report validation loss and the cosine similarity between the predicted and true CLIP embeddings.
+**BERT-to-CLIP adapter.** A 4-layer Transformer decoder (d = 768, 8 heads, 39.0M parameters) with 77 learned query vectors cross-attends to BERT's token states and is projected to CLIP's width. It is trained to predict the CLIP output of the same caption with mean squared error, after normalizing each position and dimension of the target by its mean and standard deviation. The start-token position is the same vector for every caption and is copied. BERT, CLIP and the U-Net stay frozen. The training captions are the roughly 20,000 cleaned captions of the COCO images that are not prompt images (all five captions of each of the 1,000 prompt images are excluded), with 200 images held out for validation; 15 epochs, AdamW, learning rate 3·10⁻⁴ with warm-up and cosine decay, batch 128. We report validation loss and the cosine similarity between the predicted and true CLIP embeddings.
+
+**No fine-tuning, and FID on images not used for training.** No part of Stable Diffusion is fine-tuned in this project. The adapter is the only module we train, and it is trained on caption text only: it never sees an image. The captions of the 1,000 prompt images are excluded from its training data. The 4,000 reference photos used for FID and KID are not used to train any model; the adapter sees their captions but never the photos. FID is therefore always computed against photos that played no part in training.
+
+**Why CLIP is the main text encoder.** SD v1.4 and v1.5 were trained with the CLIP ViT-L/14 text encoder, so their U-Net only understands its 77×768 output. This is why every experiment except this one uses it. We compare it with two other encoders: BERT-base, the optional comparison suggested in the brief, with and without the adapter; and the built-in encoder of another model, OpenCLIP ViT-H/14 in SD v2.1-base (Section 2.8).
 
 For every variant we also record the cosine similarity of its token embeddings to the default CLIP embedding of the same caption, a direct measure of how far the U-Net's input moves.
 
-### 2.7 Model comparison
+### 2.8 Model comparison
 
 Experiment 4 runs three pre-trained models with the same 500 captions, seeds, sampler, step count and guidance scale:
 
@@ -94,7 +119,7 @@ Experiment 4 runs three pre-trained models with the same 500 captions, seeds, sa
 | SD v1.5 | `stable-diffusion-v1-5/stable-diffusion-v1-5` | CLIP ViT-L/14 | the model used everywhere else |
 | SD v2.1-base | `sd2-community/stable-diffusion-2-1-base` (mirror of `stabilityai/stable-diffusion-2-1-base`) | OpenCLIP ViT-H/14 (1024-d) | new text encoder, U-Net trained from scratch on a filtered LAION subset |
 
-SD v2.1-base also extends the embedding experiment: it is the only model with a different text encoder that was trained together with its U-Net.
+SD v2.1-base also extends the embedding experiment: it is the only model with a different text encoder that was trained together with its U-Net. The brief asks for two models or two configurations of the same model; we compare three models here, and several configurations of SD v1.5 in Experiments 2 and 3.
 
 ## 3. Results
 
@@ -115,21 +140,45 @@ Table 1. SD v1.5 (DPM-Solver++, 20 steps, w = 7.5) against the real photos of th
 
 TBD: interpretation of the gap to the real-photo floor, how FID changes with n, and the paired comparison with the real photo of each caption.
 
+**Is the number of images enough?** Table 2 and Figure 2 give the sample-size check of Section 2.3 (`results/sample_size.json`).
+
+Table 2. Sample-size check: FID (mean ± std over 5 random subsets) and KID ×1000 at each n, FID extrapolated to n → ∞, and the FID of SD v1.5 (n = 1,000) against reference sets of different sizes.
+
+| n | FID, real | FID, SD v1.5 | FID gap | KID ×1000, real | KID ×1000, SD v1.5 |
+|---|---|---|---|---|---|
+| 100 | TBD | TBD | TBD | TBD | TBD |
+| 200 | TBD | TBD | TBD | TBD | TBD |
+| 300 | TBD | TBD | TBD | TBD | TBD |
+| 500 | TBD | TBD | TBD | TBD | TBD |
+| 750 | TBD | TBD | TBD | TBD | TBD |
+| 1,000 | TBD | TBD | TBD | TBD | TBD |
+| ∞ (fit a/n, n ≥ 200) | TBD | TBD | TBD | | |
+
+| Reference photos | 1,000 | 2,000 | 3,000 | 4,000 |
+|---|---|---|---|---|
+| FID, SD v1.5 (n = 1,000) | TBD | TBD | TBD | TBD |
+
+Guidance ranking at n = 300 against n = 500: TBD (same order: TBD, Spearman ρ = TBD; lowest-FID scale TBD at both sizes).
+
+![Figure 2. FID (left) and KID (right) against the number of images for real COCO photos and SD v1.5. Dashed: fit FID∞ + a/n; dotted: the extrapolated FID∞. Error bars: std over 5 random subsets.](../../outputs/milestone3/figures/fid_vs_n.png)
+
+TBD: whether the gap and the ranking are stable, so that n = 300 to 1,000 is enough for the comparisons we make.
+
 ### 3.2 Prompt-image alignment
 
-![Figure 2. Real photo (top) and SD v1.5 image (bottom) for the first eight captions that name at least two COCO objects. Green: objects the detector finds; red: missed.](../../outputs/milestone3/figures/main_alignment_gallery.png)
+![Figure 3. Real photo (top) and SD v1.5 image (bottom) for the first eight captions that name at least two COCO objects. Green: objects the detector finds; red: missed.](../../outputs/milestone3/figures/main_alignment_gallery.png)
 
-![Figure 3. The multi-object captions with the lowest object recall among those whose real photo shows every object.](../../outputs/milestone3/figures/main_failures.png)
+![Figure 4. The multi-object captions with the lowest object recall among those whose real photo shows every object.](../../outputs/milestone3/figures/main_failures.png)
 
-![Figure 4. Object recall per COCO category (categories named in at least 15 captions), real photos against SD v1.5.](../../outputs/milestone3/figures/main_category_recall.png)
+![Figure 5. Object recall per COCO category (categories named in at least 15 captions), real photos against SD v1.5.](../../outputs/milestone3/figures/main_category_recall.png)
 
-![Figure 5. CLIP score of SD v1.5 images grouped by the fraction of the caption's objects found (captions naming two or more objects).](../../outputs/milestone3/figures/main_clip_vs_objects.png)
+![Figure 6. CLIP score of SD v1.5 images grouped by the fraction of the caption's objects found (captions naming two or more objects).](../../outputs/milestone3/figures/main_clip_vs_objects.png)
 
-TBD: description of Figures 2 and 3 (which objects are dropped, counting and spatial errors), which categories are hardest (Figure 4), and whether CLIP score separates images that miss an object from images that do not (Figure 5).
+TBD: description of Figures 3 and 4 (which objects are dropped, counting and spatial errors), which categories are hardest (Figure 5), and whether CLIP score separates images that miss an object from images that do not (Figure 6).
 
 ### 3.3 Guidance scale sensitivity (Experiment 2)
 
-Table 2. Guidance sweep on 500 captions (`results/guidance_summary.json`). The last two columns are paired differences from w = 7.5.
+Table 3. Guidance sweep on 500 captions (`results/guidance_summary.json`). The last two columns are paired differences from w = 7.5.
 
 | w | FID ↓ | KID ×1000 ↓ | IS ↑ | CLIP score ↑ | Object recall ↑ | ΔCLIP vs 7.5 | ΔRecall vs 7.5 |
 |---|---|---|---|---|---|---|---|
@@ -141,19 +190,19 @@ Table 2. Guidance sweep on 500 captions (`results/guidance_summary.json`). The l
 | 7.5 | TBD | TBD | TBD | TBD | TBD | 0 | 0 |
 | 10 | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
 
-![Figure 6. FID, KID, Inception Score, CLIP score and object recall against the guidance scale (500 captions). Dashed: real photos.](../../outputs/milestone3/figures/guidance_metrics.png)
+![Figure 7. FID, KID, Inception Score, CLIP score and object recall against the guidance scale (500 captions). Dashed: real photos.](../../outputs/milestone3/figures/guidance_metrics.png)
 
-![Figure 7. FID against CLIP score as w changes.](../../outputs/milestone3/figures/guidance_tradeoff.png)
+![Figure 8. FID against CLIP score as w changes.](../../outputs/milestone3/figures/guidance_tradeoff.png)
 
-![Figure 8. The same caption and seed at each guidance scale.](../../outputs/milestone3/figures/guidance_grid.png)
+![Figure 9. The same caption and seed at each guidance scale.](../../outputs/milestone3/figures/guidance_grid.png)
 
 TBD: where FID is lowest, where CLIP score and object recall level off, and the realism-alignment trade-off.
 
 ### 3.4 Embedding choice (Experiment 3)
 
-![Figure 9. BERT-to-CLIP adapter training: loss and validation cosine similarity to CLIP's output.](../../outputs/milestone3/figures/adapter_training.png)
+![Figure 10. BERT-to-CLIP adapter training: loss and validation cosine similarity to CLIP's output.](../../outputs/milestone3/figures/adapter_training.png)
 
-Table 3. Text embedding given to the SD v1.5 U-Net, 300 captions (`results/embedding_summary.json`). "Cos. to CLIP" is the mean cosine similarity of the token embeddings to the default CLIP embedding.
+Table 4. Text embedding given to the SD v1.5 U-Net, 300 captions (`results/embedding_summary.json`). "Cos. to CLIP" is the mean cosine similarity of the token embeddings to the default CLIP embedding.
 
 | Variant | Cos. to CLIP | FID ↓ | KID ×1000 ↓ | IS ↑ | CLIP score ↑ | Object recall ↑ | ΔCLIP vs default |
 |---|---|---|---|---|---|---|---|
@@ -164,15 +213,15 @@ Table 3. Text embedding given to the SD v1.5 U-Net, 300 captions (`results/embed
 | BERT, no adapter | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
 | BERT + adapter | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
 
-![Figure 10. Metrics for each text embedding (300 captions).](../../outputs/milestone3/figures/embedding_metrics.png)
+![Figure 11. Metrics for each text embedding (300 captions).](../../outputs/milestone3/figures/embedding_metrics.png)
 
-![Figure 11. The same caption and seed with each text embedding.](../../outputs/milestone3/figures/embedding_grid.png)
+![Figure 12. The same caption and seed with each text embedding.](../../outputs/milestone3/figures/embedding_grid.png)
 
 TBD.
 
 ### 3.5 Model comparison (Experiment 4)
 
-Table 4. Three models with the same captions, seeds and sampler, 500 captions (`results/models_summary.json`).
+Table 5. Three models with the same captions, seeds and sampler, 500 captions (`results/models_summary.json`).
 
 | Model | FID ↓ | KID ×1000 ↓ | IS ↑ | CLIP score ↑ | Object recall ↑ | ΔCLIP vs v1.5 | s / image |
 |---|---|---|---|---|---|---|---|
@@ -181,13 +230,13 @@ Table 4. Three models with the same captions, seeds and sampler, 500 captions (`
 | SD v1.5 | TBD | TBD | TBD | TBD | TBD | 0 | TBD |
 | SD v2.1-base | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
 
-![Figure 12. Metrics for each model (500 captions).](../../outputs/milestone3/figures/models_metrics.png)
+![Figure 13. Metrics for each model (500 captions).](../../outputs/milestone3/figures/models_metrics.png)
 
-![Figure 13. Object recall per category for each model.](../../outputs/milestone3/figures/models_category_recall.png)
+![Figure 14. Object recall per category for each model.](../../outputs/milestone3/figures/models_category_recall.png)
 
-![Figure 14. The same caption and seed with each model, next to the real photo.](../../outputs/milestone3/figures/models_grid.png)
+![Figure 15. The same caption and seed with each model, next to the real photo.](../../outputs/milestone3/figures/models_grid.png)
 
-![Figure 15. All guidance scales and models in the FID–CLIP plane.](../../outputs/milestone3/figures/overview_tradeoff.png)
+![Figure 16. All guidance scales and models in the FID–CLIP plane.](../../outputs/milestone3/figures/overview_tradeoff.png)
 
 TBD.
 
@@ -197,6 +246,7 @@ TBD.
 
 ## References
 
+- Chong and Forsyth (2020). Effectively unbiased FID and Inception Score and where to find them. CVPR.
 - Heusel et al. (2017). GANs trained by a two time-scale update rule converge to a local Nash equilibrium. NeurIPS.
 - Bińkowski et al. (2018). Demystifying MMD GANs. ICLR.
 - Salimans et al. (2016). Improved techniques for training GANs. NeurIPS.

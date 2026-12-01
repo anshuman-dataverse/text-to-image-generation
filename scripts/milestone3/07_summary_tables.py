@@ -4,6 +4,8 @@
 - results/metrics_common_n.{csv,md}: every configuration again on the first 300 captions, the
   size all sets share, so all rows are comparable (scored from the cached features)
 - figures/overview_tradeoff.png: FID against CLIP score for the guidance sweep and the models
+- results/sample_size.json, figures/fid_vs_n.png: whether the sample sizes are enough for FID
+  (FID and KID against n, FID extrapolated to n -> infinity, ranking stability, reference size)
 
     python scripts/milestone3/07_summary_tables.py
 """
@@ -16,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))  # make the
 from t2i import eval_plots as plots
 from t2i import evaluation as ev
 from t2i import experiments as m2
+from t2i import sample_size
 
 COLS = [("label", "Configuration"), ("n", "n"), ("fid", "FID ↓"), ("kid_x1000", "KID×1000 ↓"),
         ("is", "IS ↑"), ("clip_score", "CLIP ↑"), ("obj_recall", "Obj. recall ↑"),
@@ -95,6 +98,14 @@ def main():
         points = [s for s in (mod or {}).get("per_model", []) if s["model"] != "sd15"]
         plots.tradeoff(guid["per_scale"], points, guid["real"], ev.OUT / "figures" / "overview_tradeoff.png",
                        f"Realism against prompt alignment ({guid['n']} captions)")
+
+    if main_s:
+        ss = sample_size.analysis(E, cfg, guidance=guid)
+        ev.save_json(ss, res / "sample_size.json")
+        plots.sample_size(ss, ev.OUT / "figures" / "fid_vs_n.png")
+        print("sample size:", json.dumps({k: ss[k] for k in ("extrapolated", "gap", "reference_size")}))
+        if "guidance_ranking" in ss:
+            print("guidance ranking:", ss["guidance_ranking"])
 
 
 if __name__ == "__main__":
