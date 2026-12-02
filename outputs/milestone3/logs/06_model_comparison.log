@@ -1,0 +1,55 @@
+code version: 3c0e053 Milestone 3: FID sample-size check (FID/KID against n, FID extrapolated to infinite n, ranking stability), report section on image counts, live prompt demo notebook
+/usr/local/lib/python3.13/dist-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+
+
+
+
+
+sd14_w7.5: {'generated': 500, 'skipped': 0, 'seconds_per_image': 3.098}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+sd21_w7.5: {'generated': 500, 'skipped': 0, 'seconds_per_image': 2.84}
+
+
+                                                          
+
+                                                            
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+
+                                                         
+sd14: FID 83.668  KID 5.875  IS 17.447  CLIP 26.685  obj 0.8825  dark 0
+sd15: FID 84.092  KID 5.592  IS 16.882  CLIP 26.764  obj 0.8919  dark 0
+
+                                                          
+
+                                                            
+
+                                                         
+sd21: FID 84.99  KID 6.202  IS 17.005  CLIP 26.351  obj 0.9396  dark 0

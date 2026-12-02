@@ -1,0 +1,267 @@
+{
+  "model_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "dpmpp",
+  "steps": 20,
+  "n": 500,
+  "gpu": "Tesla T4",
+  "real": {
+    "set": "real",
+    "label": "real COCO photos",
+    "n": 500,
+    "fid": 73.704,
+    "kid_x1000": -0.117,
+    "kid_x1000_std": 1.086,
+    "is": 17.854,
+    "is_std": 1.964,
+    "clip_score": 25.746,
+    "clip_score_ci95": 0.339,
+    "images_with_objects": 451,
+    "obj_recall": 0.9326,
+    "obj_recall_ci95": 0.0185,
+    "obj_all_found": 0.8803,
+    "obj_all_found_ci95": 0.03,
+    "obj_recall_multi": 0.897,
+    "obj_recall_multi_ci95": 0.0281,
+    "images_multi_object": 208,
+    "obj_recall_at": {
+      "0.1": 0.9736,
+      "0.15": 0.9326,
+      "0.2": 0.8027,
+      "0.3": 0.6332
+    },
+    "saturation": 0.3295,
+    "dark_images": 0
+  },
+  "per_scale": [
+    {
+      "set": "sd15_w1",
+      "label": "w = 1",
+      "n": 500,
+      "fid": 97.079,
+      "kid_x1000": 13.15,
+      "kid_x1000_std": 4.991,
+      "is": 12.384,
+      "is_std": 1.125,
+      "clip_score": 21.918,
+      "clip_score_ci95": 0.341,
+      "images_with_objects": 451,
+      "obj_recall": 0.8065,
+      "obj_recall_ci95": 0.0318,
+      "obj_all_found": 0.7251,
+      "obj_all_found_ci95": 0.0413,
+      "obj_recall_multi": 0.7584,
+      "obj_recall_multi_ci95": 0.0434,
+      "images_multi_object": 208,
+      "obj_recall_at": {
+        "0.1": 0.872,
+        "0.15": 0.8065,
+        "0.2": 0.6502,
+        "0.3": 0.4244
+      },
+      "saturation": 0.2428,
+      "dark_images": 0,
+      "guidance": 1,
+      "seconds_per_image": 1.782,
+      "clip_vs_default": [
+        -4.8461,
+        0.3852,
+        500
+      ],
+      "obj_vs_default": [
+        -0.0854,
+        0.0331,
+        451
+      ]
+    },
+    {
+      "set": "sd15_w2",
+      "label": "w = 2",
+      "n": 500,
+      "fid": 81.402,
+      "kid_x1000": 1.524,
+      "kid_x1000_std": 1.263,
+      "is": 17.311,
+      "is_std": 1.894,
+      "clip_score": 25.255,
+      "clip_score_ci95": 0.274,
+      "images_with_objects": 451,
+      "obj_recall": 0.8646,
+      "obj_recall_ci95": 0.0262,
+      "obj_all_found": 0.7849,
+      "obj_all_found_ci95": 0.038,
+      "obj_recall_multi": 0.8217,
+      "obj_recall_multi_ci95": 0.0353,
+      "images_multi_object": 208,
+      "obj_recall_at": {
+        "0.1": 0.9305,
+        "0.15": 0.8646,
+        "0.2": 0.7419,
+        "0.3": 0.5639
+      },
+      "saturation": 0.2554,
+      "dark_images": 0,
+      "guidance": 2,
+      "seconds_per_image": 3.128,
+      "clip_vs_default": [
+        -1.5087,
+        0.2664,
+        500
+      ],
+      "obj_vs_default": [
+        -0.0274,
+        0.0245,
+        451
+      ]
+    },
+    {
+      "set": "sd15_w3",
+      "label": "w = 3",
+      "n": 500,
+      "fid": 79.89,
+      "kid_x1000": 2.008,
+      "kid_x1000_std": 1.656,
+      "is": 17.447,
+      "is_std": 1.777,
+      "clip_score": 25.96,
+      "clip_score_ci95": 0.261,
+      "images_with_objects": 451,
+      "obj_recall": 0.886,
+      "obj_recall_ci95": 0.0242,
+      "obj_all_found": 0.8137,
+      "obj_all_found_ci95": 0.036,
+      "obj_recall_multi": 0.849,
+      "obj_recall_multi_ci95": 0.0329,
+      "images_multi_object": 208,
+      "obj_recall_at": {
+        "0.1": 0.937,
+        "0.15": 0.886,
+        "0.2": 0.7498,
+        "0.3": 0.5639
+      },
+      "saturation": 0.2718,
+      "dark_images": 0,
+      "guidance": 3,
+      "seconds_per_image": 3.125,
+      "clip_vs_default": [
+        -0.8042,
+        0.2289,
+        500
+      ],
+      "obj_vs_default": [
+        -0.0059,
+        0.0224,
+        451
+      ]
+    },
+    {
+      "set": "sd15_w5",
+      "label": "w = 5",
+      "n": 500,
+      "fid": 81.029,
+      "kid_x1000": 3.947,
+      "kid_x1000_std": 2.248,
+      "is": 17.183,
+      "is_std": 1.522,
+      "clip_score": 26.526,
+      "clip_score_ci95": 0.278,
+      "images_with_objects": 451,
+      "obj_recall": 0.9026,
+      "obj_recall_ci95": 0.0222,
+      "obj_all_found": 0.8359,
+      "obj_all_found_ci95": 0.0342,
+      "obj_recall_multi": 0.8658,
+      "obj_recall_multi_ci95": 0.0307,
+      "images_multi_object": 208,
+      "obj_recall_at": {
+        "0.1": 0.9374,
+        "0.15": 0.9026,
+        "0.2": 0.7803,
+        "0.3": 0.5965
+      },
+      "saturation": 0.307,
+      "dark_images": 0,
+      "guidance": 5,
+      "seconds_per_image": 3.128,
+      "clip_vs_default": [
+        -0.2381,
+        0.1758,
+        500
+      ],
+      "obj_vs_default": [
+        0.0107,
+        0.0174,
+        451
+      ]
+    },
+    {
+      "set": "sd15_w7.5",
+      "label": "w = 7.5",
+      "n": 500,
+      "fid": 84.092,
+      "kid_x1000": 5.592,
+      "kid_x1000_std": 2.552,
+      "is": 16.882,
+      "is_std": 1.868,
+      "clip_score": 26.764,
+      "clip_score_ci95": 0.284,
+      "images_with_objects": 451,
+      "obj_recall": 0.8919,
+      "obj_recall_ci95": 0.023,
+      "obj_all_found": 0.8137,
+      "obj_all_found_ci95": 0.036,
+      "obj_recall_multi": 0.8474,
+      "obj_recall_multi_ci95": 0.032,
+      "images_multi_object": 208,
+      "obj_recall_at": {
+        "0.1": 0.9329,
+        "0.15": 0.8919,
+        "0.2": 0.7796,
+        "0.3": 0.6013
+      },
+      "saturation": 0.3474,
+      "dark_images": 0,
+      "guidance": 7.5,
+      "seconds_per_image": 3.124
+    },
+    {
+      "set": "sd15_w10",
+      "label": "w = 10",
+      "n": 500,
+      "fid": 85.581,
+      "kid_x1000": 6.446,
+      "kid_x1000_std": 2.45,
+      "is": 16.751,
+      "is_std": 1.696,
+      "clip_score": 26.882,
+      "clip_score_ci95": 0.275,
+      "images_with_objects": 451,
+      "obj_recall": 0.9004,
+      "obj_recall_ci95": 0.0226,
+      "obj_all_found": 0.8337,
+      "obj_all_found_ci95": 0.0344,
+      "obj_recall_multi": 0.861,
+      "obj_recall_multi_ci95": 0.0318,
+      "images_multi_object": 208,
+      "obj_recall_at": {
+        "0.1": 0.9326,
+        "0.15": 0.9004,
+        "0.2": 0.7882,
+        "0.3": 0.5935
+      },
+      "saturation": 0.3811,
+      "dark_images": 0,
+      "guidance": 10,
+      "seconds_per_image": 2.946,
+      "clip_vs_default": [
+        0.1176,
+        0.151,
+        500
+      ],
+      "obj_vs_default": [
+        0.0085,
+        0.0168,
+        451
+      ]
+    }
+  ]
+}

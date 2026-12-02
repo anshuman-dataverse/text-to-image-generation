@@ -18,7 +18,7 @@ Text-to-image generation with a Transformer text encoder (CLIP ViT-L/14) and a l
 |---|---|---|---|
 | 1 | Dataset, text-to-embedding pipeline, first samples | Done | [Report (PDF)](docs/milestone1/Milestone1_Report.pdf), [Report (Markdown)](docs/milestone1/Milestone1_Report.md), [One-page proposal](docs/milestone1/Milestone1_Proposal.pdf), [Submission (proposal + report)](docs/milestone1/Milestone1_Submission.pdf) |
 | 2 | Baseline generation, guidance, scheduler and noise-schedule tuning | Done | [Report (PDF)](docs/milestone2/Milestone2_Report.pdf), [Report (Markdown)](docs/milestone2/Milestone2_Report.md) |
-| 3 | FID / KID / IS / CLIP / object-recall evaluation, guidance and embedding sensitivity, model comparison | Code ready, Colab run pending | [Draft report (Markdown)](docs/milestone3/Milestone3_Report.md) |
+| 3 | FID / KID / IS / CLIP / object-recall evaluation, guidance and embedding sensitivity, model comparison | Done | [Report (PDF)](docs/milestone3/Milestone3_Report.pdf), [Report (Markdown)](docs/milestone3/Milestone3_Report.md), [Evaluation notebook](notebooks/milestone3_colab.ipynb), [Executed run](notebooks/milestone3_colab_executed.ipynb) |
 | 4 | Final report, gallery, presentation (Dec 13) | Planned | |
 
 ## Repository structure
@@ -37,6 +37,7 @@ Text-to-image generation with a Transformer text encoder (CLIP ViT-L/14) and a l
 │   ├── milestone1_colab.ipynb   Milestone 1 on Google Colab, with the outputs of our run
 │   ├── milestone2_colab.ipynb   Milestone 2 experiments on Google Colab
 │   ├── milestone3_colab.ipynb   Milestone 3 evaluation notebook
+│   ├── milestone3_colab_executed.ipynb   the run used for the Milestone 3 report, with outputs
 │   └── demo_live_prompts.ipynb  live demo: any prompt, scored with CLIP score and detected objects
 ├── outputs/
 │   ├── milestone1/
