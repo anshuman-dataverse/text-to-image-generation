@@ -144,9 +144,10 @@ def category_recall(cats: list[str], series: dict[str, list[float]], counts: lis
                color=[GREEN, BLUE, ORANGE, RED][i % 4], label=name)
     ax.set_xticks(range(len(cats)), [f"{c} ({n})" for c, n in zip(cats, counts)], rotation=60,
                   ha="right", fontsize=8)
-    ax.set(ylabel="object recall", ylim=(0, 1.05), title="Recall of each object named in the caption")
+    ax.set(ylabel="object recall", ylim=(0, 1.22), yticks=np.arange(0, 1.01, 0.2),
+           title="Recall of each object named in the caption")
     ax.grid(axis="y", alpha=0.3)
-    ax.legend(fontsize=8)
+    ax.legend(fontsize=8, ncol=k, loc="upper center", frameon=False)
     fig.tight_layout()
     _save(fig, out)
 
@@ -195,11 +196,11 @@ def sample_size(res: dict, out: Path):
                          color=color, label=label)
         fit = res["extrapolated"].get(key)
         if fit:
-            xs = np.linspace(n.min(), n.max() * 3, 200)
+            xs = np.linspace(min(fit["n_used"]), n.max() * 3, 200)
             axes[0].plot(xs, fit["fid_inf"] + fit["slope"] / xs, ls="--", lw=1, color=color)
             axes[0].axhline(fit["fid_inf"], ls=":", lw=1, color=color)
             axes[0].annotate(f"FID∞ ≈ {fit['fid_inf']:.1f}", (xs[-1], fit["fid_inf"]), fontsize=8, color=color,
-                             ha="right", va="bottom")
+                             ha="right", va="bottom" if key == "generated" else "top")
         axes[1].errorbar(n, [p["kid_x1000"] for p in c], yerr=[p["kid_x1000_std"] for p in c], marker="o",
                          capsize=3, color=color, label=label)
     axes[0].set(xlabel="number of images n", ylabel="FID ↓", title="FID falls with n (dashed: FID∞ + a/n fit)")

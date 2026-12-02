@@ -1,0 +1,250 @@
+{
+  "scheduler": "dpmpp",
+  "steps": 20,
+  "guidance": 7.5,
+  "n": 500,
+  "gpu": "Tesla T4",
+  "real": {
+    "set": "real",
+    "label": "real COCO photos",
+    "n": 500,
+    "fid": 73.704,
+    "kid_x1000": -0.117,
+    "kid_x1000_std": 1.086,
+    "is": 17.854,
+    "is_std": 1.964,
+    "clip_score": 25.746,
+    "clip_score_ci95": 0.339,
+    "images_with_objects": 451,
+    "obj_recall": 0.9326,
+    "obj_recall_ci95": 0.0185,
+    "obj_all_found": 0.8803,
+    "obj_all_found_ci95": 0.03,
+    "obj_recall_multi": 0.897,
+    "obj_recall_multi_ci95": 0.0281,
+    "images_multi_object": 208,
+    "obj_recall_at": {
+      "0.1": 0.9736,
+      "0.15": 0.9326,
+      "0.2": 0.8027,
+      "0.3": 0.6332
+    },
+    "saturation": 0.3295,
+    "dark_images": 0
+  },
+  "per_model": [
+    {
+      "set": "sd14_w7.5",
+      "label": "SD v1.4",
+      "n": 500,
+      "fid": 83.668,
+      "kid_x1000": 5.875,
+      "kid_x1000_std": 2.734,
+      "is": 17.447,
+      "is_std": 1.804,
+      "clip_score": 26.685,
+      "clip_score_ci95": 0.268,
+      "images_with_objects": 451,
+      "obj_recall": 0.8825,
+      "obj_recall_ci95": 0.0243,
+      "obj_all_found": 0.8071,
+      "obj_all_found_ci95": 0.0365,
+      "obj_recall_multi": 0.8365,
+      "obj_recall_multi_ci95": 0.0339,
+      "images_multi_object": 208,
+      "obj_recall_at": {
+        "0.1": 0.9207,
+        "0.15": 0.8825,
+        "0.2": 0.7724,
+        "0.3": 0.5806
+      },
+      "saturation": 0.3497,
+      "dark_images": 0,
+      "model": "sd14",
+      "model_id": "CompVis/stable-diffusion-v1-4",
+      "seconds_per_image": 3.098,
+      "clip_vs_sd15": [
+        -0.0795,
+        0.2052,
+        500
+      ],
+      "obj_vs_sd15": [
+        -0.0094,
+        0.02,
+        451
+      ]
+    },
+    {
+      "set": "sd15_w7.5",
+      "label": "SD v1.5",
+      "n": 500,
+      "fid": 84.092,
+      "kid_x1000": 5.592,
+      "kid_x1000_std": 2.552,
+      "is": 16.882,
+      "is_std": 1.868,
+      "clip_score": 26.764,
+      "clip_score_ci95": 0.284,
+      "images_with_objects": 451,
+      "obj_recall": 0.8919,
+      "obj_recall_ci95": 0.023,
+      "obj_all_found": 0.8137,
+      "obj_all_found_ci95": 0.036,
+      "obj_recall_multi": 0.8474,
+      "obj_recall_multi_ci95": 0.032,
+      "images_multi_object": 208,
+      "obj_recall_at": {
+        "0.1": 0.9329,
+        "0.15": 0.8919,
+        "0.2": 0.7796,
+        "0.3": 0.6013
+      },
+      "saturation": 0.3474,
+      "dark_images": 0,
+      "model": "sd15",
+      "model_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "seconds_per_image": 3.124
+    },
+    {
+      "set": "sd21_w7.5",
+      "label": "SD v2.1-base",
+      "n": 500,
+      "fid": 84.99,
+      "kid_x1000": 6.202,
+      "kid_x1000_std": 2.171,
+      "is": 17.005,
+      "is_std": 0.725,
+      "clip_score": 26.351,
+      "clip_score_ci95": 0.291,
+      "images_with_objects": 451,
+      "obj_recall": 0.9396,
+      "obj_recall_ci95": 0.0177,
+      "obj_all_found": 0.8958,
+      "obj_all_found_ci95": 0.0282,
+      "obj_recall_multi": 0.9075,
+      "obj_recall_multi_ci95": 0.0275,
+      "images_multi_object": 208,
+      "obj_recall_at": {
+        "0.1": 0.9562,
+        "0.15": 0.9396,
+        "0.2": 0.8243,
+        "0.3": 0.628
+      },
+      "saturation": 0.323,
+      "dark_images": 0,
+      "model": "sd21",
+      "model_id": "sd2-community/stable-diffusion-2-1-base",
+      "seconds_per_image": 2.84,
+      "clip_vs_sd15": [
+        -0.4127,
+        0.2545,
+        500
+      ],
+      "obj_vs_sd15": [
+        0.0477,
+        0.0233,
+        451
+      ]
+    }
+  ],
+  "per_category": {
+    "person": {
+      "real photos": 0.863,
+      "SD v1.4": 0.858,
+      "SD v1.5": 0.858,
+      "SD v2.1-base": 0.934,
+      "captions": 212
+    },
+    "dining table": {
+      "real photos": 0.857,
+      "SD v1.4": 0.821,
+      "SD v1.5": 0.929,
+      "SD v2.1-base": 0.964,
+      "captions": 28
+    },
+    "cat": {
+      "real photos": 1.0,
+      "SD v1.4": 0.947,
+      "SD v1.5": 1.0,
+      "SD v2.1-base": 1.0,
+      "captions": 19
+    },
+    "pizza": {
+      "real photos": 1.0,
+      "SD v1.4": 1.0,
+      "SD v1.5": 1.0,
+      "SD v2.1-base": 1.0,
+      "captions": 17
+    },
+    "dog": {
+      "real photos": 1.0,
+      "SD v1.4": 0.765,
+      "SD v1.5": 0.824,
+      "SD v2.1-base": 0.882,
+      "captions": 17
+    },
+    "bus": {
+      "real photos": 0.933,
+      "SD v1.4": 1.0,
+      "SD v1.5": 1.0,
+      "SD v2.1-base": 1.0,
+      "captions": 15
+    },
+    "train": {
+      "real photos": 1.0,
+      "SD v1.4": 1.0,
+      "SD v1.5": 1.0,
+      "SD v2.1-base": 1.0,
+      "captions": 14
+    },
+    "giraffe": {
+      "real photos": 1.0,
+      "SD v1.4": 1.0,
+      "SD v1.5": 1.0,
+      "SD v2.1-base": 1.0,
+      "captions": 14
+    },
+    "clock": {
+      "real photos": 0.846,
+      "SD v1.4": 0.615,
+      "SD v1.5": 0.692,
+      "SD v2.1-base": 1.0,
+      "captions": 13
+    },
+    "umbrella": {
+      "real photos": 1.0,
+      "SD v1.4": 1.0,
+      "SD v1.5": 1.0,
+      "SD v2.1-base": 1.0,
+      "captions": 13
+    },
+    "car": {
+      "real photos": 0.846,
+      "SD v1.4": 0.538,
+      "SD v1.5": 0.462,
+      "SD v2.1-base": 0.615,
+      "captions": 13
+    },
+    "horse": {
+      "real photos": 1.0,
+      "SD v1.4": 0.917,
+      "SD v1.5": 0.917,
+      "SD v2.1-base": 1.0,
+      "captions": 12
+    },
+    "bed": {
+      "real photos": 0.909,
+      "SD v1.4": 0.909,
+      "SD v1.5": 0.909,
+      "SD v2.1-base": 0.909,
+      "captions": 11
+    },
+    "laptop": {
+      "real photos": 1.0,
+      "SD v1.4": 0.9,
+      "SD v1.5": 1.0,
+      "SD v2.1-base": 1.0,
+      "captions": 10
+    }
+  }
+}

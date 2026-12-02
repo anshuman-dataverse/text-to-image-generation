@@ -1,0 +1,74 @@
+code version: 3c0e053 Milestone 3: FID sample-size check (FID/KID against n, FID extrapolated to infinite n, ranking stability), report section on image counts, live prompt demo notebook
+/usr/local/lib/python3.13/dist-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+
+
+
+
+sd15_emb_clip_penultimate: {'generated': 0, 'skipped': 300, 'seconds_per_image': None}
+sd15_emb_clip_pooled: {'generated': 0, 'skipped': 300, 'seconds_per_image': None}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+[transformers] [1mBertModel LOAD REPORT[0m from: google-bert/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+sd15_emb_bert_raw: {'generated': 12, 'skipped': 288, 'seconds_per_image': 3.159}
+
+[transformers] [1mBertModel LOAD REPORT[0m from: google-bert/bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+sd15_emb_bert_adapter: {'generated': 300, 'skipped': 0, 'seconds_per_image': 3.1}
+
+clip: FID 110.532  KID 5.895  IS 12.805  CLIP 26.859  obj 0.8989  {'token_cos_to_clip': 1.0, 'mean_token_norm': 27.934}
+
+                                                        
+
+                                                            
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+
+                                                         
+clip_penultimate: FID 110.489  KID 5.809  IS 13.155  CLIP 26.131  obj 0.9064  {'token_cos_to_clip': 0.824, 'mean_token_norm': 27.317}
+
+                                                        
+
+                                                            
+
+                                                         
+clip_pooled: FID 116.325  KID 6.861  IS 10.74  CLIP 25.09  obj 0.8654  {'token_cos_to_clip': 0.8023, 'mean_token_norm': 27.678}
+
+                                                        
+
+                                                            
+
+                                                         
+bert_raw: FID 182.519  KID 35.908  IS 6.975  CLIP 9.087  obj 0.0917  {'token_cos_to_clip': 0.0027, 'mean_token_norm': 11.193}
+
+                                                        
+
+                                                            
+
+                                                         
+bert_adapter: FID 109.591  KID 4.992  IS 13.406  CLIP 23.558  obj 0.8713  {'token_cos_to_clip': 0.8408, 'mean_token_norm': 24.833}

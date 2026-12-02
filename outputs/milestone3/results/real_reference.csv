@@ -1,0 +1,1001 @@
+set,idx,seed,file,caption,clip_score,objects,found,missed,obj_recall,saturation,clipped
+real,0,,000000177489.jpg,A man and a woman sitting inside eating salad.,31.027,person,person,,1.0,0.3098,0.0054
+real,1,,000000139260.jpg,A banana split with spoons in a glass bowl.,31.808,spoon;bowl;banana,bowl;banana,spoon,0.667,0.303,0.0003
+real,2,,000000390555.jpg,A bunch of kids standing together for a school picture.,25.222,person,person,,1.0,0.1723,0.0018
+real,3,,000000445602.jpg,A man is at the bottom a ski slope.,21.78,person,person,,1.0,0.1908,0.1496
+real,4,,000000075393.jpg,A display case of three different wooden combs.,28.863,,,,,0.3964,0.018
+real,5,,000000008844.jpg,A middle aged black woman is standing behind a table full of bananas.,24.234,person;banana;dining table,person;banana,dining table,0.667,0.46,0.0011
+real,6,,000000328117.jpg,A metal tray filled with fried donuts and metal tongs.,23.492,donut,donut,,1.0,0.5638,0.0272
+real,7,,000000449579.jpg,Woman in red shirt holding up a tennis racket on a court.,29.405,person;tennis racket,person;tennis racket,,1.0,0.5148,0.0046
+real,8,,000000256407.jpg,Ornate cup and saucer clock displayed against red background.,25.794,cup;clock,cup,clock,0.5,0.8172,0.0615
+real,9,,000000250766.jpg,A plate with salad and a cut of meat and silverware laid on top.,26.294,,,,,0.3297,0.0173
+real,10,,000000435880.jpg,A fridge with a lot of magnets in a kitchen.,24.734,refrigerator,refrigerator,,1.0,0.6683,0.0096
+real,11,,000000410934.jpg,Several green leaves grouped together as a plant.,25.297,potted plant,potted plant,,1.0,0.1873,0.0008
+real,12,,000000110449.jpg,"Two men are sitting near a table, one playing with a video game.",20.284,person;dining table,person;dining table,,1.0,0.4775,0.0498
+real,13,,000000489924.jpg,A girl is skate boarding on a short skateboard.,26.97,person;skateboard,person;skateboard,,1.0,0.2715,0.0
+real,14,,000000084431.jpg,A slice of pizza sitting on top of a white plate.,25.272,pizza,pizza,,1.0,0.4822,0.0012
+real,15,,000000155443.jpg,A train traveling down the rail road tracks.,16.493,train,train,,1.0,0.15,0.0246
+real,16,,000000051598.jpg,"The bathroom has a wall sink, medicine cabinet, toothbrush holder, and bare walls.",29.176,sink;toothbrush,sink;toothbrush,,1.0,0.6237,0.0013
+real,17,,000000447314.jpg,A lady and a little girl flying a kite on a grassy field.,26.64,person;kite,person;kite,,1.0,0.2684,0.0053
+real,18,,000000291490.jpg,A cat peeking it's head out of the blankets.,22.907,cat,cat,,1.0,0.4858,0.0071
+real,19,,000000569700.jpg,A vase sitting next to a mirror filled with flowers.,23.265,vase,vase,,1.0,0.5811,0.0285
+real,20,,000000338304.jpg,A bunch of sheep make their way through the crowded city street.,26.841,sheep,sheep,,1.0,0.2063,0.0031
+real,21,,000000353051.jpg,A woman with green hair standing beside a brow and white horse.,30.921,person;horse,person;horse,,1.0,0.5677,0.0104
+real,22,,000000552842.jpg,A baseball pitcher throws a baseball from a pitcher's mound.,26.616,,,,,0.4444,0.0047
+real,23,,000000462576.jpg,Two plates of breakfast food and a glass of juice.,24.387,,,,,0.5351,0.0187
+real,24,,000000078404.jpg,Three women sitting on a park bench next to each other.,31.196,person;bench,person;bench,,1.0,0.0,0.0381
+real,25,,000000309467.jpg,Two people cross country skiing on a snow covered hill.,27.109,person,person,,1.0,0.6114,0.0019
+real,26,,000000144798.jpg,A cup sits on the edge of a white tub in a bathroom.,24.996,cup,cup,,1.0,0.5488,0.0034
+real,27,,000000359540.jpg,A spirited game of baseball takes place behind a chain link fence.,27.139,,,,,0.2722,0.0007
+real,28,,000000262631.jpg,A large glass jar sitting on a table.,27.043,dining table,dining table,,1.0,0.484,0.0051
+real,29,,000000468965.jpg,Some young people are flying a kite in the air.,23.466,person;kite,person;kite,,1.0,0.2885,0.0054
+real,30,,000000035326.jpg,A spice rack next to an oven that is next to oven mittens hanging.,19.108,oven,oven,,1.0,0.308,0.0094
+real,31,,000000193181.jpg,A baseball batter and a catcher and some fans.,18.499,person,person,,1.0,0.3624,0.0053
+real,32,,000000331604.jpg,Kite surfer in the air on top of a red board.,24.323,person;kite,person,kite,0.5,0.3181,0.0
+real,33,,000000311950.jpg,A hot dog sitting on a table covered in confetti.,32.73,hot dog;dining table,hot dog,dining table,0.5,0.1873,0.0052
+real,34,,000000551804.jpg,A woman in a short skirt playing tennis.,25.763,person,person,,1.0,0.7647,0.0051
+real,35,,000000042528.jpg,There is a person holding a cell phone in their hand.,19.126,person;cell phone,person;cell phone,,1.0,0.3939,0.0731
+real,36,,000000345385.jpg,Young couple happily snuggling on their bed together.,22.521,bed,bed,,1.0,0.609,0.017
+real,37,,000000581357.jpg,Teenager doing stunts with a skateboard at a skateboard park.,28.443,person;skateboard,person;skateboard,,1.0,0.3758,0.0009
+real,38,,000000400922.jpg,A photograph of Key Bank with a clock under the sign.,40.397,clock,clock,,1.0,0.2227,0.0024
+real,39,,000000173004.jpg,Pizza with olives on black plate setting on table.,26.804,pizza;dining table,pizza;dining table,,1.0,0.3788,0.0362
+real,40,,000000481573.jpg,Boy standing on a skate board as seen from under the board.,30.868,person,person,,1.0,0.662,0.1236
+real,41,,000000382111.jpg,A man riding on the back of a brown horse.,23.588,person;horse,person;horse,,1.0,0.2437,0.0011
+real,42,,000000509260.jpg,Some books shelves a television and a table.,26.094,dining table;tv;book,tv;book,dining table,0.667,0.253,0.0054
+real,43,,000000389316.jpg,Two elephants are standing inside of an enclosure.,26.824,elephant,elephant,,1.0,0.3262,0.0014
+real,44,,000000328683.jpg,A parking meter sitting on the sidewalk in front of a building.,20.434,parking meter,parking meter,,1.0,0.2098,0.0064
+real,45,,000000344795.jpg,A casserole covered in foil is inside an oven.,32.328,oven,oven,,1.0,0.4184,0.4493
+real,46,,000000031735.jpg,A living room painted red with black couches and coffee tables.,23.191,couch;dining table,couch;dining table,,1.0,0.4024,0.0319
+real,47,,000000043435.jpg,Two people are riding on surfboards in the ocean.,25.287,person;surfboard,person;surfboard,,1.0,0.1889,0.0001
+real,48,,000000485802.jpg,An airplane leaving a trail in the sky.,23.796,airplane,airplane,,1.0,0.2456,0.0001
+real,49,,000000554328.jpg,A man talking to two people in baseball uniforms.,28.059,person,person,,1.0,0.0403,0.0027
+real,50,,000000370270.jpg,A woman with a stick hitting something red and blurry in the air indoors.,28.833,person,person,,1.0,0.3029,0.0045
+real,51,,000000497867.jpg,A bus full of people drives down a city street.,19.534,person;bus,bus,person,0.5,0.1029,0.0089
+real,52,,000000327592.jpg,A woman with glasses eating a piece of cake.,26.423,person;cake,person;cake,,1.0,0.2055,0.0017
+real,53,,000000241297.jpg,Train drives down the tracks along the treeline.,17.544,train,train,,1.0,0.4571,0.021
+real,54,,000000128372.jpg,A transit bus with its doors opened as passengers board.,23.257,bus,bus,,1.0,0.147,0.039
+real,55,,000000170191.jpg,A nerdy young man in a baseball cap and leopard print bathrobe stands next to a bed.,37.252,person;bed,person;bed,,1.0,0.242,0.0054
+real,56,,000000313588.jpg,The woman holding an umbrella smiles on the narrow street beside the sidewalk.,24.537,person;umbrella,person;umbrella,,1.0,0.1759,0.0053
+real,57,,000000571893.jpg,It is all kinds of books on the book selves.,21.17,book,book,,1.0,0.7665,0.0677
+real,58,,000000007888.jpg,We are looking up at a large square clock on a pole.,22.561,clock,clock,,1.0,0.0,0.0001
+real,59,,000000400367.jpg,A picture taken at slow shutter speed on a city street at night.,24.149,,,,,0.8105,0.0689
+real,60,,000000102356.jpg,A woman riding a green motorcycle with a side car.,29.41,person;car;motorcycle,person;motorcycle,car,0.667,0.3888,0.0069
+real,61,,000000482436.jpg,The woman in the diner and the man looking into the window are making eye contact.,22.498,person,person,,1.0,0.1729,0.0265
+real,62,,000000562818.jpg,A group of people riding down a snow covered slope.,26.637,person,person,,1.0,0.2254,0.0001
+real,63,,000000168883.jpg,Two people and a child are dressed up in costumes.,22.144,person,person,,1.0,0.3474,0.0051
+real,64,,000000471756.jpg,A boy smiles as he rides his boogie board to shore.,27.702,person,person,,1.0,0.1258,0.0008
+real,65,,000000528862.jpg,In a large area many giraffes stand behind a fenced area.,30.39,giraffe,giraffe,,1.0,0.289,0.0012
+real,66,,000000186980.jpg,A wooden table with two chairs next to a sink.,28.169,chair;dining table;sink,chair;dining table;sink,,1.0,0.385,0.0002
+real,67,,000000421060.jpg,Competitive spirit during a competition in mid air.,20.007,,,,,0.2183,0.0024
+real,68,,000000424545.jpg,A green-eyed tabby cat lies on a sunny window ledge.,27.146,cat,cat,,1.0,0.2209,0.1904
+real,69,,000000165831.jpg,Here is a large tray of vegetables sitting on a counter top.,24.795,,,,,0.5498,0.0061
+real,70,,000000027982.jpg,A toilet with the toilet seat left up and the sink next to it.,22.345,toilet;sink,toilet;sink,,1.0,0.0,0.0811
+real,71,,000000066817.jpg,"A meal of fried food, beans, rice, cream and fruit.",26.2,,,,,0.3032,0.0001
+real,72,,000000476787.jpg,There is a pizza on the cutting board.,26.028,pizza,pizza,,1.0,0.3681,0.0059
+real,73,,000000499031.jpg,The three women are posing for pictures.,22.143,person,,person,0.0,0.4545,0.0052
+real,74,,000000368294.jpg,A man sitting at a desk cutting up a cigar.,28.635,person,person,,1.0,0.3907,0.0351
+real,75,,000000288584.jpg,A person with a giraffe costume greets people coming through the gate.,31.363,person;giraffe,person;giraffe,,1.0,0.3057,0.0055
+real,76,,000000253452.jpg,A white plate topped with food next to a plate of onion rings.,24.611,,,,,0.506,0.004
+real,77,,000000136466.jpg,An oven with a pot and kettle on top.,20.395,oven,oven,,1.0,0.2714,0.0069
+real,78,,000000369757.jpg,Multiple kinds of pizzas are on display in a case.,28.753,pizza,pizza,,1.0,0.31,0.0159
+real,79,,000000145020.jpg,Donald Duck talking to Minney Mouse at Disney World at Christmas.,28.67,bird;mouse,,bird;mouse,0.0,0.2753,0.0103
+real,80,,000000552612.jpg,An image of a herd of sheep grazing in the pasture.,27.693,sheep,sheep,,1.0,0.5456,0.1636
+real,81,,000000196141.jpg,A baseball player swinging a baseball bat at a ball.,26.926,person;sports ball;baseball bat,person;baseball bat,sports ball,0.667,0.4012,0.0047
+real,82,,000000442661.jpg,A plush giraffe is posed to look out a window.,33.235,giraffe,giraffe,,1.0,0.2237,0.0566
+real,83,,000000463199.jpg,Men are standing around on a city bus.,21.544,person;bus,person,bus,0.5,0.2494,0.0113
+real,84,,000000454798.jpg,A young boy rides a horse up a small ramp.,30.448,person;horse,person;horse,,1.0,0.303,0.0003
+real,85,,000000294350.jpg,A group of people in a large kitchen.,20.421,person,person,,1.0,0.3003,0.0268
+real,86,,000000351609.jpg,A bowl full of oranges that have been peeled.,26.495,bowl;orange,bowl;orange,,1.0,0.5793,0.0424
+real,87,,000000292236.jpg,Two men wait for a train at dusk.,25.484,person;train,person;train,,1.0,0.3799,0.0084
+real,88,,000000129113.jpg,A close up of a spoon on a wooden surface.,29.051,spoon,spoon,,1.0,0.2431,0.0057
+real,89,,000000186345.jpg,Four seahorses in the sky next to four birds.,29.763,bird,bird,,1.0,0.4652,0.0
+real,90,,000000527750.jpg,A person that is standing in a kitchen next to a icebox.,25.018,person,person,,1.0,0.5668,0.0288
+real,91,,000000523807.jpg,There is a hotdog sitting among many condiments.,26.221,hot dog,hot dog,,1.0,0.6762,0.0273
+real,92,,000000210789.jpg,An adult standing behind a little girl while holding an umbrella.,27.272,person;umbrella,person;umbrella,,1.0,0.2927,0.0315
+real,93,,000000025386.jpg,A man and woman are sitting together while the man eats with chopsticks.,28.253,person,person,,1.0,0.3821,0.0101
+real,94,,000000259854.jpg,A couple of very large signs by a buliding.,21.375,,,,,0.1655,0.1982
+real,95,,000000133819.jpg,A blue bus driving down a city street.,23.98,bus,bus,,1.0,0.2566,0.0793
+real,96,,000000505573.jpg,A dog sits on a step perking its ears up.,20.953,dog,dog,,1.0,0.2914,0.0003
+real,97,,000000211120.jpg,Three stuffed animals are dressed and sitting on a blanket in front of empty plates.,28.895,teddy bear,teddy bear,,1.0,0.3416,0.0133
+real,98,,000000212573.jpg,Two men standing at a street in the rain.,24.202,person,person,,1.0,0.1316,0.0004
+real,99,,000000356261.jpg,There is a beige horse with blonde and brown hair on a hill.,24.504,horse,horse,,1.0,0.4173,0.0111
+real,100,,000000240049.jpg,A woman holds a baby on her arm and both are looking forward at an enclosed area with two giraffes in it.,28.916,person;giraffe,person;giraffe,,1.0,0.244,0.0026
+real,101,,000000051610.jpg,A young girl watches a laptop on a bed.,28.204,person;bed;laptop,person;bed;laptop,,1.0,0.0,0.5439
+real,102,,000000357941.jpg,A cat is relaxing on top of an old television.,30.119,cat;tv,cat;tv,,1.0,0.3098,0.0056
+real,103,,000000393838.jpg,A pot full of vegetables and ready to be cooked.,23.896,,,,,0.4577,0.0064
+real,104,,000000494188.jpg,A black bird sitting next to a couple of people in chairs.,24.412,person;bird;chair,person;bird;chair,,1.0,0.1708,0.0158
+real,105,,000000144300.jpg,A motorcycle parked behind two vans in a parking lot.,18.08,motorcycle,motorcycle,,1.0,0.2743,0.0142
+real,106,,000000090891.jpg,A group of men surrounded by clusters of bananas.,30.992,person;banana,person;banana,,1.0,0.4181,0.0127
+real,107,,000000347693.jpg,The older hospital room looks like it could be remodeled.,20.164,,,,,0.2194,0.0106
+real,108,,000000319935.jpg,A bedroom suite with balcony and lovely view.,26.184,,,,,0.3407,0.005
+real,109,,000000490171.jpg,A man in a wet suit riding on a surfboard with a dog.,29.551,person;dog;surfboard,dog;surfboard,person,0.667,0.1031,0.0007
+real,110,,000000009590.jpg,A group of people sitting around a wooden table.,24.786,person;dining table,person;dining table,,1.0,0.3316,0.0145
+real,111,,000000520707.jpg,People are walking around with their luggage at an airport.,22.61,person;suitcase,person;suitcase,,1.0,0.8346,0.0525
+real,112,,000000476704.jpg,A bike on lamppost next to a red and white bus.,18.197,bicycle;bus,bicycle;bus,,1.0,0.2063,0.0091
+real,113,,000000402774.jpg,A woman is walking down the street with an umbrella in tow.,27.579,person;umbrella,person;umbrella,,1.0,0.2652,0.0009
+real,114,,000000060507.jpg,Player hits ball during major league game at stadium.,26.392,person;sports ball,sports ball,person,0.5,0.3123,0.005
+real,115,,000000514508.jpg,There are many people sitting inside a screen for love tv.,29.662,person;tv,person;tv,,1.0,0.2963,0.0029
+real,116,,000000363188.jpg,Five young people are seen wearing zombie costumes.,28.66,person,person,,1.0,0.1981,0.0172
+real,117,,000000227985.jpg,Two sandwiches on a plate with a slice of tomato on the side.,27.332,sandwich,sandwich,,1.0,0.4401,0.0024
+real,118,,000000076547.jpg,The man is working on his laptop while he waits for the train.,23.932,person;train;laptop,person;train;laptop,,1.0,0.1609,0.0183
+real,119,,000000563349.jpg,A snowboarder is flying in the air over snow.,24.765,person,person,,1.0,0.0862,0.0011
+real,120,,000000447611.jpg,Two people are sticking knives into a laptop.,34.999,person;knife;laptop,person;knife;laptop,,1.0,0.3223,0.0046
+real,121,,000000309964.jpg,A woman and man sit under what appears to be a large blue umbrella on a grassy lot.,25.92,person;umbrella,person;umbrella,,1.0,0.3583,0.0253
+real,122,,000000478474.jpg,A truck that is sitting in the street.,21.289,truck,truck,,1.0,0.2506,0.0241
+real,123,,000000390826.jpg,The panda bear likes to walk in the grass.,26.244,bear,bear,,1.0,0.36,0.0001
+real,124,,000000260266.jpg,A street that has traffic lights that are very high up.,25.666,traffic light,traffic light,,1.0,0.4496,0.0059
+real,125,,000000385719.jpg,Laptop with computer monitors displayed on wooden desk.,26.684,laptop,laptop,,1.0,0.3024,0.02
+real,126,,000000286907.jpg,A bathroom scene with focus on the toilet.,24.349,toilet,toilet,,1.0,0.4744,0.0009
+real,127,,000000154004.jpg,Aer of people sitting down on a beach near water.,23.618,person,person,,1.0,0.2409,0.0018
+real,128,,000000333956.jpg,The ocean sits near a sidewalk and viewing contraption.,24.092,,,,,0.1287,0.0715
+real,129,,000000526103.jpg,"An elephant looks very much like the elephant in the sign outside his enclosure, that is also directly in front of him, that tells visitors about him.",25.664,elephant,elephant,,1.0,0.2651,0.0001
+real,130,,000000184400.jpg,A subway train that is passing over a train bridge.,27.633,train,train,,1.0,0.1949,0.0
+real,131,,000000229849.jpg,An image of a female tennis player that is returning a serve.,28.804,person,,person,0.0,0.3456,0.0116
+real,132,,000000527784.jpg,Two plates that have food on a counter.,20.918,,,,,0.3965,0.0138
+real,133,,000000083531.jpg,A number of hot dogs cooking on a grill.,29.366,hot dog,hot dog,,1.0,0.4275,0.0104
+real,134,,000000187990.jpg,A young boy riding a skate board inside a building.,31.181,person,person,,1.0,0.3248,0.0018
+real,135,,000000516601.jpg,Many people skiing down a snow covered slope.,23.794,person,person,,1.0,0.4982,0.0005
+real,136,,000000104803.jpg,A toilet with glitter paint on it.,33.744,toilet,toilet,,1.0,0.1511,0.0127
+real,137,,000000012667.jpg,A telephone has it receiver replaced with a banana.,31.644,banana,banana,,1.0,0.1319,0.0014
+real,138,,000000104782.jpg,"A street sign reads ""Bacchanalia"" above a stop sign.",41.106,stop sign,stop sign,,1.0,0.5054,0.0029
+real,139,,000000067310.jpg,A man on a skateboard in the air coming on to a ramp.,24.627,person;skateboard,person;skateboard,,1.0,0.2091,0.0078
+real,140,,000000372718.jpg,A glass vase of many flowers with water inside.,23.452,vase,vase,,1.0,0.0437,0.0246
+real,141,,000000217957.jpg,An ornate clock on a building with tree branches.,24.64,clock,clock,,1.0,0.2975,0.1419
+real,142,,000000554156.jpg,A man holding a tennis racket in the air.,24.347,person;tennis racket,person;tennis racket,,1.0,0.5129,0.0014
+real,143,,000000366711.jpg,A man surrounded by lemons and oranges making fresh juice.,28.865,person;orange,orange,person,0.5,0.5412,0.017
+real,144,,000000331075.jpg,A dog that's been playing in the water.,22.507,dog,dog,,1.0,0.0996,0.0011
+real,145,,000000288685.jpg,A man standing next to a herd of white sheep.,20.481,person;sheep,sheep,person,0.5,0.3298,0.0075
+real,146,,000000129135.jpg,Blue and yellow train at a train station in front of a bench.,26.808,train;bench,train;bench,,1.0,0.2267,0.0059
+real,147,,000000577862.jpg,Two giraffe standing next to each other in a field.,20.491,giraffe,giraffe,,1.0,0.2998,0.0017
+real,148,,000000521540.jpg,"A plate with a banana that is cut up, cookies and a spoon on it.",27.775,spoon;banana,spoon;banana,,1.0,0.278,0.0011
+real,149,,000000013546.jpg,Young man on skate board balancing on concrete barrier near sidewalk with small park area near by.,20.951,person,person,,1.0,0.2942,0.0055
+real,150,,000000049269.jpg,A brown horse stands over a light colored dog.,30.382,dog;horse,dog;horse,,1.0,0.5521,0.0873
+real,151,,000000224675.jpg,A woman standing next to a man kneeling down on the ground.,22.143,person,person,,1.0,0.2483,0.011
+real,152,,000000156924.jpg,A man in a black shirt and a woman in a white shirt playing a videogame.,27.995,person,person,,1.0,0.5223,0.0143
+real,153,,000000308476.jpg,A white bear is standing out on the rocks.,26.452,bear,bear,,1.0,0.1378,0.0014
+real,154,,000000529762.jpg,Man taking a picture of food on a table.,23.713,person;dining table,person;dining table,,1.0,0.3135,0.0872
+real,155,,000000410487.jpg,A view of a oven with the food flipped over in it.,26.103,oven,oven,,1.0,0.2641,0.0123
+real,156,,000000113235.jpg,A person feeding a animal a whole carrot.,25.525,person;carrot,carrot,person,0.5,0.3766,0.0066
+real,157,,000000465718.jpg,"A desk with a laptop, two monitors, two speakers, a keyboard, a mouse and a cell phone on it.",27.787,laptop;mouse;keyboard;cell phone,laptop;mouse;keyboard,cell phone,0.75,0.3249,0.0052
+real,158,,000000226984.jpg,A kitchen with an oven with a green rag and an orange rag.,24.171,oven,oven,,1.0,0.6015,0.02
+real,159,,000000464251.jpg,A bird is sitting on a railing next to a potted plant.,26.356,bird;potted plant,bird;potted plant,,1.0,0.829,0.0495
+real,160,,000000261888.jpg,A couple of people that are biking down a road.,22.316,person,person,,1.0,0.2937,0.0019
+real,161,,000000430973.jpg,Large whole pizza pie with cheese and olive toppings.,28.981,pizza,pizza,,1.0,0.6829,0.0414
+real,162,,000000000885.jpg,A male tennis player in white shorts is playing tennis.,24.866,person,,person,0.0,0.4421,0.001
+real,163,,000000459467.jpg,"A small, single person aircraft sits on the runway.",26.484,person;airplane,airplane,person,0.5,0.2117,0.0002
+real,164,,000000379842.jpg,A remote and some booklets on a table.,22.211,dining table;remote,remote,dining table,0.5,0.306,0.0006
+real,165,,000000133343.jpg,A man in large sunglasses and a lose tie.,22.792,person;tie,tie,person,0.5,0.4723,0.0075
+real,166,,000000442746.jpg,A girl is playing in a grassy area.,26.315,person,person,,1.0,0.4414,0.0059
+real,167,,000000579970.jpg,Dimly lit part of a house with light entering window.,24.452,,,,,0.1868,0.0225
+real,168,,000000356612.jpg,A group of cows walking in front of several cars.,28.889,car;cow,car;cow,,1.0,0.1457,0.0028
+real,169,,000000530099.jpg,A orange calico cat on top of a vehicle.,34.262,cat,cat,,1.0,0.087,0.0107
+real,170,,000000543581.jpg,A dog is sitting on the couch in a living room.,23.886,dog;couch,dog;couch,,1.0,0.5808,0.0187
+real,171,,000000155291.jpg,The orange cat is sleepy on the window sill.,26.391,cat,cat,,1.0,0.3867,0.0756
+real,172,,000000281759.jpg,Five ladies standing in the street with umbrellas.,27.094,person;umbrella,person;umbrella,,1.0,0.2418,0.003
+real,173,,000000460160.jpg,A white bird sitting on top of a lake.,23.541,bird,bird,,1.0,0.1945,0.0
+real,174,,000000329447.jpg,Cows in a field being rounded up by a herding dog.,26.935,dog;cow,dog;cow,,1.0,0.3355,0.0038
+real,175,,000000397354.jpg,A family of all ages gather together in a kitchen.,29.345,,,,,0.2381,0.0106
+real,176,,000000281929.jpg,A formally dressed man holding his bike.,31.654,person;bicycle,person;bicycle,,1.0,0.2045,0.0055
+real,177,,000000504415.jpg,A big man running to hit a tennis ball.,28.949,person;sports ball,person;sports ball,,1.0,0.1446,0.0054
+real,178,,000000417285.jpg,A series of photos of two plates with different desserts and another plate with a cup of coffee.,25.33,cup,cup,,1.0,0.5583,0.0284
+real,179,,000000481159.jpg,A horse looking over a fence on a snowy day.,29.247,horse,horse,,1.0,0.1719,0.063
+real,180,,000000335954.jpg,Two cups of fruits placed next to each other.,23.782,cup,cup,,1.0,0.3327,0.0002
+real,181,,000000044877.jpg,A person in a wheel chair swinging a tennis racket.,26.825,person;tennis racket;chair,person;tennis racket,chair,0.667,0.1836,0.0014
+real,182,,000000213033.jpg,An old man standing on the waters edge with an umbrella.,24.042,person;umbrella,person;umbrella,,1.0,0.2807,0.0097
+real,183,,000000436617.jpg,THERE IS A GROUP OF PEOPLE SITTING AT A TABLE.,24.721,person;dining table,dining table,person,0.5,0.3581,0.0025
+real,184,,000000133244.jpg,A man standing in the middle of a tennis court with a large crowd watching.,25.648,person,person,,1.0,0.2822,0.0014
+real,185,,000000559547.jpg,A group of vintage men with baseball attire on them.,29.337,person,person,,1.0,0.0353,0.0
+real,186,,000000292330.jpg,A dog on a baseball field playing with a baseball bat.,29.868,dog;baseball bat,dog;baseball bat,,1.0,0.4234,0.0017
+real,187,,000000272049.jpg,A yellow truck is parked on grass near a jumbo jet on display.,23.644,airplane;truck,airplane;truck,,1.0,0.4307,0.156
+real,188,,000000005001.jpg,A man cutting a ribbon at a ceremony.,24.649,person,person,,1.0,0.386,0.2116
+real,189,,000000519338.jpg,An old rusted train sitting on abandoned train tracks.,26.265,train,train,,1.0,0.3692,0.0455
+real,190,,000000246522.jpg,A building that has a large clock on it.,22.993,clock,clock,,1.0,0.2298,0.0092
+real,191,,000000193162.jpg,A man is right behind a cow on green grass.,22.298,person;cow,person;cow,,1.0,0.3215,0.001
+real,192,,000000471991.jpg,A church with pews running along the sides with a clear center isle.,23.702,,,,,0.4233,0.0177
+real,193,,000000577182.jpg,The wooden park benches are painted dark purple.,25.407,bench,bench,,1.0,0.4544,0.011
+real,194,,000000449432.jpg,Young servicemen and servicewomen stand next to a blue bus with luggage.,30.806,bus;suitcase,bus;suitcase,,1.0,0.1395,0.0035
+real,195,,000000013348.jpg,A JAL jetliner on the tarmac at an airport.,28.946,,,,,0.25,0.0088
+real,196,,000000293324.jpg,Several commercial planes sit on a runway next to an airport.,22.226,airplane,airplane,,1.0,0.3055,0.0041
+real,197,,000000342006.jpg,Water traffic along the Thames by Big Ben.,20.743,,,,,0.218,0.0033
+real,198,,000000300276.jpg,People are at an outdoor lunch table in a park.,12.799,person;dining table,person;dining table,,1.0,0.3431,0.0129
+real,199,,000000038210.jpg,A man on skis riding through a snowy trail.,23.447,person;skis,person;skis,,1.0,0.0786,0.0013
+real,200,,000000286503.jpg,An elephan standing around next to some people.,20.768,person,person,,1.0,0.2484,0.0053
+real,201,,000000368940.jpg,A bathroom with a mirror and a sink.,25.217,sink,sink,,1.0,0.2426,0.0021
+real,202,,000000100274.jpg,An outdoor train yard area with several sets of train tracks and train cars extending down one set of tracks.,29.607,car;train,car;train,,1.0,0.1839,0.0027
+real,203,,000000547502.jpg,Four dogs playing together with a Frisbee in a large field.,28.708,dog;frisbee,dog;frisbee,,1.0,0.4355,0.0062
+real,204,,000000562207.jpg,Three people standing next to an elephant along a river.,30.608,person;elephant,person;elephant,,1.0,0.1766,0.0577
+real,205,,000000224093.jpg,A field with a bunch of cows grazing.,24.361,cow,cow,,1.0,0.0,0.0006
+real,206,,000000533493.jpg,There are a group of friends laughing together and licking out there tongue.,17.104,,,,,0.3593,0.2217
+real,207,,000000343315.jpg,Red fire hydrant on a curb by a street.,22.719,fire hydrant,fire hydrant,,1.0,0.2417,0.0036
+real,208,,000000074256.jpg,This is an image of two women at a train station.,24.685,person;train,person;train,,1.0,0.2324,0.014
+real,209,,000000019786.jpg,Two people with Wii remote controllers near a sofa.,22.019,person;couch;remote,person;couch;remote,,1.0,0.2251,0.0321
+real,210,,000000001532.jpg,Some cars on the freeway are exiting onto Sunset Blvd.,24.213,car,car,,1.0,0.1913,0.0
+real,211,,000000191013.jpg,A picture of a very large clock on the side of a building.,27.447,clock,clock,,1.0,0.4401,0.0053
+real,212,,000000574315.jpg,Cat in front of a laptop looking up from the screen.,23.761,cat;laptop,cat;laptop,,1.0,0.3211,0.0022
+real,213,,000000446651.jpg,A man an a girl riding a motorcycle on a city street.,26.411,person;motorcycle,person;motorcycle,,1.0,0.2903,0.0863
+real,214,,000000021839.jpg,A person crossing a street next to a crosswalk.,24.847,person,person,,1.0,0.5606,0.0118
+real,215,,000000473974.jpg,A number zebras grazing in the woods.,25.743,zebra,zebra,,1.0,0.1821,0.0073
+real,216,,000000266981.jpg,Some people are walking in front of a tall building.,17.941,person,person,,1.0,0.3639,0.0411
+real,217,,000000296969.jpg,A group of giraffes standing around by some trees.,25.17,giraffe,giraffe,,1.0,0.2699,0.005
+real,218,,000000239627.jpg,A double sink full of dirty cups and spoons.,25.756,cup;spoon;sink,cup;spoon;sink,,1.0,0.2003,0.0077
+real,219,,000000176037.jpg,A bus traveling down the road at night.,22.805,bus,bus,,1.0,0.2083,0.0032
+real,220,,000000166664.jpg,"An elephant walking down the road, with a car next to it.",29.082,car;elephant,car;elephant,,1.0,0.1565,0.0001
+real,221,,000000460927.jpg,A majestic bear looks out across a grass plain.,22.043,bear,bear,,1.0,0.0,0.0009
+real,222,,000000051314.jpg,A surfer in a wetsuit sliding through the water.,26.0,person,person,,1.0,0.217,0.0009
+real,223,,000000063602.jpg,A laptop computer is displaying a screen with words.,24.248,laptop,laptop,,1.0,0.6379,0.0092
+real,224,,000000578500.jpg,"The room has red wall, white carpet and matching furniture.",26.384,,,,,0.3434,0.0026
+real,225,,000000118594.jpg,Brown and white cow with long horns standing next to a chain fence.,27.205,cow,cow,,1.0,0.2686,0.0021
+real,226,,000000569976.jpg,A woman is air drying a young child's hair.,28.142,person,person,,1.0,0.2645,0.0004
+real,227,,000000167353.jpg,A large brown wooden clock mounted to a wall.,26.666,clock,clock,,1.0,0.2962,0.0
+real,228,,000000058655.jpg,There is a clock right outside of the tall building.,23.566,clock,clock,,1.0,0.3936,0.0523
+real,229,,000000561679.jpg,A rather dirty looking street sign advertising maintenance on Wednesday.,29.438,,,,,0.4844,0.0367
+real,230,,000000513181.jpg,A boat can be seen at the edge of the water and a building is in the background.,25.79,boat,boat,,1.0,0.3419,0.003
+real,231,,000000024027.jpg,A colorful object is flying through the blue sky.,28.82,,,,,0.1392,0.0006
+real,232,,000000463802.jpg,A stuffed bear is watching a tennis player on television.,32.116,person;bear;tv,person;bear,tv,0.667,0.2879,0.0379
+real,233,,000000348045.jpg,Urinals with signs hanging over them in a restroom.,28.728,,,,,0.049,0.0014
+real,234,,000000556158.jpg,A man on cross country skis at the edge of a trail.,27.941,person;skis,person;skis,,1.0,0.2153,0.0003
+real,235,,000000325347.jpg,A tennis player makes a quick shuffle to return the ball.,28.482,person;sports ball,person,sports ball,0.5,0.4677,0.0034
+real,236,,000000049060.jpg,Some people are standing next to an old steam locomotive.,22.319,person,,person,0.0,0.0742,0.0042
+real,237,,000000546011.jpg,Three zebras standing together in a grassy field.,27.361,zebra,zebra,,1.0,0.4693,0.0187
+real,238,,000000271997.jpg,A photograph portrait of a male teen in coat and tie.,26.256,tie,,tie,0.0,0.2847,0.0
+real,239,,000000173044.jpg,A clock tower stands in front of a large mirrored sky scraper.,29.074,clock,clock,,1.0,0.1745,0.0081
+real,240,,000000039956.jpg,A messy bedroom has one red brick wall.,27.652,,,,,0.593,0.0459
+real,241,,000000394328.jpg,A sign is seen posted above a toilet.,26.18,toilet,toilet,,1.0,0.5703,0.0011
+real,242,,000000205105.jpg,A man holding a tennis racquet on a tennis court.,26.642,person;tennis racket,person;tennis racket,,1.0,0.2226,0.0373
+real,243,,000000180792.jpg,"A bathroom with a toilet, toilet roll and safety rail.",26.364,toilet,toilet,,1.0,0.2067,0.0003
+real,244,,000000346703.jpg,"A series of images showing a man holding a spoon over a lit candle, then serving a cake with it.",28.953,person;spoon;cake,person;spoon;cake,,1.0,0.4958,0.0199
+real,245,,000000412286.jpg,A man holding a tennis racquet hits the ball.,29.857,person;sports ball;tennis racket,person;sports ball;tennis racket,,1.0,0.238,0.0049
+real,246,,000000109118.jpg,A group of men standing and sitting next to each other.,24.826,person,person,,1.0,0.0391,0.0007
+real,247,,000000136915.jpg,A man is holding a baseball bat next to a Military dressed man.,29.416,person;baseball bat,person;baseball bat,,1.0,0.1787,0.0016
+real,248,,000000420069.jpg,An informal baseball game is held in an open field.,26.988,,,,,0.2815,0.003
+real,249,,000000140840.jpg,Large assortment of kites on large field at outdoor event.,30.292,kite,kite,,1.0,0.2852,0.0056
+real,250,,000000088462.jpg,A yellow school bus traveling down a street.,27.676,bus,bus,,1.0,0.25,0.0051
+real,251,,000000216296.jpg,Competitor with referee looking on green tennis court.,22.757,,,,,0.32,0.0062
+real,252,,000000303863.jpg,A railroad train rides down the tracks near buildings.,18.54,train,train,,1.0,0.2483,0.0097
+real,253,,000000283785.jpg,A man is wearing a costume and speaking to children.,28.873,person,person,,1.0,0.4582,0.0234
+real,254,,000000128675.jpg,Several para-sailers on a lake by the woods.,23.44,,,,,0.4117,0.0168
+real,255,,000000002587.jpg,A banana and donut in the same plastic bag.,31.707,banana;donut,banana;donut,,1.0,0.4741,0.0026
+real,256,,000000532690.jpg,The woman is enjoying playing a Wii interactive video game.,24.722,person,person,,1.0,0.3406,0.0051
+real,257,,000000546325.jpg,Living room featuring a couch and coffee table.,26.056,couch;dining table,couch;dining table,,1.0,0.2575,0.0219
+real,258,,000000242724.jpg,Two very sexy women in bikinis riding horses in the ocean.,32.51,person;horse,person;horse,,1.0,0.243,0.0046
+real,259,,000000089697.jpg,This woman is sitting on a wood bench.,20.819,person;bench,person;bench,,1.0,0.3205,0.012
+real,260,,000000292997.jpg,A car crashed against a light pole in the snow.,27.217,car,car,,1.0,0.1134,0.0021
+real,261,,000000416104.jpg,Many people sitting at different tables under a tent.,24.158,person;dining table,person;dining table,,1.0,0.5147,0.0239
+real,262,,000000383289.jpg,A POLICE OFFICER IS SITTIGN DOWN TALKING.,20.695,,,,,0.2949,0.004
+real,263,,000000229747.jpg,An air plane flies in a dark grey sky.,24.281,airplane,airplane,,1.0,0.0427,0.0001
+real,264,,000000357459.jpg,Small dog waiting for green frisbee to be thrown.,25.343,dog;frisbee,dog;frisbee,,1.0,0.4557,0.0135
+real,265,,000000429761.jpg,Two tennis players on tennis court at net shaking hands.,29.857,person,person,,1.0,0.395,0.0014
+real,266,,000000172649.jpg,A guy wear a short khaki pants and brown tee is on a skate board.,23.861,person,person,,1.0,0.4715,0.0001
+real,267,,000000322429.jpg,A shelf that has a bunch of glass items on it.,20.708,,,,,0.4349,0.022
+real,268,,000000400044.jpg,A person riding a snowboard into the air next to a tall building.,31.649,person;snowboard,person;snowboard,,1.0,0.119,0.006
+real,269,,000000545100.jpg,A business man photographs a city with his cell phone.,30.482,person;cell phone,person;cell phone,,1.0,0.1773,0.0005
+real,270,,000000516804.jpg,A bus stop sign with a large building in the background.,28.945,bus;stop sign,bus;stop sign,,1.0,0.422,0.004
+real,271,,000000031093.jpg,A skateboarder is on top of a cement bowl.,29.636,person;bowl,person,bowl,0.5,0.3346,0.0034
+real,272,,000000296224.jpg,A close up view of a very big pretty city bus.,22.53,bus,bus,,1.0,0.2996,0.0371
+real,273,,000000322895.jpg,A living room that has a bunch of different couches.,19.877,couch,couch,,1.0,0.1259,0.0184
+real,274,,000000317999.jpg,A child in bed with a pacifier looks at a picture book while an adult looks on.,23.509,person;bed;book,person;bed;book,,1.0,0.1889,0.0003
+real,275,,000000080340.jpg,A small child wearing a tie stands with his luggage.,34.228,person;tie;suitcase,person;tie;suitcase,,1.0,0.1803,0.0034
+real,276,,000000436315.jpg,A homemade pizza sits on a metal sheet.,25.715,pizza,pizza,,1.0,0.4468,0.0324
+real,277,,000000231125.jpg,A person putting doughnuts into a bag in a shop.,27.247,person;donut,person;donut,,1.0,0.5942,0.0329
+real,278,,000000001584.jpg,"The red, double decker bus is driving past other buses.",23.203,bus,bus,,1.0,0.3189,0.0004
+real,279,,000000329219.jpg,There is a small puppy on the kitchen floor.,23.324,dog,dog,,1.0,0.2473,0.0002
+real,280,,000000405432.jpg,Various foreign snack foods are on a white table.,24.711,dining table,dining table,,1.0,0.2488,0.0016
+real,281,,000000304817.jpg,Snowboard stuck in a thick collection of trees.,27.534,snowboard,snowboard,,1.0,0.5352,0.0393
+real,282,,000000482477.jpg,A bird is perched on top of a large stick.,21.808,bird,bird,,1.0,0.0753,0.0018
+real,283,,000000435205.jpg,A person holding a teddy bear as she writes on her belly.,30.556,person;teddy bear,person;teddy bear,,1.0,0.665,0.0243
+real,284,,000000279730.jpg,A person holding a sandwich next to a cup of coffee.,16.236,person;cup;sandwich,person;cup;sandwich,,1.0,0.7067,0.0025
+real,285,,000000475484.jpg,There is a bright yellow parking meter on a red sidewalk.,19.964,parking meter,parking meter,,1.0,0.3426,0.0081
+real,286,,000000039551.jpg,A female tennis player prepares to swing at a tennis ball.,24.914,person;sports ball,person,sports ball,0.5,0.3883,0.0061
+real,287,,000000176847.jpg,Black birds picking berries out of the tree.,28.114,bird,bird,,1.0,0.4391,0.0069
+real,288,,000000362434.jpg,A cardboard box with a teddy bear in the street.,33.436,teddy bear,teddy bear,,1.0,0.3689,0.0074
+real,289,,000000287649.jpg,A close up of a cat on a desk near a keyboard.,26.203,cat;keyboard,cat;keyboard,,1.0,0.3654,0.0047
+real,290,,000000550322.jpg,A collection of kitchen utensils in a metal bowl.,23.314,bowl,,bowl,0.0,0.694,0.0431
+real,291,,000000467315.jpg,A glass vase with some flowers inside of it.,19.972,vase,vase,,1.0,0.5687,0.0112
+real,292,,000000510329.jpg,A couple of men holding a black umbrella.,19.054,person;umbrella,person;umbrella,,1.0,0.2232,0.0383
+real,293,,000000469067.jpg,A woman laying down with a cat.,26.183,person;cat,person;cat,,1.0,0.2117,0.0003
+real,294,,000000052462.jpg,Two zebras standing in tall savannah grass near forest brush.,28.141,zebra,zebra,,1.0,0.3091,0.0121
+real,295,,000000214200.jpg,"A red stop sign that reads "" Eating Animals "" below it.",33.51,stop sign,stop sign,,1.0,0.3329,0.025
+real,296,,000000345261.jpg,Two giraffes on the plains looking opposite directions.,28.051,giraffe,giraffe,,1.0,0.2702,0.04
+real,297,,000000274708.jpg,Three skiers skiing down a steep snowy slope.,23.77,person,person,,1.0,0.145,0.0383
+real,298,,000000143961.jpg,A yellow red umbrella in a crowd of people.,24.664,person;umbrella,person;umbrella,,1.0,0.3881,0.0335
+real,299,,000000463849.jpg,River down the middle of a city with many parked boats.,17.065,boat,boat,,1.0,0.2087,0.0049
+real,300,,000000173371.jpg,A plate of pizza with vegetables on it and another pizza next to it.,24.664,pizza,pizza,,1.0,0.33,0.0052
+real,301,,000000540466.jpg,A girl walking a path holding an orange umbrella.,28.823,person;umbrella,person;umbrella,,1.0,0.2717,0.0007
+real,302,,000000192047.jpg,A white sink in a corner underneath a small mirror and light.,26.457,sink,sink,,1.0,0.0447,0.0
+real,303,,000000093154.jpg,A rode that has car and bicycle lane that cars are driving on the left side of the road.,26.749,bicycle;car,bicycle;car,,1.0,0.1536,0.0084
+real,304,,000000315187.jpg,On the road a bus and a car are going.,16.665,car;bus,car;bus,,1.0,0.1571,0.0102
+real,305,,000000142472.jpg,A city filled with lots of vehicles and pedestrian traffic.,17.901,,,,,0.145,0.0519
+real,306,,000000429718.jpg,A black and green train locomotive engine traveling along a railroad track.,21.091,train,train,,1.0,0.2692,0.0058
+real,307,,000000434230.jpg,Various pots and plates displayed next to a woman.,26.277,person,,person,0.0,0.4563,0.0166
+real,308,,000000418961.jpg,Closeup of a decorative gold and grey clock.,23.802,clock,clock,,1.0,0.6465,0.035
+real,309,,000000343453.jpg,A woman is on skis on the ski slope.,25.675,person;skis,person;skis,,1.0,0.1605,0.0212
+real,310,,000000057150.jpg,Two girls are holding a huge stuffed bear near a crowd of kids.,29.834,person;bear,person;bear,,1.0,0.2285,0.003
+real,311,,000000122962.jpg,A classroom of small children eating pizza.,26.496,person;pizza,pizza,person,0.5,0.4333,0.0075
+real,312,,000000433192.jpg,A computer laptop is placed on a bed.,29.237,bed;laptop,bed;laptop,,1.0,0.0686,0.0
+real,313,,000000523100.jpg,A metal bowl filled with orange slices on a table.,22.604,bowl;dining table,bowl;dining table,,1.0,0.6328,0.009
+real,314,,000000360097.jpg,A pile of luggage sitting up against a white fence.,25.206,suitcase,suitcase,,1.0,0.152,0.0084
+real,315,,000000071756.jpg,Two bears are interrupted on their walk by a surprise picture.,27.211,bear,bear,,1.0,0.0044,0.0485
+real,316,,000000205834.jpg,A dog pants next to a bowl of water on the ground.,23.49,dog;bowl,dog;bowl,,1.0,0.2764,0.0217
+real,317,,000000534601.jpg,"A stuffed, white bear is on the bed with a person.",30.512,person;bear;bed,,person;bear;bed,0.0,0.241,0.0117
+real,318,,000000416170.jpg,"A cat perches itself near a window, looking outside.",27.543,cat,cat,,1.0,0.2514,0.0023
+real,319,,000000071938.jpg,A man laying on top of a pillow with a phone on top of his head.,30.579,person;cell phone,person;cell phone,,1.0,0.1891,0.0
+real,320,,000000269121.jpg,A male tennis player with a racket at the court.,30.413,person;tennis racket,person;tennis racket,,1.0,0.1257,0.0016
+real,321,,000000078823.jpg,A dog with a bandana sitting on the trunk of a car.,34.012,car;dog,car;dog,,1.0,0.2628,0.0015
+real,322,,000000580418.jpg,A herd of cattle crossing the street while cars wait behind them.,28.301,car;cow,car;cow,,1.0,0.2256,0.0527
+real,323,,000000306582.jpg,Washed clothing is hung out on a clothesline in a cattle enclosure.,31.228,cow,cow,,1.0,0.3978,0.0104
+real,324,,000000196009.jpg,A couple of carrots sit next to a spoon.,28.171,spoon;carrot,spoon;carrot,,1.0,0.528,0.0045
+real,325,,000000387383.jpg,Two cats lie on a green blanket near a sitting cat.,27.008,cat,cat,,1.0,0.2475,0.0
+real,326,,000000478393.jpg,"Teddybear, kitten and calico cat are all taking a nap on the bed.",32.856,cat;bed,cat;bed,,1.0,0.2474,0.0097
+real,327,,000000123213.jpg,Two teams are playing baseball with the umpire touching the catcher.,20.9,person,,person,0.0,0.3876,0.0018
+real,328,,000000090108.jpg,A small bathroom with an open design concept.,23.122,,,,,0.2242,0.0006
+real,329,,000000208363.jpg,A bunch of people are sitting together eating pizza and talking.,27.641,person;pizza,pizza,person,0.5,0.2507,0.0105
+real,330,,000000489842.jpg,Many children sit around a person in a Santa costume.,27.159,person,person,,1.0,0.0,0.0034
+real,331,,000000129756.jpg,A shepard and his dogs herding a flock of sheep.,27.769,dog;sheep,dog;sheep,,1.0,0.2823,0.0055
+real,332,,000000549055.jpg,A man on a surfboard in the water.,20.247,person;surfboard,person;surfboard,,1.0,0.2036,0.0134
+real,333,,000000555705.jpg,Two striped cats lying with two sneakers on a ledge.,28.587,cat,cat,,1.0,0.338,0.0328
+real,334,,000000220858.jpg,A boat is on the beach while two men dig in the sand in the distance.,22.12,person;boat,person;boat,,1.0,0.176,0.001
+real,335,,000000318455.jpg,Half a cake and two plates of cupcakes on a table.,21.32,cake;dining table,cake;dining table,,1.0,0.1575,0.0003
+real,336,,000000544052.jpg,THERE ARE TOYS TAHT ARE ON THE BEACH.,16.108,,,,,0.1793,0.0621
+real,337,,000000023034.jpg,A man standing on rocks near a man riding horses on a trail in the woods.,25.106,person;horse,person;horse,,1.0,0.2615,0.0076
+real,338,,000000567898.jpg,A plate of food sits next to its dessert.,20.725,,,,,0.4407,0.0082
+real,339,,000000279541.jpg,A display of different pizzas in a restaurant.,24.034,pizza,pizza,,1.0,0.443,0.014
+real,340,,000000056344.jpg,"A desk with a keyboard, mouse and two monitors on it.",22.486,mouse;keyboard,mouse;keyboard,,1.0,0.3087,0.0062
+real,341,,000000162732.jpg,A group of soccer players on a field.,16.431,person,person,,1.0,0.3432,0.0044
+real,342,,000000039769.jpg,Two cats lying near two remotes on a purple sheets.,28.159,cat;remote,cat;remote,,1.0,0.4919,0.013
+real,343,,000000442306.jpg,A little girl standing in a forest holding a black umbrella.,27.232,person;umbrella,person;umbrella,,1.0,0.5173,0.024
+real,344,,000000303499.jpg,Two people riding on the back of horses near a tall building.,23.054,person;horse,person;horse,,1.0,0.315,0.0234
+real,345,,000000132329.jpg,A refrigerator with four plastic bottles and one is dark blue.,26.839,bottle;refrigerator,bottle;refrigerator,,1.0,0.4354,0.0159
+real,346,,000000524742.jpg,A wall covered in graffiti next to a sidewalk.,21.37,,,,,0.4577,0.0033
+real,347,,000000222559.jpg,There are several boats in the water that you can see from the beach.,22.285,boat,boat,,1.0,0.0,0.0023
+real,348,,000000223090.jpg,Some vegetables on a white plate ready to be cut.,26.19,,,,,0.3591,0.0016
+real,349,,000000099053.jpg,A bowl of food that looks like worms and some greens.,22.03,bowl,bowl,,1.0,0.6194,0.0234
+real,350,,000000091495.jpg,"Baseball players, one on the ground, one in the air.",26.395,person,person,,1.0,0.3657,0.0366
+real,351,,000000127394.jpg,A number of people sitting at a table with lots of food.,21.45,person;dining table,dining table,person,0.5,0.627,0.029
+real,352,,000000106389.jpg,A cat is sitting on a bright orange chair.,29.794,cat;chair,cat;chair,,1.0,0.5115,0.014
+real,353,,000000134689.jpg,A giraffe standing in a dirt field near a tree.,25.848,giraffe,giraffe,,1.0,0.3384,0.0019
+real,354,,000000418959.jpg,A bird has it's head below the surface of the water.,26.341,bird,bird,,1.0,0.3471,0.0039
+real,355,,000000396205.jpg,Two animals standing in a grassy field by trees.,21.002,,,,,0.301,0.0002
+real,356,,000000308531.jpg,A tall clock tower with bushes and trees in the foreground.,19.603,clock,,clock,0.0,0.3315,0.0349
+real,357,,000000154000.jpg,A dump truck with a dumpster on the back.,20.88,truck,truck,,1.0,0.1431,0.0071
+real,358,,000000460333.jpg,A little boy sits on a bed with a chair next to it.,23.506,person;chair;bed,person;chair;bed,,1.0,0.573,0.004
+real,359,,000000107226.jpg,The man is riding a bike led by several dogs.,26.748,person;bicycle;dog,person;bicycle;dog,,1.0,0.2643,0.0033
+real,360,,000000070774.jpg,"A motorbike parked, with several bicycles stacked on on the back of it.",28.431,bicycle;motorcycle,bicycle;motorcycle,,1.0,0.0,0.0497
+real,361,,000000016439.jpg,A lap top computer is open and on and is sitting on a desk next to a glass of liquid and a lamp.,28.32,,,,,0.3429,0.0108
+real,362,,000000195754.jpg,A very big country style living room with a wagon wheel.,28.662,,,,,0.6126,0.0296
+real,363,,000000112626.jpg,A large bag that is sitting on awood floor.,26.047,,,,,0.1984,0.0002
+real,364,,000000325527.jpg,A close up of a stuffed animal on a cardboard box.,24.07,teddy bear,teddy bear,,1.0,0.2173,0.0066
+real,365,,000000166918.jpg,A long wooden restaurant table surrounded by people seated.,23.021,person;dining table,dining table,person,0.5,0.3312,0.0275
+real,366,,000000025057.jpg,A man without shirt on is throwing a frisbee.,29.765,person;frisbee,person;frisbee,,1.0,0.3536,0.0184
+real,367,,000000125806.jpg,A couple of black cows in the woods.,20.636,cow,cow,,1.0,0.1655,0.0314
+real,368,,000000287347.jpg,A pretty young lady making a pizza next to a man in a kitchen.,29.106,person;pizza,person;pizza,,1.0,0.5251,0.0112
+real,369,,000000266400.jpg,A lot of motorcycles that are on the road.,22.774,motorcycle,motorcycle,,1.0,0.3157,0.2325
+real,370,,000000024021.jpg,A class picture of the Goodmayes Boys' School in April of 1929.,33.582,person,person,,1.0,0.0,0.0004
+real,371,,000000413404.jpg,A park with benches and lots of trees.,23.435,bench,bench,,1.0,0.3027,0.0029
+real,372,,000000203639.jpg,A woman wearing a dress and a bow tie in a pasture.,24.042,person;tie,person;tie,,1.0,0.3603,0.0212
+real,373,,000000143998.jpg,A group of carrots with an organically grown strip tag around them.,29.279,carrot,carrot,,1.0,0.5476,0.0016
+real,374,,000000059044.jpg,A group of young and older people standing around.,21.684,person,person,,1.0,0.2392,0.0015
+real,375,,000000126226.jpg,Many caps and gloves sit in front of the players in a baseball dugout.,31.544,person;baseball glove,person;baseball glove,,1.0,0.4061,0.0167
+real,376,,000000404191.jpg,The side of a white refrigerator with a lot of writing on it.,29.057,refrigerator,refrigerator,,1.0,0.4261,0.0003
+real,377,,000000199551.jpg,Boy sleeping with no blanket in a large bed.,25.159,person;bed,person;bed,,1.0,0.3945,0.0013
+real,378,,000000364884.jpg,A half pipe snowboarder performing tricks in a show.,24.151,person,person,,1.0,0.1806,0.0018
+real,379,,000000295713.jpg,A woman sitting on a bench next to a statue sitting on a bench.,28.571,person;bench,person;bench,,1.0,0.1891,0.0026
+real,380,,000000507975.jpg,Some very pretty horses with riders in the grass.,20.246,horse,horse,,1.0,0.4202,0.017
+real,381,,000000239773.jpg,Baseball player in blue and white uniform swinging at a ball.,19.479,person;sports ball,person;sports ball,,1.0,0.5505,0.0081
+real,382,,000000251065.jpg,The small bathroom has a toilet with a black seat.,23.68,toilet,toilet,,1.0,0.3261,0.0151
+real,383,,000000403584.jpg,People standing in an over cast ski looking out to sea with surf boards.,24.17,person;surfboard,person;surfboard,,1.0,0.3979,0.0568
+real,384,,000000134886.jpg,A playing flying over a van with multiple people around it.,18.065,person,person,,1.0,0.135,0.0
+real,385,,000000113720.jpg,Two people sit at a table with two pizzas.,25.335,person;pizza;dining table,person;pizza;dining table,,1.0,0.4854,0.0102
+real,386,,000000460379.jpg,Giraffes stand in a field surrounded by woods in a zoo.,28.185,giraffe,giraffe,,1.0,0.3364,0.0073
+real,387,,000000096427.jpg,Children in a gym playing a game of badminto.,18.084,person,person,,1.0,0.4707,0.0116
+real,388,,000000297578.jpg,Man in tan suit walking down a city street lighting a cigarette.,25.572,person,person,,1.0,0.1562,0.0399
+real,389,,000000256518.jpg,A plate full of different types of foods.,19.703,,,,,0.3753,0.0095
+real,390,,000000486112.jpg,A man is spraying an elephant with a water hose.,32.414,person;elephant,person;elephant,,1.0,0.2029,0.0044
+real,391,,000000377723.jpg,A group of people that are standing outside of a bus.,22.195,person;bus,bus,person,0.5,0.1999,0.0032
+real,392,,000000232646.jpg,A stop sign is standing next to a road in the snow.,30.206,stop sign,stop sign,,1.0,0.0542,0.0059
+real,393,,000000156076.jpg,Some people are seen eating several large pizzas.,27.145,person;pizza,person;pizza,,1.0,0.4946,0.0115
+real,394,,000000507893.jpg,"A bare white bathroom with a bathtub, window, a sink and a toilet.",25.548,toilet;sink,sink,toilet,0.5,0.2999,0.0027
+real,395,,000000433243.jpg,A giraffe eats next to a zebra among some rocks.,25.52,zebra;giraffe,zebra;giraffe,,1.0,0.5196,0.0494
+real,396,,000000572900.jpg,A man tosses a frisbee across to his friend.,23.402,person;frisbee,person;frisbee,,1.0,0.1247,0.0022
+real,397,,000000047740.jpg,A man laying on top of a sandy beach.,25.118,person,person,,1.0,0.3294,0.0005
+real,398,,000000146363.jpg,A beach chair and umbrella sit empty near the water.,27.551,umbrella;chair,umbrella;chair,,1.0,0.2596,0.0073
+real,399,,000000101780.jpg,A giraffe reaching for a tree branch on a sandy zoo lot.,23.344,giraffe,giraffe,,1.0,0.4198,0.0259
+real,400,,000000308165.jpg,A man on a skateboard in mid air going over a cone in some dirt.,31.028,person;skateboard,person;skateboard,,1.0,0.2791,0.0289
+real,401,,000000090284.jpg,Woman playing in a tennis match in a tennis court.,22.532,person,person,,1.0,0.6736,0.0057
+real,402,,000000248400.jpg,Man displaying open pizza box with message written on inside.,28.173,person;pizza,pizza,person,0.5,0.3376,0.0034
+real,403,,000000251824.jpg,A person is removing an object from the plastic casing.,27.612,person,person,,1.0,0.53,0.0043
+real,404,,000000230993.jpg,"Two women walk outside, both holding up umbrellas.",24.934,person;umbrella,person;umbrella,,1.0,0.737,0.0858
+real,405,,000000167540.jpg,An airplane flying in a cloudy blue sky.,22.993,airplane,airplane,,1.0,0.5109,0.003
+real,406,,000000288062.jpg,A colorful toilet seat open in a toilet stall.,19.992,toilet,toilet,,1.0,0.6375,0.0106
+real,407,,000000447465.jpg,A person on skis with ski poles standing at the top of a hill.,20.615,person;skis,person;skis,,1.0,0.2394,0.0026
+real,408,,000000089761.jpg,A toilet missing the back section sitting next to a tree.,30.947,toilet,toilet,,1.0,0.289,0.024
+real,409,,000000152740.jpg,A herd of cows grazing in a grassy field.,24.128,cow,cow,,1.0,0.417,0.0007
+real,410,,000000312213.jpg,A cat sitting by a laptop but staring at a person.,26.198,person;cat;laptop,cat;laptop,person,0.667,0.159,0.0021
+real,411,,000000307658.jpg,A picture of a grizzly bear in the wild.,24.275,bear,bear,,1.0,0.4316,0.0007
+real,412,,000000226130.jpg,Two hot dogs on a white plate with piece of parsley.,28.636,hot dog,hot dog,,1.0,0.8208,0.0747
+real,413,,000000073118.jpg,Two stuffed brown teddy bears sitting next to a wall.,25.521,teddy bear,teddy bear,,1.0,0.3552,0.0002
+real,414,,000000141821.jpg,There is a very large pizza with different toppings on it.,23.453,pizza,pizza,,1.0,0.2224,0.0001
+real,415,,000000261732.jpg,"A male tennis player jumping in the air while swinging his tennis racket, on a hard surface court, with a scoreboard behind him.",28.665,person;tennis racket,person;tennis racket,,1.0,0.5398,0.0191
+real,416,,000000278463.jpg,A view of a laptop sitting on a desk with clutter around it.,26.646,laptop,laptop,,1.0,0.2283,0.0027
+real,417,,000000077396.jpg,A tabby cat and a black and white cat looking for trouble.,24.196,cat,cat,,1.0,0.2992,0.0032
+real,418,,000000243148.jpg,A lady seems to be attending to a fallen toddler.,21.268,person,person,,1.0,0.3642,0.0066
+real,419,,000000271471.jpg,A bunch of bananas on a plate on a counter.,21.164,banana,banana,,1.0,0.7088,0.0219
+real,420,,000000203095.jpg,A wooden cutting board topped with different cuts of meat.,19.159,,,,,0.3426,0.0008
+real,421,,000000369310.jpg,A boy wearing a helmet is playing video games.,23.865,person,person,,1.0,0.5027,0.0059
+real,422,,000000552371.jpg,Close up of two horses inside of the fence.,23.786,horse,horse,,1.0,0.5253,0.0319
+real,423,,000000556498.jpg,Two black signs that are on the side of a pole.,19.852,,,,,0.2319,0.113
+real,424,,000000229753.jpg,Two giraffes are standing next to a tree trunk.,28.626,giraffe,giraffe,,1.0,0.2759,0.0573
+real,425,,000000117425.jpg,A young child looking at a birthday cupcake.,30.016,person;cake,cake,person,0.5,0.4804,0.0069
+real,426,,000000179285.jpg,A tennis ball sitting on top of a tennis racket.,27.319,sports ball;tennis racket,sports ball;tennis racket,,1.0,0.5387,0.0033
+real,427,,000000151000.jpg,A woman taking pictures on a busy street.,25.773,person,person,,1.0,0.2658,0.0157
+real,428,,000000497568.jpg,A commercial plane being serviced by two people.,17.442,person;airplane,airplane,person,0.5,0.116,0.1443
+real,429,,000000355257.jpg,A girl in a hospital bed with an IV and monitors.,26.96,person;bed,person;bed,,1.0,0.2831,0.0253
+real,430,,000000565778.jpg,Blue train car sitting on a train track near tunnel.,24.971,car;train,train,car,0.5,0.4302,0.0195
+real,431,,000000466125.jpg,A little girl that is standing under an umbrella.,28.556,person;umbrella,person;umbrella,,1.0,0.6038,0.0172
+real,432,,000000005992.jpg,A group of shaggy haired sheep standing beside a building.,27.145,sheep,sheep,,1.0,0.2611,0.0206
+real,433,,000000359833.jpg,A kid is reaching up to some apples.,28.36,person;apple,person;apple,,1.0,0.3111,0.0
+real,434,,000000379476.jpg,Many tables next to each other in a row.,18.002,dining table,dining table,,1.0,0.3939,0.0075
+real,435,,000000438226.jpg,A sandwich cut in half is on a plate with macaroni.,25.18,sandwich,sandwich,,1.0,0.6137,0.0113
+real,436,,000000475904.jpg,A white swan swimming through a lake next to a boat.,24.83,boat;bird,boat;bird,,1.0,0.2174,0.0103
+real,437,,000000356125.jpg,A elephant reaching out with some thing with its nose.,26.925,elephant,elephant,,1.0,0.1633,0.0132
+real,438,,000000440475.jpg,"A room with a Tv, potted plant, tables and chairs.",23.995,chair;potted plant;dining table;tv,chair;potted plant;dining table;tv,,1.0,0.5167,0.0174
+real,439,,000000325114.jpg,A white urinal white tiles a red table with a dish.,24.33,dining table,dining table,,1.0,0.1976,0.0
+real,440,,000000349837.jpg,A row of refrigerator freezers sitting next to each other.,27.199,refrigerator,refrigerator,,1.0,0.2633,0.0003
+real,441,,000000010363.jpg,Grey color cat standing on hood of car in garage.,32.218,car;cat,car;cat,,1.0,0.2581,0.0005
+real,442,,000000084674.jpg,A woman is holding a baby with another young boy beside her.,25.957,person,person,,1.0,0.4961,0.0046
+real,443,,000000215778.jpg,There is a lap top computer on the desk.,21.734,,,,,0.2817,0.0172
+real,444,,000000201426.jpg,Two small children sit at the table and eat pizza.,26.2,person;pizza;dining table,pizza;dining table,person,0.667,0.4645,0.0051
+real,445,,000000280918.jpg,Two ladies taking a turkey outside of an oven.,33.163,person;oven,person;oven,,1.0,0.3109,0.0066
+real,446,,000000245576.jpg,A yellow tabby cat is shown smelling a keyboard.,34.895,cat;keyboard,cat;keyboard,,1.0,0.4877,0.0792
+real,447,,000000363072.jpg,A train on a track near many trees.,18.941,train,train,,1.0,0.2501,0.0007
+real,448,,000000420840.jpg,A young toddler with food on her face sticking out her tongue.,31.345,person,person,,1.0,0.4427,0.0047
+real,449,,000000189213.jpg,Garbage and old chairs are thrown onto a curb.,24.201,chair,chair,,1.0,0.408,0.017
+real,450,,000000348012.jpg,A pair of black scissors sitting on a role of tape.,22.639,scissors,scissors,,1.0,0.1512,0.0102
+real,451,,000000100238.jpg,Some people posting in front of a camera for a picture.,19.977,person,person,,1.0,0.2149,0.0617
+real,452,,000000017627.jpg,Cars are parked on the street near an old building.,20.178,car,car,,1.0,0.3048,0.0037
+real,453,,000000395575.jpg,A bench in a green park overlooks a reflecting pool.,28.194,bench,bench,,1.0,0.5544,0.0517
+real,454,,000000476119.jpg,A person wearing a motorcycle helmet is riding a skateboard.,26.428,person;motorcycle;skateboard,person;skateboard,motorcycle,0.667,0.5098,0.0847
+real,455,,000000474344.jpg,A man holding a baseball bat at a home plate.,23.728,person;baseball bat,person;baseball bat,,1.0,0.4346,0.0074
+real,456,,000000423506.jpg,Two men with ties on smiling next to each other.,28.429,person;tie,person;tie,,1.0,0.3471,0.0045
+real,457,,000000070048.jpg,"A dinner tray with soup, salad, drink, and sandwich with condiments.",26.797,sandwich,sandwich,,1.0,0.282,0.0342
+real,458,,000000165351.jpg,Blueberry pancakes with slices bananas and glaze on top.,24.268,banana,banana,,1.0,0.4918,0.0035
+real,459,,000000470773.jpg,"A pastry station, with an assortment of fillings and sauces.",29.068,,,,,0.2236,0.0629
+real,460,,000000183246.jpg,Traffic lights being repaired and/or replaced by a man.,24.36,person;traffic light,traffic light,person,0.5,0.1585,0.0536
+real,461,,000000018380.jpg,A group of people sit around a big table.,23.519,person;dining table,dining table,person,0.5,0.5378,0.0285
+real,462,,000000129945.jpg,A baseball player swings the bat while the catcher & umpire look on.,26.833,person;baseball bat,person;baseball bat,,1.0,0.4058,0.0025
+real,463,,000000212166.jpg,A small child is eating out of a tray.,25.437,person,person,,1.0,0.482,0.0279
+real,464,,000000334521.jpg,A couple of giraffe standing next to each other.,25.566,giraffe,giraffe,,1.0,0.1783,0.0075
+real,465,,000000156278.jpg,Some pots and pans a clock a sink and some cabinets.,25.194,sink;clock,sink;clock,,1.0,0.2448,0.0019
+real,466,,000000383921.jpg,A herd of large elephants in a pool of water.,25.618,elephant,elephant,,1.0,0.3355,0.0185
+real,467,,000000067315.jpg,A view of a man wearing a casual shirt and tie.,23.843,person;tie,person;tie,,1.0,0.6273,0.1039
+real,468,,000000036660.jpg,A woman with pretty painted toe nails standing in front of a broken cell phone.,33.471,person;cell phone,person;cell phone,,1.0,0.6235,0.0118
+real,469,,000000172396.jpg,A pizza displayed in an oven with the door open.,28.18,pizza;oven,pizza;oven,,1.0,0.2863,0.0097
+real,470,,000000048924.jpg,A parked motorcycle next to a green tent.,27.855,motorcycle,motorcycle,,1.0,0.3045,0.0074
+real,471,,000000066523.jpg,A bed topped with three white pillows covered in a canopy.,28.495,bed,bed,,1.0,0.154,0.0003
+real,472,,000000029393.jpg,A brown dog standing on a wooden bench near a lemon tree.,34.195,bench;dog,dog,bench,0.5,0.3335,0.0305
+real,473,,000000172946.jpg,People are standing around playing a video game.,23.944,person,person,,1.0,0.24,0.0003
+real,474,,000000376856.jpg,A clock is at the top of a tall brick building.,28.674,clock,clock,,1.0,0.414,0.0019
+real,475,,000000131556.jpg,A man wearing skis is posing for the camera.,24.415,person;skis,person;skis,,1.0,0.1154,0.1588
+real,476,,000000047121.jpg,A cat drinking from a sink faucet that was left running.,28.165,cat;sink,cat;sink,,1.0,0.151,0.0012
+real,477,,000000349302.jpg,Two giraffes standing under a tree to get some shade.,27.806,giraffe,giraffe,,1.0,0.2409,0.0053
+real,478,,000000484404.jpg,A couple of buses that are parked next to each other.,21.118,bus,bus,,1.0,0.119,0.0503
+real,479,,000000459954.jpg,A woman peaking around a pile of old refrigerators.,34.782,person;refrigerator,person;refrigerator,,1.0,0.1249,0.0064
+real,480,,000000314709.jpg,A person riding skis on a snowy slope.,28.788,person;skis,person;skis,,1.0,0.1086,0.0005
+real,481,,000000190140.jpg,A man driving a boat with his dog looking out over the bow.,27.672,person;boat;dog,person;boat;dog,,1.0,0.3821,0.0033
+real,482,,000000213830.jpg,Two people playing a doubles match on a tennis court.,27.438,person,person,,1.0,0.3716,0.0041
+real,483,,000000007281.jpg,Two people on horses on a beach readying for a picture.,27.828,person;horse,person;horse,,1.0,0.2063,0.0001
+real,484,,000000089078.jpg,A woman that is standing on a snowboard in the snow.,30.043,person;snowboard,person;snowboard,,1.0,0.1539,0.0001
+real,485,,000000523194.jpg,A yellow fire hydrant by a wall and a sign.,27.715,fire hydrant,fire hydrant,,1.0,0.3889,0.0054
+real,486,,000000579070.jpg,A group of people sitting at a table with many small sip cups.,28.059,person;cup;dining table,person;cup;dining table,,1.0,0.6023,0.01
+real,487,,000000213605.jpg,A bus sits parked next to a building.,21.17,bus,bus,,1.0,0.2124,0.0222
+real,488,,000000523175.jpg,A spoon resting on the edge of a bowl of soup.,20.467,spoon;bowl,spoon;bowl,,1.0,0.5917,0.008
+real,489,,000000512194.jpg,A white pitcher holding flowers in a window sill.,26.617,,,,,0.5807,0.0391
+real,490,,000000237517.jpg,A dinner table with two plates and two bowls of food.,20.776,bowl;dining table,bowl;dining table,,1.0,0.358,0.0107
+real,491,,000000500423.jpg,"An orange, white, and gray train is sitting at the platform.",26.56,train,train,,1.0,0.2841,0.0015
+real,492,,000000474078.jpg,A baseball player bunting at a baseball on a field.,29.1,person,person,,1.0,0.3082,0.0029
+real,493,,000000454067.jpg,A man standing in front of a TV holding a Wii game controller.,30.783,person;tv,person;tv,,1.0,0.2273,0.0042
+real,494,,000000091500.jpg,Two kids hanging out playing video games on folding chairs.,29.179,person;chair,person;chair,,1.0,0.4441,0.0001
+real,495,,000000433515.jpg,A large colorful kite is being flown over a field.,27.774,kite,kite,,1.0,0.3168,0.0022
+real,496,,000000253386.jpg,A medium sized dog is standing with some people.,20.229,person;dog,dog,person,0.5,0.3365,0.0951
+real,497,,000000252776.jpg,A tennis player anticipating the ball on the court.,29.115,person;sports ball,person,sports ball,0.5,0.2973,0.0043
+real,498,,000000298251.jpg,A herd of zebra standing on a dry grass field.,28.669,zebra,zebra,,1.0,0.366,0.0005
+real,499,,000000570782.jpg,Three computers sit opened on top of the desk.,26.15,,,,,0.1483,0.0359
+real,500,,000000397279.jpg,A man in a defensive stance on a tennis court.,27.547,person,person,,1.0,0.2759,0.0015
+real,501,,000000077595.jpg,A close up of a cat laying next to a laptop.,23.456,cat;laptop,cat;laptop,,1.0,0.2997,0.0043
+real,502,,000000153782.jpg,A large clock on top of a large building.,21.165,clock,clock,,1.0,0.4488,0.025
+real,503,,000000579091.jpg,A plate of broccoli and meat on a table.,27.399,broccoli;dining table,broccoli,dining table,0.5,0.4991,0.0131
+real,504,,000000416269.jpg,A passenger train sitting on a track next to a building.,25.854,train,train,,1.0,0.578,0.0456
+real,505,,000000515350.jpg,A surfer riding the inside of the curve of a wave.,25.619,person,person,,1.0,0.2795,0.0055
+real,506,,000000304560.jpg,A black ct with green eyes sitting in the sun.,27.81,,,,,0.2858,0.0059
+real,507,,000000519569.jpg,A kitchen is shown with chairs and an oven.,21.384,chair;oven,chair;oven,,1.0,0.418,0.0016
+real,508,,000000450686.jpg,A hand holding a smart phone with apps on a screen.,27.147,cell phone,cell phone,,1.0,0.166,0.0134
+real,509,,000000246968.jpg,A woman standing in a kitchen preparing food.,23.328,person,person,,1.0,0.5151,0.0235
+real,510,,000000491216.jpg,A cat is walking across a rug on a kitchen floor.,25.274,cat,cat,,1.0,0.1806,0.0368
+real,511,,000000180878.jpg,"A bag, toy car, shoe, and iPhone are on the table.",22.737,car;dining table,car;dining table,,1.0,0.3114,0.0136
+real,512,,000000482719.jpg,A clear glass bowl with bananas and plums in it.,28.964,bowl;banana,bowl;banana,,1.0,0.5032,0.006
+real,513,,000000399560.jpg,A cat is sitting in a partially closed laptop.,28.669,cat;laptop,cat;laptop,,1.0,0.2229,0.0302
+real,514,,000000255824.jpg,A half eaten eclaire on a white plate.,31.555,,,,,0.358,0.0007
+real,515,,000000367082.jpg,A black and tan dog sits in an easy chair near a window with a polka dot shade.,31.05,dog;chair,dog;chair,,1.0,0.4807,0.0666
+real,516,,000000119995.jpg,A tennis player swinging his racket on a tennis court.,27.583,person;tennis racket,person;tennis racket,,1.0,0.3389,0.025
+real,517,,000000022371.jpg,A man that is sitting at a desk with a pen and laptop.,22.004,person;laptop,person;laptop,,1.0,0.1589,0.0033
+real,518,,000000458790.jpg,A view from the inside of a train from a side window.,26.956,train,,train,0.0,0.2067,0.0462
+real,519,,000000447088.jpg,A group of men on a field playing baseball.,26.09,person,person,,1.0,0.4714,0.0101
+real,520,,000000343149.jpg,People walking and standing in front of a building with a clock on it.,25.263,person;clock,person;clock,,1.0,0.2324,0.0027
+real,521,,000000170739.jpg,A couple of elephants are standing behind a fence.,23.99,elephant,elephant,,1.0,0.2036,0.0344
+real,522,,000000273712.jpg,A large red fridge is sitting on the red carpet.,25.279,refrigerator,refrigerator,,1.0,0.2154,0.0014
+real,523,,000000164602.jpg,A guy and a pretty girl taking a picture in the mirror.,25.991,person,person,,1.0,0.4684,0.0021
+real,524,,000000437514.jpg,There is a park bench outside a store with a potted tree next to it.,27.307,bench,bench,,1.0,0.2489,0.0007
+real,525,,000000499622.jpg,A police officer riding a wide white motorcycle.,26.915,motorcycle,motorcycle,,1.0,0.3063,0.0263
+real,526,,000000166509.jpg,A road with some trees on both sides of it.,23.448,,,,,0.4269,0.0084
+real,527,,000000463174.jpg,A tennis player swinging a racket at a ball.,22.329,person;sports ball;tennis racket,person;sports ball;tennis racket,,1.0,0.5383,0.0127
+real,528,,000000110282.jpg,A stop sign that is on the side of a pole.,18.997,stop sign,,stop sign,0.0,0.3229,0.294
+real,529,,000000367095.jpg,Adults working in open office setting at desks.,25.625,person,person,,1.0,0.3603,0.0563
+real,530,,000000016010.jpg,A bunch of zebras playing on a grassy field.,23.697,zebra,zebra,,1.0,0.253,0.0019
+real,531,,000000106912.jpg,A person rising a skate board in a lot.,21.184,person,person,,1.0,0.3149,0.0035
+real,532,,000000385029.jpg,"A slice of pizza, greens, two wine glasses with two bottles on the table.",26.853,bottle;wine glass;pizza;dining table,bottle;wine glass;pizza;dining table,,1.0,0.5504,0.0031
+real,533,,000000226058.jpg,A boy and girl teddy bear are posed next to each other on a couch.,33.529,person;couch;teddy bear,couch;teddy bear,person,0.667,0.4701,0.0004
+real,534,,000000504439.jpg,Two zebras that are facing different directions in an enclosure.,27.123,zebra,zebra,,1.0,0.1037,0.0084
+real,535,,000000532071.jpg,A black bear lying down in the grass next to trees.,26.658,bear,bear,,1.0,0.2854,0.0029
+real,536,,000000491130.jpg,A person is in the air on a snowboard.,26.893,person;snowboard,person;snowboard,,1.0,0.215,0.007
+real,537,,000000136334.jpg,A person skiing down a hill maneuvers around a flag.,28.088,person,person,,1.0,0.1449,0.0001
+real,538,,000000445675.jpg,A large giraffe is standing near a body of water in a field.,29.741,giraffe,giraffe,,1.0,0.0541,0.0
+real,539,,000000109976.jpg,This is a small kitchen with white cabinets and appliances.,27.59,,,,,0.0241,0.0
+real,540,,000000121591.jpg,An incredible picture of an individual in the stillness movement.,16.835,,,,,0.2343,0.1391
+real,541,,000000092839.jpg,A white polar bear is laying down in its pen.,26.088,bear,bear,,1.0,0.2803,0.0065
+real,542,,000000383621.jpg,A large commercial airplane taking off into the sky.,25.377,airplane,airplane,,1.0,0.0909,0.0002
+real,543,,000000059635.jpg,A group of people with surf boards near a big wave.,19.948,person;surfboard,person;surfboard,,1.0,0.0,0.0175
+real,544,,000000564133.jpg,Pack of 6 elephants walking through the native brush.,25.053,elephant,elephant,,1.0,0.2361,0.0007
+real,545,,000000216516.jpg,A man that is standing on ski's in the snow.,23.16,person,person,,1.0,0.133,0.0005
+real,546,,000000457078.jpg,"A room with a cluttered desk, lots of collectible items on shelves and many posters on the walls.",26.343,,,,,0.1723,0.0033
+real,547,,000000092177.jpg,The birthday cake has dark and light blue frosting.,22.727,cake,cake,,1.0,0.5014,0.0126
+real,548,,000000482100.jpg,Two toilets sit outside on the pavement next to a yard with many decorations.,29.576,toilet,toilet,,1.0,0.3064,0.0124
+real,549,,000000568290.jpg,A bus driving down a road by some tall trees and buildings.,22.744,bus,bus,,1.0,0.2874,0.0052
+real,550,,000000532901.jpg,A daybed in a sitting rooms with a fireplace.,29.389,,,,,0.2336,0.004
+real,551,,000000060770.jpg,A couple of giraffes are standing by trees and grass.,21.292,giraffe,giraffe,,1.0,0.2224,0.0039
+real,552,,000000029640.jpg,"A pan is filled with broccoli, peppers, and diced sausage.",33.944,broccoli,broccoli,,1.0,0.6435,0.0178
+real,553,,000000519522.jpg,The Big Ben clock tower towering over the city of London.,25.819,clock,clock,,1.0,0.3016,0.0118
+real,554,,000000263860.jpg,Two tusked elephants fighting on grass in the wild.,29.264,elephant,elephant,,1.0,0.072,0.0117
+real,555,,000000384527.jpg,The furniture is posed in the room with a sign that says do not touch.,21.597,,,,,0.315,0.0611
+real,556,,000000244099.jpg,A person riding a horse through a field.,23.853,person;horse,person;horse,,1.0,0.2631,0.0001
+real,557,,000000131379.jpg,A brown crust of pie with strawberry filing.,23.401,,,,,0.5403,0.002
+real,558,,000000574520.jpg,A man riding a wave on top of a yellow board.,29.645,person,person,,1.0,0.3749,0.0241
+real,559,,000000276921.jpg,Two teddy ears are hanging in a window.,27.651,,,,,0.4206,0.076
+real,560,,000000460967.jpg,A big bus in a parking lot next to a big building.,23.384,bus,bus,,1.0,0.1305,0.0139
+real,561,,000000038678.jpg,A woman in striped shirt holding a plate with a bagel on it.,26.907,person,person,,1.0,0.3518,0.0304
+real,562,,000000068833.jpg,"Look in the kitchen shows refrigerator, sink, tv and a microwave.",22.868,tv;microwave;sink;refrigerator,tv;microwave;refrigerator,sink,0.75,0.7018,0.0218
+real,563,,000000229221.jpg,A black and white cow is standing in a field.,27.387,cow,cow,,1.0,0.0,0.1673
+real,564,,000000426203.jpg,A skateboarder is grinding on a black rail.,29.974,person,person,,1.0,0.1898,0.0102
+real,565,,000000502347.jpg,"A plane passing over a harbor, on a clear day.",26.919,airplane,airplane,,1.0,0.3187,0.001
+real,566,,000000334719.jpg,A woman and kids on a beach with a large rocky area in background.,28.168,person,person,,1.0,0.3427,0.0003
+real,567,,000000167486.jpg,A man on a bicycle watching someone on stage.,26.18,person;bicycle,person;bicycle,,1.0,0.5419,0.0375
+real,568,,000000199442.jpg,A man riding a wave on top of a surfboard.,26.527,person;surfboard,person;surfboard,,1.0,0.1912,0.0027
+real,569,,000000178469.jpg,An open laptop computer sitting on top of a wooden table.,23.201,dining table;laptop,dining table;laptop,,1.0,0.269,0.0059
+real,570,,000000209747.jpg,Kitten looking puzzled sitting in a bathroom sink.,29.705,cat;sink,cat;sink,,1.0,0.1317,0.0
+real,571,,000000166563.jpg,A giant elephant is next to the Aurora rents sign.,35.822,elephant,elephant,,1.0,0.0376,0.0028
+real,572,,000000162543.jpg,Elephants in a zoo close to buildings.,25.161,elephant,elephant,,1.0,0.2864,0.0536
+real,573,,000000040083.jpg,A vintage photo of some people sitting under an umbrella.,20.359,person;umbrella,person;umbrella,,1.0,0.0,0.0276
+real,574,,000000369442.jpg,A group of men and goats on side of street under a tree.,24.554,person,person,,1.0,0.4755,0.0134
+real,575,,000000371552.jpg,Parents watching young boys playing soccer on a green field.,18.234,person,person,,1.0,0.2632,0.0008
+real,576,,000000192191.jpg,A frozen pizza is coming out of an oven.,29.908,pizza;oven,pizza;oven,,1.0,0.4115,0.0139
+real,577,,000000573008.jpg,A giant Colgate clock sitting on the side of a river.,31.509,clock,clock,,1.0,0.1199,0.0001
+real,578,,000000527616.jpg,A picture of someone in the TV on the wall.,19.868,tv,tv,,1.0,0.2855,0.0093
+real,579,,000000195842.jpg,A room that has a lady with a remote in hand.,21.195,person;remote,remote,person,0.5,0.4761,0.0184
+real,580,,000000284106.jpg,"A plate of food, and a bowl of white rice.",19.926,bowl,bowl,,1.0,0.5486,0.0689
+real,581,,000000304545.jpg,"A small carry-on bag, strapped to the handle of a larger suitcase from the same set of luggage.",26.348,suitcase,suitcase,,1.0,0.1427,0.0078
+real,582,,000000274687.jpg,A black road bicycle leaning against a bed.,25.482,bicycle;bed,bicycle;bed,,1.0,0.2439,0.0032
+real,583,,000000001296.jpg,A woman checking her cell phone with a hello kitty case.,28.449,person;cat;cell phone,person;cell phone,cat,0.667,0.3494,0.0261
+real,584,,000000495054.jpg,Airplane parked at an airport in the city.,21.846,airplane,airplane,,1.0,0.1752,0.0098
+real,585,,000000038829.jpg,A man riding a bicycle with a boy on the back of it.,24.998,person;bicycle,person;bicycle,,1.0,0.5046,0.0497
+real,586,,000000565045.jpg,Blue bathroom with two white towels hanging by the shower.,24.801,,,,,0.1933,0.0002
+real,587,,000000505169.jpg,A bath room with a stand up shower and a toilet.,25.06,toilet,toilet,,1.0,0.1562,0.0006
+real,588,,000000474881.jpg,Horned mountain goats enjoying green grass next to the snow.,26.642,,,,,0.3494,0.0096
+real,589,,000000353970.jpg,This cat is looking up from a chair.,22.341,cat;chair,cat;chair,,1.0,0.1057,0.0
+real,590,,000000009891.jpg,Group of men taking their suitcases out of a car.,27.807,person;car;suitcase,person;car;suitcase,,1.0,0.1791,0.0224
+real,591,,000000276804.jpg,A person stands at the base ready to hit a ball.,23.233,person;sports ball,person,sports ball,0.5,0.2846,0.0073
+real,592,,000000149568.jpg,A man and two dogs playing with an object.,20.044,person;dog,person;dog,,1.0,0.2011,0.0002
+real,593,,000000474095.jpg,A man on the toilet drinking a beer and smoking a cigarette.,29.375,person;toilet,person;toilet,,1.0,0.0,0.0014
+real,594,,000000407650.jpg,A person jumping a snow board in the air.,27.931,person,person,,1.0,0.4203,0.0019
+real,595,,000000212895.jpg,A single giraffe standing in the middle of a field.,28.01,giraffe,giraffe,,1.0,0.2577,0.0
+real,596,,000000458663.jpg,Modern kitchen with dinning area and all wood flooring.,22.544,,,,,0.2102,0.0035
+real,597,,000000374369.jpg,The skier is on the flat with front ski edges together and holding ski poles.,27.946,person,person,,1.0,0.1599,0.0
+real,598,,000000545007.jpg,A statue holding a glass light stands atop an old clock.,28.785,clock,clock,,1.0,0.1088,0.0229
+real,599,,000000222299.jpg,Gathering items to pack for an work seminar.,23.385,,,,,0.4205,0.0019
+real,600,,000000502168.jpg,The men wear hardhats as they work on the aircraft carrier.,17.822,person;airplane,person,airplane,0.5,0.1211,0.0027
+real,601,,000000235064.jpg,A brown bear walking on a ledge with trees in the background.,32.421,bear,bear,,1.0,0.268,0.0096
+real,602,,000000101068.jpg,A baseball player is swinging a bat and some grass.,25.779,person;baseball bat,baseball bat,person,0.5,0.2996,0.0001
+real,603,,000000008690.jpg,Two girls pet a goat that is in a pen.,25.183,person,person,,1.0,0.2005,0.0905
+real,604,,000000483999.jpg,A large group of people sitting at a table with plates of food.,21.193,person;dining table,person;dining table,,1.0,0.4186,0.0305
+real,605,,000000069224.jpg,A man and a woman eat doughnuts from a box.,33.649,person;donut,person;donut,,1.0,0.2464,0.0015
+real,606,,000000466567.jpg,A Christmas ornament is a donut with a squirrel on it.,35.962,donut,donut,,1.0,0.5137,0.0333
+real,607,,000000562059.jpg,"Two apples, a bowl of food with berries and a pitcher and spoon on a purple place mat.",22.921,spoon;bowl;apple,spoon;bowl;apple,,1.0,0.4163,0.0043
+real,608,,000000135410.jpg,A coin meter that is next to a ladder with balls on it.,26.217,sports ball,sports ball,,1.0,0.2778,0.019
+real,609,,000000397351.jpg,A man holding a bunch of carrots behind a display of carrots.,27.397,person;carrot,person;carrot,,1.0,0.5797,0.118
+real,610,,000000019402.jpg,Two people with heavy winter coats are eating.,24.293,person,person,,1.0,0.4953,0.0755
+real,611,,000000389684.jpg,A man walks down a sidewalk as a vehicle passes.,16.665,person,person,,1.0,0.1565,0.0003
+real,612,,000000338532.jpg,A giraffe stands in the middle of a sandy area.,26.876,giraffe,giraffe,,1.0,0.2176,0.0214
+real,613,,000000106048.jpg,A black and white bus some bushes and building.,16.503,bus,bus,,1.0,0.3342,0.0028
+real,614,,000000410612.jpg,A red boat is along the waters edge with houses on the land.,27.869,boat,boat,,1.0,0.1258,0.0569
+real,615,,000000267434.jpg,Cows and steers grazing in an old-English pasture.,22.496,cow,cow,,1.0,0.4957,0.0514
+real,616,,000000540928.jpg,A cat is walking past a chair.,28.017,cat;chair,cat;chair,,1.0,0.4064,0.089
+real,617,,000000072281.jpg,A skateboarder jumping over an obstacle on his board.,24.698,person,person,,1.0,0.2569,0.0114
+real,618,,000000188689.jpg,A small wooden boat out of water on a beach.,25.172,boat,boat,,1.0,0.0,0.05
+real,619,,000000401244.jpg,A man holding a flying disc while kneeling.,25.54,person,person,,1.0,0.3971,0.0056
+real,620,,000000376093.jpg,A group of people are getting some food and drinks together.,19.518,person,person,,1.0,0.3179,0.001
+real,621,,000000088218.jpg,A traffic sign is shown with traffic signs above it.,22.128,,,,,0.4397,0.0021
+real,622,,000000233033.jpg,An image of patio with umbrella outside on deck.,28.098,umbrella,umbrella,,1.0,0.3886,0.0096
+real,623,,000000471023.jpg,A train is traveling quickly as a group of people look on.,25.442,person;train,person,train,0.5,0.4962,0.0028
+real,624,,000000534041.jpg,A woman is feeding food to this small child.,25.69,person,person,,1.0,0.3369,0.0064
+real,625,,000000256775.jpg,Three children fly a kite along the beach.,26.934,person;kite,person;kite,,1.0,0.1586,0.0
+real,626,,000000528524.jpg,Two sheep walk in a line down a small pathway in the brush.,28.246,sheep,sheep,,1.0,0.1257,0.0025
+real,627,,000000104572.jpg,"There is an empty tiled bathroom, with two sinks and two mirrors.",27.219,sink,sink,,1.0,0.3029,0.0231
+real,628,,000000323799.jpg,A group of people standing next to each other on a field.,25.784,person,person,,1.0,0.313,0.0047
+real,629,,000000508482.jpg,The open doors looking into a subway from the station.,24.001,,,,,0.3635,0.0171
+real,630,,000000019221.jpg,A person holding a piece of broccoli with an insect on it.,26.357,person;broccoli,person;broccoli,,1.0,0.4131,0.0374
+real,631,,000000236721.jpg,A breakfast was delivered to a hotel room on a tray.,31.562,,,,,0.3966,0.0009
+real,632,,000000438876.jpg,A PICTURE OF A MAN PLAYING A TENNIS GAME.,27.57,person,person,,1.0,0.3367,0.0035
+real,633,,000000309173.jpg,A red and white traffic sign attached to a pole in a city.,26.352,,,,,0.3127,0.0237
+real,634,,000000336053.jpg,"Kids are sitting at a table with a plate, fork, spoon, and cups on it.",22.525,person;cup;fork;spoon;dining table,person;cup;fork;spoon;dining table,,1.0,0.2805,0.0014
+real,635,,000000550084.jpg,A road sign stands next to the road.,23.008,,,,,0.3218,0.0004
+real,636,,000000169076.jpg,A dog laying in a room near a television and dresser.,25.492,dog;tv,dog;tv,,1.0,0.6619,0.0754
+real,637,,000000560279.jpg,White toilet in a small tiled room rainbows on toilet.,29.118,toilet,toilet,,1.0,0.2634,0.0017
+real,638,,000000426376.jpg,The person holds both hands in the air while snowboarding.,27.742,person,person,,1.0,0.0305,0.0002
+real,639,,000000097337.jpg,This is a nice living room set up with two couches and a television.,25.339,couch;tv,couch;tv,,1.0,0.5112,0.0193
+real,640,,000000329542.jpg,"A camera is shown viewing 3 cupcakes, one of which is being touched.",32.052,cake,cake,,1.0,0.4519,0.0013
+real,641,,000000335450.jpg,Two horses stand next to each other in front of a fence.,26.913,horse,horse,,1.0,0.4102,0.0203
+real,642,,000000246436.jpg,A person slices a pizza fresh out of the oven.,27.861,person;pizza;oven,person;pizza;oven,,1.0,0.4303,0.0108
+real,643,,000000167128.jpg,A herd of elephants walking across a grass field.,22.187,elephant,elephant,,1.0,0.0709,0.0
+real,644,,000000344059.jpg,Two tall giraffes standing next to each other by trees.,26.19,giraffe,giraffe,,1.0,0.2473,0.0016
+real,645,,000000360943.jpg,An orange cat sitting in front of a door to a house.,27.536,cat,cat,,1.0,0.0833,0.0096
+real,646,,000000463647.jpg,A couple of detour signs sitting on either side of an orange cone.,28.796,,,,,0.1124,0.001
+real,647,,000000159458.jpg,A bed room with a dog in a neatly made bed.,26.852,dog;bed,dog;bed,,1.0,0.4454,0.0021
+real,648,,000000153568.jpg,A close up of a stop sign with two hand written notes taped to it.,26.349,stop sign,stop sign,,1.0,0.2925,0.0151
+real,649,,000000546717.jpg,A woman sitting on a couch in front of a laptop.,29.592,person;couch;laptop,person;couch;laptop,,1.0,0.5215,0.0176
+real,650,,000000056545.jpg,The bird is sitting on the small branch of the tree.,21.283,bird,bird,,1.0,0.2761,0.0382
+real,651,,000000165500.jpg,Three short furry bears sniffing in some weeds next to a grassy bank.,26.911,bear,bear,,1.0,0.2908,0.0382
+real,652,,000000080057.jpg,A teddy bear with a hammer next to a peg board toy.,26.648,teddy bear,teddy bear,,1.0,0.6096,0.0005
+real,653,,000000251140.jpg,A book about understanding and maintaining a ten-speed bicycle.,34.894,bicycle;book,bicycle;book,,1.0,0.3434,0.0034
+real,654,,000000194506.jpg,Two bears are playing together in the water.,29.432,bear,bear,,1.0,0.1951,0.0054
+real,655,,000000036678.jpg,The Thames river near Westminster on a cloudy evening.,23.839,,,,,0.2218,0.0014
+real,656,,000000087038.jpg,A man falls off his skateboard in a skate park.,22.39,person;skateboard,person;skateboard,,1.0,0.0794,0.0022
+real,657,,000000320642.jpg,Two women standing next to each other with one holding video game controllers.,33.103,person,person,,1.0,0.3198,0.011
+real,658,,000000340894.jpg,"A computer monitor next to a keyboard, laptop and a mouse.",27.937,laptop;mouse;keyboard,laptop;mouse;keyboard,,1.0,0.2164,0.0112
+real,659,,000000267670.jpg,A mirror a sink a shower and a rug.,26.362,sink,sink,,1.0,0.2492,0.0023
+real,660,,000000276434.jpg,Bride and grooms arms cutting the wedding cake with fruit on top.,28.925,cake,cake,,1.0,0.3455,0.0179
+real,661,,000000267537.jpg,People sitting under umbrellas on bleachers with other spectators.,28.721,person;umbrella,person;umbrella,,1.0,0.1442,0.0218
+real,662,,000000161128.jpg,A street sign in the city with various symbols on it.,21.4,,,,,0.3263,0.0226
+real,663,,000000234807.jpg,A number of horses in a field near a building.,21.081,horse,horse,,1.0,0.6408,0.0256
+real,664,,000000572408.jpg,A long horn bull standing next to a sheep on a grass covered field.,21.818,sheep;cow,sheep;cow,,1.0,0.3309,0.0015
+real,665,,000000418281.jpg,Two cows outside one laying down and the other standing near a building.,20.888,cow,cow,,1.0,0.472,0.0049
+real,666,,000000135670.jpg,A bike stuck inside the back of a train.,26.954,bicycle;train,bicycle;train,,1.0,0.2921,0.0202
+real,667,,000000164885.jpg,The skiier easily and skillfully jumps the small mogul.,21.233,,,,,0.2068,0.0437
+real,668,,000000393469.jpg,A man standing next to a snowboard in the snow.,25.617,person;snowboard,person;snowboard,,1.0,0.0528,0.0007
+real,669,,000000079144.jpg,Bear cubs play among the fallen tree limbs.,30.053,bear,bear,,1.0,0.2476,0.0013
+real,670,,000000565012.jpg,Car lights being capture in high speed at night.,21.915,car,car,,1.0,0.5246,0.012
+real,671,,000000437392.jpg,"A pink, handmade puppet sits on the floor.",21.597,,,,,0.2269,0.0026
+real,672,,000000013597.jpg,A piece of chocolate pie sitting on top of a plate.,27.827,,,,,0.4974,0.0018
+real,673,,000000383386.jpg,A couple of stuffed bears are on a bed.,22.123,bear;bed,bear,bed,0.5,0.3416,0.0006
+real,674,,000000274460.jpg,A group of people on a beach with buildings in the background and surfboards in the foreground.,24.983,person;surfboard,person;surfboard,,1.0,0.3314,0.0706
+real,675,,000000193926.jpg,Four different photos of bananas and banana holders.,30.981,banana,banana,,1.0,0.3669,0.0626
+real,676,,000000250901.jpg,Three people opening a wrapped sandwich out on the grass.,26.211,person;sandwich,person;sandwich,,1.0,0.3355,0.0208
+real,677,,000000560474.jpg,A wax head is looking out of a car window.,18.19,car,car,,1.0,0.2946,0.0042
+real,678,,000000457848.jpg,A line of motorcycles sitting in line.,26.169,motorcycle,motorcycle,,1.0,0.2522,0.0101
+real,679,,000000194832.jpg,A vacant bus has seats facing in multiple directions.,21.093,bus,bus,,1.0,0.2329,0.1496
+real,680,,000000395343.jpg,Three different vases containing several red tulip blooms.,31.764,vase,vase,,1.0,0.7899,0.0816
+real,681,,000000507575.jpg,A white desk a keyboard two laptops and a printer.,20.327,laptop;keyboard,laptop;keyboard,,1.0,0.2313,0.0027
+real,682,,000000469192.jpg,A car is parked on dry grass with kites overhead.,25.573,car;kite,kite,car,0.5,0.4056,0.0046
+real,683,,000000426836.jpg,THIS IS A BREATHTAKING PHOTO OF SOMEONE FLYING A KITE.,22.396,kite,kite,,1.0,0.2066,0.0006
+real,684,,000000171298.jpg,The reflection of a large metal structure in the windshield of a bus.,24.804,bus,bus,,1.0,0.3157,0.0138
+real,685,,000000493905.jpg,A male Tennis player is trying to secure the ball.,28.848,person;sports ball,person;sports ball,,1.0,0.2899,0.0025
+real,686,,000000007991.jpg,A plate that has some cut up vegetables on it.,21.991,,,,,0.4526,0.0156
+real,687,,000000220732.jpg,A public bus driving on a city street.,20.476,bus,bus,,1.0,0.116,0.0004
+real,688,,000000085772.jpg,A male tennis player preparing to strike the incoming ball.,25.755,person;sports ball,person;sports ball,,1.0,0.2301,0.0012
+real,689,,000000060886.jpg,A group of baseball players cluster together while wearing blue and white uniforms.,26.839,person,person,,1.0,0.5031,0.003
+real,690,,000000154358.jpg,A person setting in a chair in a living room with a fireplace and windows.,22.83,person;chair,chair,person,0.5,0.5545,0.0191
+real,691,,000000385190.jpg,A construction wall that has been used as a billboard.,24.477,,,,,0.1721,0.0051
+real,692,,000000248810.jpg,The adult giraffe is standing near a metal fence.,33.062,person;giraffe,giraffe,person,0.5,0.2066,0.0022
+real,693,,000000451090.jpg,A white boat some green hills and water.,19.601,boat,boat,,1.0,0.2518,0.0073
+real,694,,000000231097.jpg,A half eaten plate of food sits on the table.,23.439,dining table,dining table,,1.0,0.3018,0.0047
+real,695,,000000196843.jpg,An old school bus with a bicycle in front of it.,18.656,bicycle;bus,bicycle;bus,,1.0,0.348,0.0138
+real,696,,000000332901.jpg,Two sheep that are inside of a gate.,21.47,sheep,sheep,,1.0,0.28,0.0404
+real,697,,000000405279.jpg,People flying kites over a lake in a park.,31.276,person;kite,person;kite,,1.0,0.2648,0.0005
+real,698,,000000361621.jpg,A cat sits in a bathroom sink while looking outward.,24.892,cat;sink,cat,sink,0.5,0.4634,0.0029
+real,699,,000000340930.jpg,Closeup of a cup holding scissors and other pens and pencils.,30.12,cup;scissors,scissors,cup,0.5,0.7054,0.0241
+real,700,,000000449190.jpg,A close-up of a burrito and potato wedges.,23.788,,,,,0.2686,0.0032
+real,701,,000000169996.jpg,Men on bikes riding alongside a car on the street.,29.202,person;bicycle;car,person;bicycle;car,,1.0,0.1306,0.002
+real,702,,000000355169.jpg,A foreign airline status board with a clock.,23.683,clock,clock,,1.0,0.3385,0.0294
+real,703,,000000203546.jpg,A brown bear shakes water off while swimming.,29.462,bear,bear,,1.0,0.1851,0.0011
+real,704,,000000555050.jpg,A street scene with a car passing by.,21.038,car,car,,1.0,0.2691,0.0128
+real,705,,000000017899.jpg,Woman working with large assortment of baked goods at kitchen table.,30.283,person;dining table,person;dining table,,1.0,0.3273,0.0138
+real,706,,000000418062.jpg,Two men next to each other holding wine glasses.,25.244,person;wine glass,person;wine glass,,1.0,0.2526,0.1682
+real,707,,000000001000.jpg,The people are posing for a group photo.,19.297,person,,person,0.0,0.4128,0.0083
+real,708,,000000127494.jpg,A white plate of food on a table.,19.872,dining table,dining table,,1.0,0.4602,0.0152
+real,709,,000000080153.jpg,A person on some skis and a dog in the snow.,27.355,person;dog;skis,person;dog;skis,,1.0,0.168,0.039
+real,710,,000000441553.jpg,A crowd of people stand beside a train.,27.665,person;train,person;train,,1.0,0.4908,0.0157
+real,711,,000000553094.jpg,A smoking jet going straight up in the sky.,21.031,airplane,airplane,,1.0,0.0385,0.0
+real,712,,000000465806.jpg,A woman touching a plastic container sitting on a table.,20.181,person;dining table,person;dining table,,1.0,0.1985,0.0183
+real,713,,000000038070.jpg,A toilet from above; flanked by a toilet brush and a small trash can.,25.279,toilet,toilet,,1.0,0.1443,0.0104
+real,714,,000000382125.jpg,A person holding a slice of pizza next to someone else posing for a photo.,26.115,person;pizza,person;pizza,,1.0,0.3082,0.0232
+real,715,,000000378453.jpg,A herd of zebras standing on a sandy platform near a small body of water.,29.676,zebra,zebra,,1.0,0.3047,0.0123
+real,716,,000000410650.jpg,A woman hitting a tennis ball with a tennis racket.,25.996,person;sports ball;tennis racket,sports ball;tennis racket,person,0.667,0.5318,0.0034
+real,717,,000000281693.jpg,White plane with red and blue detailing sits on tarmac.,23.488,airplane,airplane,,1.0,0.3153,0.0405
+real,718,,000000485972.jpg,A chocolate dessert cake ready on a plate with a fork.,23.074,fork;cake,fork;cake,,1.0,0.5916,0.0033
+real,719,,000000264535.jpg,An old man sitting on a bench in a public park.,24.694,person;bench,person;bench,,1.0,0.2092,0.0395
+real,720,,000000284282.jpg,A blender laying on a table in a room.,30.476,dining table,dining table,,1.0,0.1193,0.0079
+real,721,,000000265518.jpg,A cup of coffee and a piece of toast with eggs and brokerly on it.,25.062,cup,cup,,1.0,0.279,0.0137
+real,722,,000000355240.jpg,Small dog sitting on display behind the window.,30.289,dog,dog,,1.0,0.3414,0.0096
+real,723,,000000514914.jpg,A modern bathroom with a large bathtub and walk in shower.,26.557,,,,,0.4314,0.0153
+real,724,,000000187249.jpg,Television showing a movie with one man threatening another with a razor blade.,24.292,person;tv,person;tv,,1.0,0.453,0.0541
+real,725,,000000372203.jpg,A bench is next to a lamp post in the middle of a field.,25.791,bench,bench,,1.0,0.2894,0.0034
+real,726,,000000226171.jpg,A computer monitor sitting above a computer keyboard.,25.055,keyboard,keyboard,,1.0,0.4347,0.0238
+real,727,,000000428562.jpg,A lot of sheep in a very small fenced in stall with hay on the floor.,23.794,sheep,sheep,,1.0,0.2358,0.0359
+real,728,,000000025424.jpg,A male tennis player swinging at a tennis ball.,28.383,person;sports ball,person,sports ball,0.5,0.8605,0.1025
+real,729,,000000223738.jpg,People watching a player swing a baseball bat.,22.8,person;baseball bat,person;baseball bat,,1.0,0.3616,0.0083
+real,730,,000000042889.jpg,"A stuffed bear, a keyboard, an iPod and microphone.",32.665,bear;keyboard,bear;keyboard,,1.0,0.5769,0.0418
+real,731,,000000032811.jpg,A bird is hanging onto the ledge outside the window.,23.036,bird,bird,,1.0,0.4086,0.182
+real,732,,000000484351.jpg,A full view of a classroom with students and politicians.,24.744,,,,,0.3096,0.0048
+real,733,,000000170278.jpg,A dog sleeping on a bed on top of fluffy blankets.,26.895,dog;bed,dog;bed,,1.0,0.4693,0.0126
+real,734,,000000301718.jpg,A table topped with a plate of food next to eating utensils.,21.081,dining table,dining table,,1.0,0.2756,0.0012
+real,735,,000000009914.jpg,"A plate of food which includes onions, tomato, lettuce, sauce, fries, and a sandwich.",28.468,sandwich,sandwich,,1.0,0.5648,0.0057
+real,736,,000000431568.jpg,There is a large air bubble on the crust of this pizza.,21.224,pizza,pizza,,1.0,0.3455,0.0031
+real,737,,000000509258.jpg,An old brick building has Florida direction signs in front.,31.744,,,,,0.2947,0.0062
+real,738,,000000447917.jpg,Small children in green uniforms running on a soccer field.,31.351,person,person,,1.0,0.5055,0.0028
+real,739,,000000243626.jpg,A pork chop some green beans on a white plate and a fork.,30.653,fork,fork,,1.0,0.4218,0.0118
+real,740,,000000323151.jpg,A pizza sitting on top of a white plate next to a glass of beer.,28.767,pizza,pizza,,1.0,0.3748,0.0566
+real,741,,000000294855.jpg,A bowl holding a bottle of champagne below a black suitcase.,33.643,suitcase;bottle;bowl,suitcase;bottle,bowl,0.667,0.3811,0.0328
+real,742,,000000361142.jpg,A large building is shown next to a busy street with cars on it.,24.96,car,car,,1.0,0.2054,0.1365
+real,743,,000000166391.jpg,A traffic light and intersection with cars traveling in both directions on the street.,25.388,car;traffic light,car;traffic light,,1.0,0.3329,0.0002
+real,744,,000000548555.jpg,A plate with a hot dog covered in chili on it.,24.144,hot dog,hot dog,,1.0,0.3452,0.0004
+real,745,,000000117645.jpg,A man on skis is going down a slope.,23.051,person;skis,person;skis,,1.0,0.0843,0.0
+real,746,,000000267351.jpg,The white and yellow clock with a red roof reads 11:44.,24.36,clock,clock,,1.0,0.4916,0.0007
+real,747,,000000125211.jpg,There is a very beautiful zebra that is standing in the shade.,24.895,zebra,zebra,,1.0,0.1681,0.0958
+real,748,,000000532481.jpg,A person kitesurfing over the waves of the ocean's shore.,25.707,person,person,,1.0,0.0822,0.0031
+real,749,,000000330369.jpg,A red fishing boat moving through the water.,22.519,boat,boat,,1.0,0.4154,0.0031
+real,750,,000000163257.jpg,A man in a florescent green hoodie holding a fuchsia umbrella.,30.219,person;umbrella,person;umbrella,,1.0,0.2001,0.0321
+real,751,,000000491613.jpg,A zebra standing next to a body of water which shows his reflection.,34.145,zebra,zebra,,1.0,0.4017,0.015
+real,752,,000000419882.jpg,A bunch of trains sitting in the middle of a day.,17.308,train,train,,1.0,0.8875,0.2002
+real,753,,000000546964.jpg,A sitting room with old furniture roped off to the public.,24.235,,,,,0.4071,0.0147
+real,754,,000000383337.jpg,Hand reaching into a box to pick up a glazed donut.,26.692,donut,donut,,1.0,0.1808,0.0008
+real,755,,000000564023.jpg,A public restroom with a toilet in the floor.,28.284,toilet,toilet,,1.0,0.2711,0.001
+real,756,,000000224807.jpg,An Asian family getting together for an enjoyable Chinese dinner.,23.452,,,,,0.4497,0.0104
+real,757,,000000066135.jpg,A yellow train parked on the track next to a platform.,25.793,train,train,,1.0,0.5396,0.0012
+real,758,,000000007108.jpg,An elephant is seen head on amongst other elephants.,22.225,elephant,elephant,,1.0,0.4486,0.0085
+real,759,,000000079565.jpg,An adult and a younger giraffe are facing the same direction.,28.55,person;giraffe,giraffe,person,0.5,0.1948,0.0055
+real,760,,000000110972.jpg,A large black bear walking across a field.,26.768,bear,bear,,1.0,0.3983,0.0015
+real,761,,000000104198.jpg,A stop sign with the work stop written in Arabic.,29.218,stop sign,stop sign,,1.0,0.158,0.2482
+real,762,,000000051738.jpg,A hotel room with one bed and blue chair.,26.157,chair;bed,chair;bed,,1.0,0.123,0.002
+real,763,,000000217948.jpg,Three bears stand together near a fence.,29.73,bear,bear,,1.0,0.4415,0.0348
+real,764,,000000444879.jpg,A train on tracks while its snowing outside.,15.893,train,train,,1.0,0.1768,0.3644
+real,765,,000000502737.jpg,A man holding up what appears to be a chocolate desert.,24.951,person,person,,1.0,0.6592,0.0169
+real,766,,000000312720.jpg,A man flying through the air while skiing.,26.744,person,person,,1.0,0.2671,0.0038
+real,767,,000000270677.jpg,This is a picture of a boy with his skateboard.,24.861,person;skateboard,person;skateboard,,1.0,0.4987,0.0218
+real,768,,000000532530.jpg,A bus stop map in a city near a water fountain.,20.41,bus,bus,,1.0,0.2676,0.0091
+real,769,,000000090155.jpg,This is a extremely long freight train heading south.,20.872,train,train,,1.0,0.2254,0.0032
+real,770,,000000572303.jpg,A train has oval like mirrors on the sides.,25.297,train,train,,1.0,0.2854,0.0071
+real,771,,000000260657.jpg,A worn and a new sign for the same Mexican food restaurant.,29.281,,,,,0.2783,0.032
+real,772,,000000437331.jpg,A person on a surf board riding a wave.,22.854,person;surfboard,person;surfboard,,1.0,0.2316,0.0039
+real,773,,000000089296.jpg,A man gets ready to swing at a pitch during batting practice.,29.396,person,person,,1.0,0.2437,0.0034
+real,774,,000000236690.jpg,A white and gray bird soaring over the blue ocean.,24.345,bird,bird,,1.0,0.8212,0.0717
+real,775,,000000042102.jpg,The man in the picture is wearing a stylish kilt.,17.883,person,,person,0.0,0.4061,0.0012
+real,776,,000000013201.jpg,The skate boarder is doing a jumping trick.,21.458,,,,,0.2985,0.0013
+real,777,,000000336209.jpg,A person that is doing a trick on a skateboard.,23.925,person;skateboard,person;skateboard,,1.0,0.1992,0.0031
+real,778,,000000548780.jpg,Two people sit on a bench with pigeons and other people nearby.,25.306,person;bench;bird,bench;bird,person,0.667,0.4013,0.1596
+real,779,,000000275749.jpg,Group of people standing around computer monitors.,24.318,person,person,,1.0,0.1698,0.0009
+real,780,,000000581482.jpg,A fancy metal cloth is seen against huge barred windows at a stone train station.,22.298,train,,train,0.0,0.0,0.0084
+real,781,,000000407083.jpg,A dog on a leash looks out the rear window while sitting next to a male passenger.,24.687,dog,dog,,1.0,0.1999,0.018
+real,782,,000000189451.jpg,A wedge of chocolate cake leftover on a platter.,27.509,cake,cake,,1.0,0.3155,0.0002
+real,783,,000000533145.jpg,Someone holding a Wii remote towards a TV.,29.178,tv;remote,tv;remote,,1.0,0.6528,0.0446
+real,784,,000000324818.jpg,There are two parrots perched on the branch.,24.099,bird,bird,,1.0,0.4304,0.01
+real,785,,000000562243.jpg,"A guy wearing glasses, a red shirt and a tie.",25.139,person;tie,person;tie,,1.0,0.3606,0.0141
+real,786,,000000051309.jpg,A group of horses and a baby horse eat hay at a farm.,30.134,person;horse,horse,person,0.5,0.3792,0.0034
+real,787,,000000125472.jpg,A skateboarder jumps while trying to perform a trick.,25.306,person,person,,1.0,0.1463,0.036
+real,788,,000000396518.jpg,A woman sitting on the bow of a boat using a pole to pilot the boat.,26.678,person;boat,person,boat,0.5,0.5784,0.0848
+real,789,,000000452784.jpg,A plate of food that includes lentils and leafy greens.,23.073,,,,,0.3585,0.0056
+real,790,,000000529528.jpg,A mixing bowl and beaters with batter on them.,24.489,person;bowl,bowl,person,0.5,0.2408,0.0031
+real,791,,000000122969.jpg,Two zebras are standing together in the woods.,28.709,zebra,zebra,,1.0,0.2523,0.0044
+real,792,,000000402615.jpg,A woman holding a tennis racquet on a tennis court.,21.691,person;tennis racket,tennis racket,person,0.5,0.5716,0.0588
+real,793,,000000300659.jpg,Several jet planes flying in unison in a v formation.,21.807,airplane,airplane,,1.0,0.2857,0.0009
+real,794,,000000158744.jpg,There is a man standing next to the street.,17.535,person,person,,1.0,0.2253,0.0172
+real,795,,000000508917.jpg,Many people are gathered on the platforms of a train station.,17.521,person;train,train,person,0.5,0.2012,0.1214
+real,796,,000000361103.jpg,A city sidewalk with people walking up and down.,20.198,person,person,,1.0,0.1872,0.0183
+real,797,,000000259597.jpg,A child watching an event and taking a picture with his cell phone.,31.183,person;cell phone,person;cell phone,,1.0,0.5742,0.0485
+real,798,,000000312263.jpg,"Black and white, looking up the side of a building, with a clock and with rows of windows.",26.451,clock,clock,,1.0,0.0,0.0084
+real,799,,000000327306.jpg,A skateboarder performing a trick on a ledge.,26.009,person,person,,1.0,0.0913,0.0102
+real,800,,000000195165.jpg,A bathroom sink sitting above a trash can.,20.859,sink,sink,,1.0,0.4832,0.0112
+real,801,,000000184338.jpg,A truck with many painted decorations is parked in a desert.,29.725,truck,truck,,1.0,0.366,0.0032
+real,802,,000000309938.jpg,A small brown dog laying on top of a couch.,22.784,dog;couch,dog,couch,0.5,0.2988,0.0017
+real,803,,000000506454.jpg,A park bench that is sitting in grass under a tree.,29.252,bench,bench,,1.0,0.363,0.0053
+real,804,,000000240250.jpg,A woman sitting down at a table with pizza.,27.304,person;pizza;dining table,person;pizza;dining table,,1.0,0.4364,0.0514
+real,805,,000000101762.jpg,A small cat is walking behind a bike.,29.893,bicycle;cat,bicycle;cat,,1.0,0.1806,0.0004
+real,806,,000000312549.jpg,This is a close up photo of a street sign of a cross street.,24.171,,,,,0.257,0.0033
+real,807,,000000568690.jpg,A small cat sits perched on the back of a toilet.,27.021,cat;toilet,cat;toilet,,1.0,0.1842,0.0003
+real,808,,000000225757.jpg,A work station with multiple computers and cell phones.,27.878,cell phone,cell phone,,1.0,0.3398,0.0087
+real,809,,000000550471.jpg,A close up of a plate with an orange and a fork.,26.582,fork,fork,,1.0,0.2997,0.0034
+real,810,,000000466835.jpg,Some banana trees bananas dirt and bushes.,25.532,banana,banana,,1.0,0.5204,0.0229
+real,811,,000000414638.jpg,White pastries sitting on top of a white plate with silverware.,18.012,,,,,0.3743,0.0024
+real,812,,000000001425.jpg,A half eaten meal sitting on a plate.,17.749,,,,,0.0,0.003
+real,813,,000000396863.jpg,A small girl riding a horse along a river.,29.703,person;horse,person;horse,,1.0,0.2831,0.0328
+real,814,,000000306700.jpg,A woman holding a large pepperoni pizza at a table.,31.075,person;pizza;dining table,person;pizza;dining table,,1.0,0.6292,0.0144
+real,815,,000000340451.jpg,A person in rubber boots and a rain coat seated on a bench.,29.813,person;bench,person;bench,,1.0,0.2992,0.0702
+real,816,,000000468925.jpg,"A plate with bacon, eggs and hamburger topped with bananas.",27.399,banana,banana,,1.0,0.4626,0.0189
+real,817,,000000322724.jpg,A woman leaning on ski spikes on a snowy mountain.,24.971,person,person,,1.0,0.3743,0.1587
+real,818,,000000365385.jpg,A toothbrush is sitting inside a cup next to a sink.,24.543,cup;sink;toothbrush,cup;sink;toothbrush,,1.0,0.0203,0.0005
+real,819,,000000221502.jpg,A memorial park bench with two pots of cut flowers.,26.09,bench,bench,,1.0,0.2891,0.0014
+real,820,,000000133087.jpg,A traffic light on a open city street.,22.557,traffic light,traffic light,,1.0,0.4771,0.1572
+real,821,,000000429690.jpg,A crowd watches a batter try to hit a baseball.,25.305,person,,person,0.0,0.2715,0.0078
+real,822,,000000011051.jpg,A woman pinning a flower onto a man's blazer.,26.563,person,person,,1.0,0.4815,0.0089
+real,823,,000000442009.jpg,A bathroom with a bathtub and a sink overlooking a blue ocean.,24.993,sink,,sink,0.0,0.3237,0.0281
+real,824,,000000045090.jpg,People on a wave using a surf board in the ocean.,23.662,person;surfboard,person;surfboard,,1.0,0.3097,0.0261
+real,825,,000000375278.jpg,The person has a bag and some magazines laying on the table.,18.45,person;dining table,person,dining table,0.5,0.2325,0.025
+real,826,,000000284764.jpg,A gentleman wearing a radio eating a plate of food.,26.924,,,,,0.352,0.048
+real,827,,000000386912.jpg,A woman at her desk sits intently and happy.,25.064,person,person,,1.0,0.3161,0.0072
+real,828,,000000534394.jpg,A herd of sheep moving up over a wall to a field from a sidewalk.,27.572,sheep,sheep,,1.0,0.2444,0.0049
+real,829,,000000007574.jpg,A kitchen that has black counters and wooden cabinets.,22.712,,,,,0.3416,0.0071
+real,830,,000000295809.jpg,A freshly paved road with a bicycle lane marker on the pavement.,23.056,bicycle,bicycle,,1.0,0.1111,0.0293
+real,831,,000000307172.jpg,A pizza pie being enjoyed at a cafe of some sort.,26.251,pizza,pizza,,1.0,0.3708,0.0026
+real,832,,000000155341.jpg,A car sitting in the middle of the road near a construction vehicle.,23.165,car,car,,1.0,0.2231,0.0089
+real,833,,000000231580.jpg,The man is talking to the crowd of people.,18.258,person,person,,1.0,0.2586,0.009
+real,834,,000000379533.jpg,A pregnant zebra eating grass close to two elephants.,28.382,elephant;zebra,elephant;zebra,,1.0,0.2048,0.0207
+real,835,,000000105912.jpg,A red fire hydrant sitting on a sidewalk.,29.614,fire hydrant,fire hydrant,,1.0,0.2088,0.0299
+real,836,,000000137294.jpg,Man placing an item in an outdoor oven on a farm.,30.473,person;oven,person;oven,,1.0,0.3442,0.0087
+real,837,,000000058350.jpg,A young woman poses comically with a piece of pizza in her mouth.,33.529,person;pizza,person;pizza,,1.0,0.3871,0.119
+real,838,,000000082986.jpg,A group of men playing a game of frisbee.,27.767,person;frisbee,person;frisbee,,1.0,0.2708,0.0179
+real,839,,000000479099.jpg,A red-brick wall with a gray bench in a lush green space.,21.795,bench,bench,,1.0,0.4595,0.0083
+real,840,,000000313783.jpg,"Two sausage patties, carrots and potatoes on a plate with a fork.",25.041,fork;carrot,fork;carrot,,1.0,0.4561,0.0006
+real,841,,000000139871.jpg,A jet pilot sits in a plane on a tarmac.,19.516,airplane,airplane,,1.0,0.1954,0.0015
+real,842,,000000538458.jpg,Two people standing on a paved sidewalk with skateboards.,24.253,person;skateboard,person;skateboard,,1.0,0.2229,0.0162
+real,843,,000000552883.jpg,A light green kitchen some cabinets a dish washer and a sink.,26.988,sink,sink,,1.0,0.2298,0.0094
+real,844,,000000414034.jpg,A little kid sitting on top of a bed holding a remote.,28.417,person;bed;remote,person;bed;remote,,1.0,0.2899,0.0013
+real,845,,000000025228.jpg,A woman looks to her right while straddling a surfboard in the ocean.,26.386,person;surfboard,person;surfboard,,1.0,0.2613,0.0038
+real,846,,000000174123.jpg,A person holding a knife and fork over a pizza.,26.854,person;fork;knife;pizza,fork;knife;pizza,person,0.75,0.454,0.0053
+real,847,,000000120420.jpg,Man in a park taking a picture with his phone.,23.369,person;cell phone,person;cell phone,,1.0,0.2713,0.0073
+real,848,,000000189752.jpg,"Pizza, salad, and a glass of Hefevwsen beer.",26.226,pizza,pizza,,1.0,0.2933,0.003
+real,849,,000000132116.jpg,Two bowls of a meat and vegetable dish.,23.323,bowl,bowl,,1.0,0.4793,0.0099
+real,850,,000000101420.jpg,A cat that is looking out the window.,23.024,cat,cat,,1.0,0.5219,0.0008
+real,851,,000000530061.jpg,A young girl is eating out of a big bowl.,30.5,person;bowl,person;bowl,,1.0,0.3065,0.0009
+real,852,,000000132931.jpg,Two baseball players standing on the field during a game.,27.196,person,person,,1.0,0.2556,0.0022
+real,853,,000000246308.jpg,A desk with a computer and collectible figurines above.,31.433,,,,,0.3223,0.0055
+real,854,,000000078565.jpg,Sail boats sail over a body of water while people stand near the shoreline.,28.798,person;boat,person;boat,,1.0,0.1506,0.0
+real,855,,000000046252.jpg,A baseball player in a red shirt is ready to hit the ball.,25.36,person;sports ball,person,sports ball,0.5,0.4036,0.0038
+real,856,,000000530052.jpg,Some colorful carrots sitting on a table next to some other veggies.,22.393,carrot;dining table,carrot;dining table,,1.0,0.6409,0.0731
+real,857,,000000258541.jpg,Man in dress shirt and orange tie standing inside a building.,26.386,person;tie,person;tie,,1.0,0.5866,0.0337
+real,858,,000000459153.jpg,A young man on a wooden bench using a laptop.,33.175,person;bench;laptop,person;bench;laptop,,1.0,0.2899,0.0209
+real,859,,000000365886.jpg,A person using a photo filter holding a samsung cell phone.,26.881,person;cell phone,cell phone,person,0.5,0.5907,0.0597
+real,860,,000000374052.jpg,Man on park bench surrounded by some pigeons.,31.418,person;bench;bird,person;bench;bird,,1.0,0.1238,0.001
+real,861,,000000533536.jpg,A dark colored cat that is looking up at a television that is on and has a program playing on it.,28.808,cat;tv,cat;tv,,1.0,0.325,0.0027
+real,862,,000000482800.jpg,A bunch of young men walking on a field.,25.343,person,person,,1.0,0.3113,0.021
+real,863,,000000233727.jpg,A bus coming around the corner on a city street.,20.901,bus,bus,,1.0,0.1053,0.0318
+real,864,,000000430961.jpg,A man that is standing in the dirt with a glove.,15.725,person;baseball glove,person;baseball glove,,1.0,0.3331,0.0068
+real,865,,000000537053.jpg,A beautiful zebra standing in a green field.,19.835,zebra,,zebra,0.0,0.4017,0.0019
+real,866,,000000301376.jpg,A business on the corner of a big busy city street.,18.143,,,,,0.2443,0.0635
+real,867,,000000397133.jpg,A table with pies being made and a person standing near a wall with pots and pans hanging on the wall.,27.487,person;dining table,person;dining table,,1.0,0.3907,0.01
+real,868,,000000189806.jpg,A cat and dog on wooden floor next to a stairwell.,27.913,cat;dog,cat;dog,,1.0,0.367,0.0248
+real,869,,000000333697.jpg,A alley way with graffiti and some signs.,24.403,,,,,0.3045,0.0173
+real,870,,000000298994.jpg,The vegetable are laid out neatly at the table.,18.785,dining table,dining table,,1.0,0.4592,0.017
+real,871,,000000463522.jpg,A large set of horses carrying a carriage down a street.,26.89,horse,horse,,1.0,0.2656,0.0193
+real,872,,000000153797.jpg,A baseball pitcher follows through after releasing the ball.,26.499,sports ball,sports ball,,1.0,0.4467,0.0062
+real,873,,000000157807.jpg,A cat that is standing on a toilet and next to a sink.,24.394,cat;toilet;sink,cat;toilet;sink,,1.0,0.4141,0.0302
+real,874,,000000489046.jpg,A brown and black bird standing on a tree branch.,21.378,bird,bird,,1.0,0.5444,0.0554
+real,875,,000000061268.jpg,The train is crossing a street in the city.,24.137,train,train,,1.0,0.2237,0.1923
+real,876,,000000243344.jpg,A cat sitting on top of a metallic refrigerator freezer.,30.264,cat;refrigerator,cat;refrigerator,,1.0,0.7055,0.0086
+real,877,,000000127476.jpg,A pizza sits half eaten on a plate.,23.709,pizza,pizza,,1.0,0.3647,0.0033
+real,878,,000000055150.jpg,Two children smiling on top of luggage in parking lot.,24.782,person;suitcase,person;suitcase,,1.0,0.1672,0.0149
+real,879,,000000031296.jpg,A group of people pose for a picture at the table.,26.728,person;dining table,person;dining table,,1.0,0.4175,0.0059
+real,880,,000000566758.jpg,A school bus is parked on the side of the street.,22.329,bus,bus,,1.0,0.24,0.0021
+real,881,,000000137950.jpg,An airplane is flying over some trees and buildings.,20.239,airplane,airplane,,1.0,0.2449,0.0074
+real,882,,000000572462.jpg,An outside view of a subway car and an inside view of people standing in a subway car.,22.929,person;car,person,car,0.5,0.2804,0.0032
+real,883,,000000462904.jpg,A miniature horse walking near a restaurants outside deck.,28.856,horse,horse,,1.0,0.145,0.0351
+real,884,,000000558073.jpg,Cat messing around in the white bathtub.,26.482,cat,cat,,1.0,0.0767,0.0081
+real,885,,000000104603.jpg,A black bear is walking on a open field next to some trees.,27.121,bear,bear,,1.0,0.3565,0.0017
+real,886,,000000124975.jpg,Two zebras standing side by side in a field.,26.926,zebra,zebra,,1.0,0.2258,0.0043
+real,887,,000000292225.jpg,People are playing tennis behind a long fence.,23.666,person,person,,1.0,0.2646,0.0403
+real,888,,000000446574.jpg,A toilet a bathtub a rack bottles and a shower curtain.,24.069,bottle;toilet,toilet,bottle,0.5,0.5878,0.0012
+real,889,,000000573258.jpg,A person riding skis on a snowy slope.,23.367,person;skis,person;skis,,1.0,0.0808,0.0004
+real,890,,000000563702.jpg,A fire fire truck parked in a parking lot.,17.438,truck,truck,,1.0,0.1415,0.0089
+real,891,,000000172877.jpg,Man wearing slacks and tie sitting in chair.,25.209,person;tie;chair,person;tie;chair,,1.0,0.4613,0.0198
+real,892,,000000150265.jpg,A group of people walk along the sidewalk.,23.888,person,person,,1.0,0.2077,0.008
+real,893,,000000455219.jpg,Two men walking two ox on a dirt road.,25.037,person,person,,1.0,0.199,0.0014
+real,894,,000000119445.jpg,A group of men on a field playing baseball.,23.24,person,person,,1.0,0.2762,0.0109
+real,895,,000000174004.jpg,A yellow truck is sitting in high grass.,25.738,truck,truck,,1.0,0.383,0.0192
+real,896,,000000031118.jpg,A clock tower and a large Christmas tree in the center of a plaza.,27.139,clock,clock,,1.0,0.445,0.0027
+real,897,,000000570834.jpg,A white and silver subway train filled with several bicycles.,26.538,bicycle;train,bicycle;train,,1.0,0.1902,0.0096
+real,898,,000000071451.jpg,A hotel room bed with folded towels on the corner.,27.863,bed,bed,,1.0,0.0768,0.0037
+real,899,,000000518326.jpg,Three beds in a street with cartoon figures in the bed.,24.257,bed,bed,,1.0,0.2701,0.0168
+real,900,,000000084477.jpg,A chair and umbrella sitting on a beach near a person.,29.259,person;umbrella;chair,person;umbrella;chair,,1.0,0.3888,0.024
+real,901,,000000110999.jpg,Some art work with a man with a hat on and some fruit in a bowl.,27.747,person;bowl,person,bowl,0.5,0.8512,0.0792
+real,902,,000000120572.jpg,An old gothic church next to a cemetery with a rock fence in front.,21.014,,,,,0.2843,0.0006
+real,903,,000000047769.jpg,A black table and stools sitting next to two windows with shutters.,26.505,dining table,dining table,,1.0,0.3487,0.0057
+real,904,,000000168458.jpg,A vase filled with purple flowers on to of a wooden table.,29.514,dining table;vase,dining table;vase,,1.0,0.178,0.0008
+real,905,,000000120777.jpg,A tray topped with two plates of food and a drink.,27.078,,,,,0.3787,0.0182
+real,906,,000000461751.jpg,A man is riding a motorcycle on a city street.,23.498,person;motorcycle,person;motorcycle,,1.0,0.2568,0.0018
+real,907,,000000516916.jpg,An office chair at a desk filled with computers and phones.,24.54,chair;cell phone,chair;cell phone,,1.0,0.1431,0.0014
+real,908,,000000389804.jpg,A small bathroom with wood flooring and tan walls.,24.875,,,,,0.5882,0.0683
+real,909,,000000021903.jpg,A man reaches out to give the elephant something.,30.006,person;elephant,person;elephant,,1.0,0.4064,0.0347
+real,910,,000000133631.jpg,An elephant standing inside of a dirt pen.,25.446,elephant,elephant,,1.0,0.4728,0.041
+real,911,,000000190648.jpg,A room with holes in the wall and dirt on the bed looking utterly disgusting.,26.95,bed,bed,,1.0,0.6671,0.0474
+real,912,,000000190307.jpg,The young woman is riding the dolphin in the water.,21.039,person,person,,1.0,0.2203,0.0063
+real,913,,000000410735.jpg,Four pictures showing the way a stew being cooked looks at various stages.,29.526,,,,,0.4765,0.0106
+real,914,,000000218362.jpg,Multiple time pieces displayed on the wall and on a flat surface.,25.187,,,,,0.5012,0.1282
+real,915,,000000112997.jpg,A man is seen holding a very old cellphone.,25.211,person;cell phone,person;cell phone,,1.0,0.2988,0.0071
+real,916,,000000362716.jpg,A man who is attempting to hit a tennis ball.,19.219,person;sports ball,person;sports ball,,1.0,0.3431,0.0073
+real,917,,000000565607.jpg,A green and silver fire hydrant sitting in a field of flowers.,21.461,fire hydrant,fire hydrant,,1.0,0.6854,0.0512
+real,918,,000000500716.jpg,A man is looking through the handle of some scissors.,24.953,person;scissors,person;scissors,,1.0,0.2003,0.0004
+real,919,,000000080274.jpg,A large elephant standing next to a smaller elephant.,22.604,elephant,elephant,,1.0,0.3305,0.0195
+real,920,,000000425226.jpg,A person kneels down to peer into a refrigerator.,30.347,person;refrigerator,person;refrigerator,,1.0,0.3893,0.0047
+real,921,,000000253819.jpg,A male skateboarder that an ollie off the curb of a snowy street.,30.109,person,person,,1.0,0.1753,0.0997
+real,922,,000000350679.jpg,A nice couple cutting the cake besides many people.,24.956,person;cake,cake,person,0.5,0.3917,0.0351
+real,923,,000000034873.jpg,A kitchen with a counter and a table with chairs.,23.375,chair;dining table,chair;dining table,,1.0,0.1812,0.0006
+real,924,,000000305695.jpg,A herd of zebras stand under tress near a road.,26.615,zebra,zebra,,1.0,0.2586,0.0114
+real,925,,000000045596.jpg,A view A large metal structure near the side of a building.,24.844,,,,,0.1589,0.003
+real,926,,000000171740.jpg,A couch in a living room with walls lined with a bookcase and pictures.,28.352,couch,couch,,1.0,0.2512,0.0009
+real,927,,000000471789.jpg,People walking around a park and flying kites.,24.998,person;kite,person;kite,,1.0,0.3166,0.0002
+real,928,,000000165039.jpg,A bus driving in a city area with traffic signs.,30.925,bus,bus,,1.0,0.2297,0.0149
+real,929,,000000102411.jpg,A man riding a motorcycle with a woman on the back.,24.557,person;motorcycle,person;motorcycle,,1.0,0.1815,0.0944
+real,930,,000000166478.jpg,A man in brown shirt on black sofa with phone.,33.92,person;couch;cell phone,person;couch,cell phone,0.667,0.2766,0.0041
+real,931,,000000206994.jpg,There is a yellow and red train at a train stop.,24.131,train,train,,1.0,0.3326,0.0099
+real,932,,000000382734.jpg,Unfinished bathroom with only a shower base installed.,26.854,,,,,0.168,0.0002
+real,933,,000000156372.jpg,A ship in the sea on which a chair and carry bags are kept.,20.844,boat;chair,boat;chair,,1.0,0.1816,0.0022
+real,934,,000000511760.jpg,An adult and a child in a green field flying a kite.,19.795,person;kite,,person;kite,0.0,0.0654,0.0
+real,935,,000000489014.jpg,A dog stands on the bow of a white sailboat in the water.,27.083,boat;dog,boat;dog,,1.0,0.1235,0.0089
+real,936,,000000515266.jpg,A truck and trailer sit behind a long bench.,27.637,truck;bench,truck;bench,,1.0,0.2365,0.009
+real,937,,000000375469.jpg,Two people riding surf boards on a wave.,25.598,person;surfboard,person;surfboard,,1.0,0.0805,0.0022
+real,938,,000000052891.jpg,A very cute looking dog with a disc on the beach.,31.326,dog,dog,,1.0,0.3496,0.0144
+real,939,,000000575243.jpg,A BLACK AND WHITE PICTURE OF A PERSONA ND A UMBRELLA.,25.068,umbrella,umbrella,,1.0,0.0,0.0047
+real,940,,000000139872.jpg,A happy dog sitting on the grass next to a frisbee.,27.801,dog;frisbee,dog;frisbee,,1.0,0.4527,0.0164
+real,941,,000000530820.jpg,A man on a tennis court with a tennis racket.,26.217,person;tennis racket,person;tennis racket,,1.0,0.3919,0.0046
+real,942,,000000549738.jpg,"A large, colorful kite flown over an urban area.",28.81,kite,kite,,1.0,0.1634,0.0024
+real,943,,000000459809.jpg,"A kite flying in a beach setting, with people underneath it.",26.957,person;kite,kite,person,0.5,0.2186,0.0
+real,944,,000000544306.jpg,A large tall tower with a clock on top.,24.121,clock,clock,,1.0,0.1661,0.0005
+real,945,,000000168337.jpg,Man and woman with luggage near a doorway on a city street.,20.685,person;suitcase,suitcase,person,0.5,0.1528,0.0009
+real,946,,000000444275.jpg,There is a microwave on the floor that is on display.,25.19,microwave,microwave,,1.0,0.2224,0.0062
+real,947,,000000284725.jpg,A bus in China is parked along a curb.,29.223,bus,bus,,1.0,0.2073,0.0101
+real,948,,000000572517.jpg,A polar bear following a big winged bird.,31.918,bird;bear,bird;bear,,1.0,0.2752,0.0011
+real,949,,000000337498.jpg,A plate with a slice of pizza sits on a table.,22.579,pizza;dining table,pizza;dining table,,1.0,0.4609,0.05
+real,950,,000000486573.jpg,A vase of white flowers sitting on a window sill.,27.533,vase,vase,,1.0,0.5175,0.0076
+real,951,,000000040471.jpg,A white kitchen with a ceiling fan a stove and refrigerator.,28.181,oven;refrigerator,oven;refrigerator,,1.0,0.2546,0.0185
+real,952,,000000308753.jpg,A cave in a rock wall near a body of water.,21.607,,,,,0.0902,0.0049
+real,953,,000000134722.jpg,A long passenger train pulling up to a station.,21.99,train,train,,1.0,0.246,0.0447
+real,954,,000000551820.jpg,Several people playing tennis in a school gymnasium.,27.914,person,person,,1.0,0.2594,0.0032
+real,955,,000000474164.jpg,A small dog sitting on top of a truck.,28.0,truck;dog,truck;dog,,1.0,0.2536,0.0252
+real,956,,000000105455.jpg,"A large, red clock tower is on a street sidewalk.",25.526,clock,clock,,1.0,0.1562,0.0018
+real,957,,000000365208.jpg,A man in the desert sits in the shade next to his birdcage.,26.926,person,person,,1.0,0.0,0.0277
+real,958,,000000231237.jpg,A vase with various flowers in it sitting on a tiled counter.,25.714,vase,vase,,1.0,0.6261,0.0131
+real,959,,000000193717.jpg,A fire hydrant with several outlets on it by a street side.,30.133,fire hydrant,fire hydrant,,1.0,0.287,0.0637
+real,960,,000000459500.jpg,The statue of two pelicans has a clock above it.,29.821,clock,clock,,1.0,0.2455,0.0029
+real,961,,000000299609.jpg,A horse is grazing in a grassy field with a view of mountains.,28.835,horse,horse,,1.0,0.4435,0.0057
+real,962,,000000549136.jpg,A barbed wire fence has a teddy bear in it.,29.655,teddy bear,teddy bear,,1.0,0.3492,0.0085
+real,963,,000000003501.jpg,"Looking down at a bowl of white rice, broccoli and a vegetable dish.",19.628,bowl;broccoli,bowl;broccoli,,1.0,0.3745,0.0041
+real,964,,000000010977.jpg,This bathroom has pink tiles in the shower and is painted blue.,27.423,,,,,0.2761,0.1287
+real,965,,000000433774.jpg,A black and white photo of two meters on a curb.,30.796,,,,,0.0,0.0066
+real,966,,000000079969.jpg,A man jumping into the air on a tennis court.,26.168,person,,person,0.0,0.38,0.0101
+real,967,,000000147223.jpg,Advertisements covered bus stopped on a city street.,25.883,bus,bus,,1.0,0.2725,0.0121
+real,968,,000000535578.jpg,A flock of sheep walking along a grassy hillside grazing.,28.372,sheep,sheep,,1.0,0.5258,0.003
+real,969,,000000462643.jpg,A person is holding a small electronic device.,22.807,person,person,,1.0,0.8498,0.0147
+real,970,,000000496954.jpg,A slice of cake sitting top of a white plate.,21.375,cake,cake,,1.0,0.2765,0.0331
+real,971,,000000240767.jpg,A red brick building with a street sign sitting outside of it.,22.153,,,,,0.1838,0.0159
+real,972,,000000286553.jpg,Two people sitting at a table posing for a photo.,21.695,person;dining table,person;dining table,,1.0,0.3596,0.0027
+real,973,,000000396903.jpg,Small red propeller airplane sitting on an airport runway.,18.121,airplane,airplane,,1.0,0.2265,0.0028
+real,974,,000000335177.jpg,A nice neighborhood with some green grass in it.,23.668,,,,,0.402,0.0254
+real,975,,000000008211.jpg,Two men setting next to each other on the street.,23.87,person,person,,1.0,0.2669,0.0087
+real,976,,000000261706.jpg,A black and white cat laying on a couch.,27.682,cat;couch,cat;couch,,1.0,0.1671,0.0498
+real,977,,000000151962.jpg,The reflection of a dogs head out of a car window in one of the cars wing mirrors.,26.468,car;dog,car;dog,,1.0,0.5211,0.0846
+real,978,,000000450202.jpg,The wine has been poured and ready to drink.,19.246,,,,,0.2381,0.0115
+real,979,,000000293794.jpg,A man looking over a full stand of bananas.,25.63,person;banana,person;banana,,1.0,0.4014,0.047
+real,980,,000000319617.jpg,A hot dog on a plate next to two glasses.,32.836,hot dog,hot dog,,1.0,0.2728,0.0035
+real,981,,000000199771.jpg,A group of people in chef outfits at a kitchen counter.,20.854,person,person,,1.0,0.3361,0.0067
+real,982,,000000224200.jpg,A dog sitting with his leash tied to a fire hydrant.,35.391,fire hydrant;dog,fire hydrant;dog,,1.0,0.4146,0.0007
+real,983,,000000165336.jpg,Two giraffe standing next to each other on a field.,26.388,giraffe,giraffe,,1.0,0.204,0.0356
+real,984,,000000210394.jpg,A truck driving down the middle of a street next to a crowd of people.,23.04,person;truck,truck,person,0.5,0.2132,0.0017
+real,985,,000000258388.jpg,A skateboarder on a rail in a building with another man using a spray can as a blow torch.,34.196,person,person,,1.0,0.7317,0.0786
+real,986,,000000400082.jpg,A table has a hot dog and french fries on it.,24.669,hot dog;dining table,hot dog;dining table,,1.0,0.3483,0.1097
+real,987,,000000384661.jpg,A stainless steel stove and oven with a shelf beside it.,32.07,oven,oven,,1.0,0.4936,0.0187
+real,988,,000000452122.jpg,A large white airplane flies in the gray sky.,24.246,airplane,airplane,,1.0,0.0839,0.0
+real,989,,000000119365.jpg,Two girls at a desk playing with a laptop.,24.283,person;laptop,person;laptop,,1.0,0.2907,0.0041
+real,990,,000000572678.jpg,A white room with a large window and a glass dining table and white chairs.,24.347,chair;dining table,chair;dining table,,1.0,0.1542,0.0389
+real,991,,000000275058.jpg,A man holds on tight as he rides across the water.,23.68,person,person,,1.0,0.0564,0.0052
+real,992,,000000249025.jpg,A yellow rose in a clear vase filled with water.,33.026,vase,vase,,1.0,0.5411,0.0024
+real,993,,000000026564.jpg,An office desk with a row of books and a desktop computer and laptop computer on the desk.,29.478,laptop;book,laptop;book,,1.0,0.2537,0.0108
+real,994,,000000365766.jpg,"A stove, microwave, sink and dishwasher in a kitchen.",25.122,microwave;oven;sink,microwave;oven;sink,,1.0,0.3027,0.006
+real,995,,000000295138.jpg,Young skateboarder showing off learned skills next to building.,23.412,person,person,,1.0,0.0,0.023
+real,996,,000000550426.jpg,Bunch of flowers sitting in vase filled with water and rocks on bottom.,24.552,vase,vase,,1.0,0.5406,0.0253
+real,997,,000000161820.jpg,A large bunch of ripening banana type fruit.,28.596,banana,banana,,1.0,0.3882,0.0077
+real,998,,000000257370.jpg,Two people playing a video game on a television.,32.787,person;tv,person;tv,,1.0,0.2876,0.0061
+real,999,,000000304404.jpg,A batter swings the bat as the crowd watches attentively.,24.077,person;baseball bat,baseball bat,person,0.5,0.4522,0.0406

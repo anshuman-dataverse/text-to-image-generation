@@ -1,0 +1,217 @@
+{
+  "reference_images": 4000,
+  "per_n": [
+    {
+      "set": "real",
+      "label": "real COCO photos",
+      "n": 300,
+      "fid": 103.028,
+      "kid_x1000": 0.034,
+      "kid_x1000_std": 0.997,
+      "is": 13.572,
+      "is_std": 1.274,
+      "clip_score": 25.841,
+      "clip_score_ci95": 0.44,
+      "images_with_objects": 268,
+      "obj_recall": 0.9331,
+      "obj_recall_ci95": 0.024,
+      "obj_all_found": 0.8806,
+      "obj_all_found_ci95": 0.0389,
+      "obj_recall_multi": 0.8964,
+      "obj_recall_multi_ci95": 0.0372,
+      "images_multi_object": 115,
+      "obj_recall_at": {
+        "0.1": 0.9705,
+        "0.15": 0.9331,
+        "0.2": 0.8063,
+        "0.3": 0.616
+      },
+      "saturation": 0.3265,
+      "dark_images": 0
+    },
+    {
+      "set": "real",
+      "label": "real COCO photos",
+      "n": 500,
+      "fid": 73.704,
+      "kid_x1000": -0.117,
+      "kid_x1000_std": 1.086,
+      "is": 17.854,
+      "is_std": 1.964,
+      "clip_score": 25.746,
+      "clip_score_ci95": 0.339,
+      "images_with_objects": 451,
+      "obj_recall": 0.9326,
+      "obj_recall_ci95": 0.0185,
+      "obj_all_found": 0.8803,
+      "obj_all_found_ci95": 0.03,
+      "obj_recall_multi": 0.897,
+      "obj_recall_multi_ci95": 0.0281,
+      "images_multi_object": 208,
+      "obj_recall_at": {
+        "0.1": 0.9736,
+        "0.15": 0.9326,
+        "0.2": 0.8027,
+        "0.3": 0.6332
+      },
+      "saturation": 0.3295,
+      "dark_images": 0
+    },
+    {
+      "set": "real",
+      "label": "real COCO photos",
+      "n": 1000,
+      "fid": 42.956,
+      "kid_x1000": -0.0,
+      "kid_x1000_std": 1.312,
+      "is": 23.532,
+      "is_std": 1.81,
+      "clip_score": 25.671,
+      "clip_score_ci95": 0.234,
+      "images_with_objects": 894,
+      "obj_recall": 0.9347,
+      "obj_recall_ci95": 0.0129,
+      "obj_all_found": 0.8848,
+      "obj_all_found_ci95": 0.0209,
+      "obj_recall_multi": 0.8969,
+      "obj_recall_multi_ci95": 0.0203,
+      "images_multi_object": 392,
+      "obj_recall_at": {
+        "0.1": 0.9729,
+        "0.15": 0.9347,
+        "0.2": 0.8179,
+        "0.3": 0.6479
+      },
+      "saturation": 0.3223,
+      "dark_images": 0
+    }
+  ],
+  "detector_check": {
+    "thresholds": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "recall_own_caption": [
+      0.9878,
+      0.9729,
+      0.9347,
+      0.8179,
+      0.7098,
+      0.6479,
+      0.5981,
+      0.5332
+    ],
+    "recall_other_caption": [
+      0.2874,
+      0.2163,
+      0.1628,
+      0.1071,
+      0.0543,
+      0.0313,
+      0.0185,
+      0.0157
+    ],
+    "threshold_used": 0.15
+  },
+  "clip_score_other_caption": 8.661,
+  "captions": {
+    "n": 1000,
+    "with_objects": 894,
+    "with_2plus_objects": 392,
+    "mean_objects": 1.352,
+    "top_categories": [
+      [
+        "person",
+        391
+      ],
+      [
+        "dining table",
+        54
+      ],
+      [
+        "cat",
+        37
+      ],
+      [
+        "dog",
+        33
+      ],
+      [
+        "pizza",
+        31
+      ],
+      [
+        "train",
+        30
+      ],
+      [
+        "bus",
+        28
+      ],
+      [
+        "clock",
+        25
+      ],
+      [
+        "car",
+        25
+      ],
+      [
+        "giraffe",
+        22
+      ],
+      [
+        "chair",
+        21
+      ],
+      [
+        "bear",
+        21
+      ],
+      [
+        "sink",
+        20
+      ],
+      [
+        "horse",
+        20
+      ],
+      [
+        "bed",
+        20
+      ],
+      [
+        "laptop",
+        20
+      ],
+      [
+        "bench",
+        19
+      ],
+      [
+        "umbrella",
+        19
+      ],
+      [
+        "sports ball",
+        19
+      ],
+      [
+        "bowl",
+        18
+      ]
+    ]
+  },
+  "fid_crosscheck": {
+    "n_a": 200,
+    "n_b": 1000,
+    "ours": 134.6809,
+    "torchmetrics": 134.6808
+  }
+}

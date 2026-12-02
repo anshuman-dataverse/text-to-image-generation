@@ -1,0 +1,12 @@
+code version: 3c0e053 Milestone 3: FID sample-size check (FID/KID against n, FID extrapolated to infinite n, ranking stability), report section on image counts, live prompt demo notebook
+prompt photos: 1000, reference photos: 4000
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+n=300: FID 103.028  KID 0.034  IS 13.572  CLIP 25.841  obj recall 0.9331
+n=500: FID 73.704  KID -0.117  IS 17.854  CLIP 25.746  obj recall 0.9326
+n=1000: FID 42.956  KID -0.0  IS 23.532  CLIP 25.671  obj recall 0.9347
+Downloading: "https://github.com/toshas/torch-fidelity/releases/download/v0.2.0/weights-inception-2015-12-05-6726825d.pth" to /root/.cache/torch/hub/checkpoints/weights-inception-2015-12-05-6726825d.pth
+
+FID cross-check (ours vs torchmetrics): 134.6809 134.6808
+{'thresholds': [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5], 'recall_own_caption': [0.9878, 0.9729, 0.9347, 0.8179, 0.7098, 0.6479, 0.5981, 0.5332], 'recall_other_caption': [0.2874, 0.2163, 0.1628, 0.1071, 0.0543, 0.0313, 0.0185, 0.0157], 'threshold_used': 0.15}
+{'n': 1000, 'with_objects': 894, 'with_2plus_objects': 392, 'mean_objects': 1.352, 'top_categories': [('person', 391), ('dining table', 54), ('cat', 37), ('dog', 33), ('pizza', 31), ('train', 30), ('bus', 28), ('clock', 25), ('car', 25), ('giraffe', 22), ('chair', 21), ('bear', 21), ('sink', 20), ('horse', 20), ('bed', 20), ('laptop', 20), ('bench', 19), ('umbrella', 19), ('sports ball', 19), ('bowl', 18)]}
