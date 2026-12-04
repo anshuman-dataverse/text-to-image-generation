@@ -13,9 +13,7 @@ Submitted December 4, 2026
 | Rohan Prakash Krishna Prakash | 002317798 |
 | Sree Ramya Pasala | 002301508 |
 
-GitHub repository: <https://github.com/anshuman-dataverse/text-to-image-generation>. The Milestone 3 scripts are in `scripts/milestone3/`, the evaluation code in `src/t2i/evaluation.py`, `src/t2i/text_variants.py` and `src/t2i/eval_plots.py`, the settings in `configs/milestone3.yaml`, and the results, figures and logs in `outputs/milestone3/`. File names such as `results/guidance_summary.json` are relative to that folder. **Evaluation notebook:** <https://github.com/anshuman-dataverse/text-to-image-generation/blob/main/notebooks/milestone3_colab.ipynb> (it runs every script and shows every table and figure of this report). The run used for this report, with all its outputs, is <https://github.com/anshuman-dataverse/text-to-image-generation/blob/main/notebooks/milestone3_colab_executed.ipynb>.
-
-> **Draft status.** This is the draft of the Methods and Results sections for the final report. All numbers come from one Colab run on a T4 (`results/*.json`, `logs/*.log`).
+GitHub repository: <https://github.com/anshuman-dataverse/text-to-image-generation>. The Milestone 3 scripts are in `scripts/milestone3/`, the evaluation code in `src/t2i/evaluation.py`, `src/t2i/text_variants.py` and `src/t2i/eval_plots.py`, the settings in `configs/milestone3.yaml`, and the results, figures and logs in `outputs/milestone3/`. **Evaluation notebook** (the run used for this report, with all its outputs): <https://github.com/anshuman-dataverse/text-to-image-generation/blob/main/notebooks/milestone3_colab_executed.ipynb>.
 
 ## 1. Overview
 
