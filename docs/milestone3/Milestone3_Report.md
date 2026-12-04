@@ -67,7 +67,7 @@ We consider n enough for a comparison when the order of the settings does not ch
 
 Each image passes once through Inception-v3, CLIP ViT-L/14 and the detector. The outputs are cached per image, so any prefix of a set can be scored without recomputing.
 
-- **FID** (Heusel et al., 2017). Fréchet distance between Gaussians fitted to the 2,048-d Inception pool features of the generated set and of the reference set. We use torchmetrics' Inception-v3 weights and resizing (the `inception-v3-compat` network of torch-fidelity), and compute the distance ourselves from cached features in float64. On 200 against 1,000 real photos our value agrees with torchmetrics' `FrechetInceptionDistance` to four decimal places, 134.6809 against 134.6808 (`results/real_reference.json`). Lower is better.
+- **FID** (Heusel et al., 2017). Fréchet distance between Gaussians fitted to the 2,048-d Inception pool features of the generated set and of the reference set. We use torchmetrics' Inception-v3 weights and resizing (the `inception-v3-compat` network of torch-fidelity), and compute the distance ourselves from cached features in float64. On 200 against 1,000 real photos our value agrees with torchmetrics' `FrechetInceptionDistance` to four decimal places, 134.6809 against 134.6808. Lower is better.
 - **KID** (Bińkowski et al., 2018). Unbiased squared MMD between the same features with the cubic polynomial kernel, averaged over 100 random subsets of 100 images (mean ± standard deviation, reported ×1000). Unlike FID it has no small-sample bias, so it is the more reliable comparison at n = 300 and 500. Lower is better.
 - **Inception Score** (Salimans et al., 2016). exp(E KL(p(y|x) ‖ p(y))) from the Inception logits, mean ± standard deviation over 10 splits. It rewards images that Inception classifies confidently and a varied mix of classes, and does not use the caption or the real photos. Higher is better, but real COCO photos also score modestly because many show several objects.
 - **CLIP score** (Hessel et al., 2021). 100 · max(cos(image, caption), 0) with CLIP ViT-L/14, as in Milestone 2. Mean ± 95% CI over captions.
@@ -79,7 +79,7 @@ All comparisons between configurations use paired differences over the same capt
 
 ### 2.5 Qualitative alignment
 
-For the prompt-against-image comparison we show, for each caption, the real photo and the generated image with the caption's objects marked as found (✓) or missed (✗) by the detector and the CLIP score (Figures 3 and 4). Figure 3 shows the first eight captions that name at least two objects, with no selection. Figure 4 shows the eight multi-object captions with the lowest object recall among those whose real photo shows every object. We read each figure and describe the errors in Section 3.2.
+For the prompt-against-image comparison we show, for each caption, the real photo and the generated image with the caption's objects marked as found (✓) or missed (✗) by the detector and the CLIP score (Figures 3 and 4). Figure 3 shows the first eight captions that name at least two objects, with no selection. Figure 4 shows the eight multi-object captions with the lowest object recall among those whose real photo shows every object.
 
 ### 2.6 Parameter sensitivity: guidance scale
 
@@ -103,7 +103,7 @@ The unconditional branch of guidance uses the same variant applied to the empty 
 
 **No fine-tuning, and FID on images not used for training.** No part of Stable Diffusion is fine-tuned in this project. The adapter is the only module we train, and it is trained on caption text only: it never sees an image. The captions of the 1,000 prompt images are excluded from its training data. The 4,000 reference photos used for FID and KID are not used to train any model; the adapter sees their captions but never the photos. FID is therefore always computed against photos that played no part in training.
 
-**Why CLIP is the main text encoder.** SD v1.4 and v1.5 were trained with the CLIP ViT-L/14 text encoder, so their U-Net only understands its 77×768 output. This is why every experiment except this one uses it. We compare it with two other encoders: BERT-base, the optional comparison suggested in the brief, with and without the adapter; and the built-in encoder of another model, OpenCLIP ViT-H/14 in SD v2.1-base (Section 2.8).
+**Why CLIP is the main text encoder.** SD v1.4 and v1.5 were trained with the CLIP ViT-L/14 text encoder, so their U-Net only understands its 77×768 output. This is why every experiment except this one uses it. We compare it with two other encoders: BERT-base, with and without the adapter; and the built-in encoder of another model, OpenCLIP ViT-H/14 in SD v2.1-base (Section 2.8).
 
 For every variant we also record the cosine similarity of its token embeddings to the default CLIP embedding of the same caption, a direct measure of how far the U-Net's input moves.
 
@@ -117,7 +117,7 @@ Experiment 4 runs three pre-trained models with the same 500 captions, seeds, sa
 | SD v1.5 | `stable-diffusion-v1-5/stable-diffusion-v1-5` | CLIP ViT-L/14 | the model used everywhere else |
 | SD v2.1-base | `sd2-community/stable-diffusion-2-1-base` (mirror of `stabilityai/stable-diffusion-2-1-base`) | OpenCLIP ViT-H/14 (1024-d) | new text encoder, U-Net trained from scratch on a filtered LAION subset |
 
-SD v2.1-base also extends the embedding experiment: it is the only model with a different text encoder that was trained together with its U-Net. The brief asks for two models or two configurations of the same model; we compare three models here, and several configurations of SD v1.5 in Experiments 2 and 3.
+SD v2.1-base also extends the embedding experiment: it is the only model with a different text encoder that was trained together with its U-Net.
 
 ## 3. Results
 
@@ -127,7 +127,7 @@ SD v2.1-base also extends the embedding experiment: it is the only model with a 
 
 On all 1,000 prompt photos the detector check confirms the threshold chosen on 60 photos (Figure 1). At 0.15, recall is 0.935 with the photo's own caption and 0.163 with another photo's caption. At 0.2 these are 0.818 and 0.107. The detector therefore separates present from absent objects well, but it is not perfect: 6.5% of the objects named in a real photo's caption are missed, and about one in six absent objects is "found". This is why every object recall below is read next to the real-photo value.
 
-Table 1. SD v1.5 (DPM-Solver++, 20 steps, w = 7.5) against the real photos of the same captions (`results/main_eval_summary.json`). KID and IS: mean ± std; CLIP and object recall: mean ± 95% CI.
+Table 1. SD v1.5 (DPM-Solver++, 20 steps, w = 7.5) against the real photos of the same captions. KID and IS: mean ± std; CLIP and object recall: mean ± 95% CI.
 
 | n | Images | FID ↓ | KID ×1000 ↓ | IS ↑ | CLIP score ↑ | Object recall ↑ | Recall, ≥ 2 objects ↑ |
 |---|---|---|---|---|---|---|---|
@@ -142,7 +142,7 @@ Table 1. SD v1.5 (DPM-Solver++, 20 steps, w = 7.5) against the real photos of th
 
 **Alignment.** Paired over the same 1,000 captions, SD v1.5 images have a *higher* CLIP score than the real photo of the same caption (+1.09 ± 0.24), but a lower object recall (−0.039 ± 0.020 over 894 captions). The recall gap is larger for captions with two or more objects (0.858 against 0.897). CLIP score rewards images that look like the caption as a whole. A generated image is a clean, central depiction of the main subject, while a COCO photo is a real scene that the caption describes only in part. Object recall checks each object separately and shows that the generated image is more often missing one. 83% of the generated images contain every object of their caption, against 88% of the real photos.
 
-**Is the number of images enough?** Table 2 and Figure 2 give the sample-size check of Section 2.3 (`results/sample_size.json`).
+**Is the number of images enough?** Table 2 and Figure 2 give the sample-size check of Section 2.3.
 
 Table 2. Sample-size check: FID (mean ± std over 5 random subsets) and KID ×1000 at each n, FID extrapolated to n → ∞, and the FID of SD v1.5 (n = 1,000) against reference sets of different sizes.
 
@@ -199,7 +199,7 @@ The first image of Figure 4 is a detector miss rather than a generation error: t
 
 ### 3.3 Guidance scale sensitivity (Experiment 2)
 
-Table 3. Guidance sweep on 500 captions (`results/guidance_summary.json`). The last two columns are paired differences from w = 7.5 (mean ± 95% CI).
+Table 3. Guidance sweep on 500 captions. The last two columns are paired differences from w = 7.5 (mean ± 95% CI).
 
 | w | FID ↓ | KID ×1000 ↓ | IS ↑ | CLIP score ↑ | Object recall ↑ | ΔCLIP vs 7.5 | ΔRecall vs 7.5 |
 |---|---|---|---|---|---|---|---|
@@ -229,7 +229,7 @@ Table 3. Guidance sweep on 500 captions (`results/guidance_summary.json`). The l
 
 **Adapter training (Figure 10).** The adapter trains in 15 minutes on the T4. Validation loss falls from 0.65 after the first epoch to 0.375 and is flat from epoch 12. The cosine similarity of its output to CLIP's on held-out captions is 0.848 over all token positions and 0.823 at the end-of-text position, against 0.0007 for raw BERT and 0.510 between the CLIP embeddings of two unrelated captions. Training loss (0.261) ends below validation loss, so the adapter overfits a little to the training captions. Validation loss does not rise, so we keep the last epoch.
 
-Table 4. Text embedding given to the SD v1.5 U-Net, 300 captions (`results/embedding_summary.json`). "Cos. to CLIP" is the mean cosine similarity of the token embeddings to the default CLIP embedding. Paired differences are mean ± 95% CI.
+Table 4. Text embedding given to the SD v1.5 U-Net, 300 captions. "Cos. to CLIP" is the mean cosine similarity of the token embeddings to the default CLIP embedding. Paired differences are mean ± 95% CI.
 
 | Variant | Cos. to CLIP | FID ↓ | KID ×1000 ↓ | IS ↑ | CLIP score ↑ | Object recall ↑ | ΔCLIP vs default | ΔRecall vs default |
 |---|---|---|---|---|---|---|---|---|
@@ -244,7 +244,7 @@ Table 4. Text embedding given to the SD v1.5 U-Net, 300 captions (`results/embed
 
 ![The same caption and seed with each text embedding.](../../outputs/milestone3/figures/embedding_grid.png)
 
-**The U-Net needs an embedding in CLIP's space.** With raw BERT embeddings (cosine 0.003 to CLIP), SD v1.5 ignores the caption. The images in Figure 12 are posters with garbled lettering, empty interiors and abstract patterns, unrelated to the prompt. CLIP score falls to 9.1, the level of a real photo paired with a random caption (8.7, `results/real_reference.json`). Object recall is 0.09, below the detector's false-positive level, and FID (182.5) and KID (35.9) are by far the worst of all configurations. Having the same width (768) is not enough, because the U-Net's cross-attention was trained on one specific embedding space.
+**The U-Net needs an embedding in CLIP's space.** With raw BERT embeddings (cosine 0.003 to CLIP), SD v1.5 ignores the caption. The images in Figure 12 are posters with garbled lettering, empty interiors and abstract patterns, unrelated to the prompt. CLIP score falls to 9.1, the level of a real photo paired with a random caption (8.7). Object recall is 0.09, below the detector's false-positive level, and FID (182.5) and KID (35.9) are by far the worst of all configurations. Having the same width (768) is not enough, because the U-Net's cross-attention was trained on one specific embedding space.
 
 **A small text-only adapter recovers most of the alignment.** The BERT adapter was trained on captions only, without images and without changing the U-Net. It brings BERT to the realism of the default CLIP embedding: FID 109.6 and KID 5.0 against 110.5 and 5.9, a difference within the subset spread. Object recall comes back to 0.871, not significantly below the default (−0.028 ± 0.034). CLIP score stays 3.3 points lower. In Figure 12 the adapter images keep the scene type, the layout and the main subject, but lose details of the caption. The banana split has no bananas, the bananas on the woman's table become apples and oranges, and the woman is not drawn as the caption describes her. A cosine of 0.84 is enough to place the image in the right scene, but the remaining error loses fine attributes, which is what CLIP score measures and object recall partly misses. Captions with two or more objects show this too (recall 0.804 against 0.851).
 
@@ -254,7 +254,7 @@ Table 4. Text embedding given to the SD v1.5 U-Net, 300 captions (`results/embed
 
 ### 3.5 Model comparison (Experiment 4)
 
-Table 5. Three models with the same captions, seeds and sampler, 500 captions (`results/models_summary.json`). Paired differences are mean ± 95% CI.
+Table 5. Three models with the same captions, seeds and sampler, 500 captions. Paired differences are mean ± 95% CI.
 
 | Model | FID ↓ | KID ×1000 ↓ | IS ↑ | CLIP score ↑ | Object recall ↑ | ΔCLIP vs v1.5 | ΔRecall vs v1.5 | s / image |
 |---|---|---|---|---|---|---|---|---|
@@ -279,13 +279,13 @@ Table 5. Three models with the same captions, seeds and sampler, 500 captions (`
 
 **CLIP score and object recall disagree.** SD v2.1-base has a slightly *lower* CLIP score (−0.41 ± 0.25) despite the higher object recall. One likely reason is that SD v1.x is conditioned on the same CLIP ViT-L/14 text encoder that computes CLIP score, so its images may be favoured by that metric. SD v2.1-base uses OpenCLIP ViT-H/14. This is a further reason not to rely on CLIP score alone when the models compared use different text encoders.
 
-**Text encoder.** SD v2.1-base answers the brief's comparison with another model's built-in encoder. A different text encoder trained *together* with its U-Net (OpenCLIP ViT-H/14) gives at least the same realism and better object-level alignment. BERT bolted onto SD v1.5 through an adapter (Section 3.4) gives the same realism but lower alignment. The encoder matters less in itself than whether the U-Net was trained on it.
+**Text encoder.** A different text encoder trained *together* with its U-Net (OpenCLIP ViT-H/14) gives at least the same realism and better object-level alignment. BERT bolted onto SD v1.5 through an adapter (Section 3.4) gives the same realism but lower alignment. The encoder matters less in itself than whether the U-Net was trained on it.
 
 Figure 16 places all configurations in the FID-CLIP plane. The choice of guidance scale moves a model further than the choice between the three models: across w = 1 to 10, CLIP score spans 5 points and FID 17, while the three models are within 0.4 in CLIP score and 1.3 in FID.
 
 ### 3.6 Summary table
 
-Table 6. Every image set scored on the same first 300 captions (`results/metrics_common_n.md`), so that all rows can be compared directly. `results/metrics_table.md` gives every configuration at the sample size of its own experiment.
+Table 6. Every image set scored on the same first 300 captions, so that all rows can be compared directly.
 
 | Configuration | FID ↓ | KID ×1000 ↓ | IS ↑ | CLIP ↑ | Obj. recall ↑ | Recall, ≥ 2 obj. ↑ | s / image |
 |---|---|---|---|---|---|---|---|
