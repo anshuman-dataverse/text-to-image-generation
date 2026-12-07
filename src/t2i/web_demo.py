@@ -5,8 +5,10 @@ evaluates: CLIP score and the COCO objects that the OWLv2 detector finds.
     from t2i.web_demo import launch
     launch(share=True)              # prints a public https://....gradio.live link
 """
+import gc
 import html
 import time
+from collections import OrderedDict
 from pathlib import Path
 
 import gradio as gr
@@ -15,6 +17,7 @@ import torch
 from . import evaluation as ev
 from . import experiments as m2
 
+MAX_ON_GPU, NEED_GB = 2, 5.0   # a T4 holds two SD pipelines next to the CLIP and OWLv2 scorers
 MODELS = {"SD v1.5": "sd15", "SD v1.4": "sd14", "SD v2.1-base": "sd21"}
 EXAMPLES = [
     ["A cat sitting on a laptop next to a cup of coffee.", 7.5, "SD v1.5"],
@@ -30,7 +33,7 @@ class Demo:
         self.dc = self.cfg["diffusion"]
         self.out = m2.resolve("outputs/demo")
         self.out.mkdir(parents=True, exist_ok=True)
-        self.pipes = {}
+        self.pipes = OrderedDict()
         self.E = ev.Evaluator(self.cfg)
         self.count = 0
         self.pipe("SD v1.5")
@@ -39,16 +42,33 @@ class Demo:
         m2.generate_seeded(self.pipes["SD v1.5"], ["warm-up"], [0], 2, 7.5, self.dc["height"], self.dc["width"])
 
     def pipe(self, name: str):
-        if name not in self.pipes:
-            model_id = self.cfg["models"]["ids"][MODELS[name]]
-            try:
-                p = m2.load_pipeline(model_id, self.dc["scheduler"], safety_checker=True)
-            except Exception:
-                p = m2.load_pipeline(model_id, self.dc["scheduler"])
-            if p.device.type == "cuda":
-                p.disable_attention_slicing()
-            self.pipes[name] = p
-        return self.pipes[name]
+        if name in self.pipes:
+            self.pipes.move_to_end(name)
+            return self.pipes[name]
+        self.make_room()
+        model_id = self.cfg["models"]["ids"][MODELS[name]]
+        try:
+            p = m2.load_pipeline(model_id, self.dc["scheduler"], safety_checker=True)
+        except torch.cuda.OutOfMemoryError:
+            raise
+        except Exception:
+            p = m2.load_pipeline(model_id, self.dc["scheduler"])
+        if p.device.type == "cuda":
+            p.disable_attention_slicing()
+        self.pipes[name] = p
+        return p
+
+    def make_room(self, keep: str | None = None, need_gb: float = NEED_GB):
+        """Unload the least recently used pipelines until a new one fits on the GPU."""
+        if not torch.cuda.is_available():
+            return
+        while self.pipes and (len(self.pipes) >= MAX_ON_GPU or torch.cuda.mem_get_info()[0] / 2**30 < need_gb):
+            victims = [k for k in self.pipes if k != keep]
+            if not victims:
+                break
+            del self.pipes[victims[0]]
+            gc.collect()
+            torch.cuda.empty_cache()
 
     def score(self, images: list, prompt: str) -> list[tuple[float, list[tuple[str, bool]]]]:
         paths = []
@@ -70,8 +90,12 @@ class Demo:
             raise gr.Error("Type a prompt first.")
         seeds = [int(seed) + i for i in range(int(n))]
         t = time.time()
-        ims = m2.generate_seeded(self.pipe(model), [prompt] * len(seeds), seeds, self.dc["steps"],
-                                 float(guidance), self.dc["height"], self.dc["width"])
+        args = ([prompt] * len(seeds), seeds, self.dc["steps"], float(guidance), self.dc["height"], self.dc["width"])
+        try:
+            ims = m2.generate_seeded(self.pipe(model), *args)
+        except torch.cuda.OutOfMemoryError:
+            self.make_room(keep=model, need_gb=99)
+            ims = m2.generate_seeded(self.pipe(model), *args)
         dt = (time.time() - t) / len(seeds)
         scored = self.score(ims, prompt)
         gallery = []
@@ -219,15 +243,32 @@ def build(demo: Demo) -> gr.Blocks:
     return app
 
 
+_DEMO = None
+_APP = None
+
+
+def prefetch(demo: Demo):
+    """Download every model's weights to the disk cache so that switching models only loads from disk."""
+    from huggingface_hub import snapshot_download
+    for name in MODELS:
+        snapshot_download(demo.cfg["models"]["ids"][MODELS[name]])
+
+
 def launch(share: bool = True, password: str | None = None, preload_all: bool = False):
-    demo = Demo()
+    global _DEMO, _APP
+    if _APP is not None:
+        _APP.close()
+    if _DEMO is None:
+        _DEMO = Demo()
+    demo = _DEMO
     if preload_all:
-        for name in MODELS:
-            demo.pipe(name)
+        prefetch(demo)
     if torch.cuda.is_available():
-        print("ready on", m2.gpu_name())
+        free, total = torch.cuda.mem_get_info()
+        print(f"ready on {m2.gpu_name()}, {free / 2**30:.1f} of {total / 2**30:.1f} GB free")
     app = build(demo)
     app.queue(max_size=16)
     auth = ("ie7615", password) if password else None
     app.launch(share=share, auth=auth, debug=False, **(style() if GR6 else {}))
+    _APP = app
     return app
