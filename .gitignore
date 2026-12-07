@@ -23,3 +23,8 @@ checkpoints/
 .huggingface/
 # live demo images (notebooks/demo_live_prompts.ipynb)
 outputs/demo
+
+# LaTeX build files (docs/final)
+docs/final/*.aux
+docs/final/*.log
+docs/final/*.out

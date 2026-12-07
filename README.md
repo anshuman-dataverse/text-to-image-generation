@@ -19,7 +19,7 @@ Text-to-image generation with a Transformer text encoder (CLIP ViT-L/14) and a l
 | 1 | Dataset, text-to-embedding pipeline, first samples | Done | [Report (PDF)](docs/milestone1/Milestone1_Report.pdf), [Report (Markdown)](docs/milestone1/Milestone1_Report.md), [One-page proposal](docs/milestone1/Milestone1_Proposal.pdf), [Submission (proposal + report)](docs/milestone1/Milestone1_Submission.pdf) |
 | 2 | Baseline generation, guidance, scheduler and noise-schedule tuning | Done | [Report (PDF)](docs/milestone2/Milestone2_Report.pdf), [Report (Markdown)](docs/milestone2/Milestone2_Report.md) |
 | 3 | FID / KID / IS / CLIP / object-recall evaluation, guidance and embedding sensitivity, model comparison | Done | [Report (PDF)](docs/milestone3/Milestone3_Report.pdf), [Report (Markdown)](docs/milestone3/Milestone3_Report.md), [Evaluation notebook](notebooks/milestone3_colab.ipynb), [Executed run](notebooks/milestone3_colab_executed.ipynb) |
-| 4 | Final report, gallery, presentation (Dec 13) | Planned | |
+| 4 | Final report (IEEE, with ethical reflection), curated gallery, presentation and live demo | Done | [Final report (PDF)](docs/final/Final_Report.pdf), [LaTeX source](docs/final/Final_Report.tex), [Gallery](docs/final/Gallery.md), [Live demo notebook](notebooks/demo_live_prompts.ipynb) |
 
 ## Repository structure
 
@@ -31,13 +31,16 @@ Text-to-image generation with a Transformer text encoder (CLIP ViT-L/14) and a l
 ├── docs/
 │   ├── milestone1/           proposal and report (.md and .pdf), combined submission PDF
 │   ├── milestone2/           report (.md and .pdf)
-│   ├── milestone3/           draft report: methods and results (.md)
+│   ├── milestone3/           draft report: methods and results (.md and .pdf)
+│   ├── final/                final report (IEEE LaTeX source and PDF), gallery page
 │   └── build/                build_pdfs.sh and the PDF styles
 ├── notebooks/
 │   ├── milestone1_colab.ipynb   Milestone 1 on Google Colab, with the outputs of our run
 │   ├── milestone2_colab.ipynb   Milestone 2 experiments on Google Colab
 │   ├── milestone3_colab.ipynb   Milestone 3 evaluation notebook
 │   ├── milestone3_colab_executed.ipynb   the run used for the Milestone 3 report, with outputs
+│   ├── final_gallery_colab.ipynb   exports the gallery images from Google Drive
+│   ├── web_demo_colab.ipynb     web demo: Gradio page on the Colab GPU with a public link
 │   └── demo_live_prompts.ipynb  live demo: any prompt, scored with CLIP score and detected objects
 ├── outputs/
 │   ├── milestone1/
@@ -46,7 +49,8 @@ Text-to-image generation with a Transformer text encoder (CLIP ViT-L/14) and a l
 │   │   ├── figures/          figures used in the report
 │   │   └── logs/             console log of each script, with the git commit it ran
 │   ├── milestone2/           same layout (generated images stay on Google Drive)
-│   └── milestone3/           same layout
+│   ├── milestone3/           same layout
+│   └── final/                gallery_selection.csv, gallery/ (82 generated images and their COCO photos), figures/
 ├── scripts/
 │   ├── milestone1/
 │   │   ├── 01_prepare_data.py      download COCO val2017, clean, build the pair subset, resize
@@ -58,14 +62,19 @@ Text-to-image generation with a Transformer text encoder (CLIP ViT-L/14) and a l
 │   │   ├── 02_guidance_sweep.py    classifier-free guidance scale sweep
 │   │   ├── 03_scheduler_sweep.py   scheduler x sampling steps sweep
 │   │   └── 04_noise_schedule.py    noise schedule shape (timestep / sigma spacing) sweep
-│   └── milestone3/
-│       ├── 01_real_reference.py       real COCO photos: FID/KID reference, real-photo row, detector check
-│       ├── 02_main_eval.py            SD v1.5 on 1,000 captions: FID, KID, IS, CLIP, object recall
-│       ├── 03_guidance_sensitivity.py guidance scale sweep with all metrics
-│       ├── 04_train_bert_adapter.py   trains the BERT -> CLIP embedding adapter
-│       ├── 05_embedding_choice.py     text embedding given to the U-Net (CLIP / BERT variants)
-│       ├── 06_model_comparison.py     SD v1.4, v1.5 and v2.1-base
-│       └── 07_summary_tables.py       tables of all configurations, overview figure, FID sample-size check
+│   ├── milestone3/
+│   │   ├── 01_real_reference.py       real COCO photos: FID/KID reference, real-photo row, detector check
+│   │   ├── 02_main_eval.py            SD v1.5 on 1,000 captions: FID, KID, IS, CLIP, object recall
+│   │   ├── 03_guidance_sensitivity.py guidance scale sweep with all metrics
+│   │   ├── 04_train_bert_adapter.py   trains the BERT -> CLIP embedding adapter
+│   │   ├── 05_embedding_choice.py     text embedding given to the U-Net (CLIP / BERT variants)
+│   │   ├── 06_model_comparison.py     SD v1.4, v1.5 and v2.1-base
+│   │   └── 07_summary_tables.py       tables of all configurations, overview figure, FID sample-size check
+│   └── final/
+│       ├── 01_select_gallery.py       picks the gallery images from the Milestone 3 per-image scores
+│       ├── 02_export_gallery.py       copies them and their COCO photos into outputs/final/gallery/
+│       ├── 03_report_figures.py       shorter comparison grids for the two-column report
+│       └── 04_gallery_figures.py      gallery figures and docs/final/Gallery.md
 ├── src/t2i/                  shared code
 │   ├── config.py             paths and config loading
 │   ├── data.py               COCO download, caption cleaning, preprocessing, pair checks
@@ -196,3 +205,28 @@ Every image is scored with FID and KID (Inception-v3, against 4,000 COCO photos 
 
 Locally: `python scripts/milestone3/02_main_eval.py` (and the others). `--n` sets the number of captions and `--score-only` re-scores existing images. Settings are in `configs/milestone3.yaml`; `M3_CONFIG=<file>` points the scripts at another config for quick tests.
 
+
+---
+
+## Final: report, gallery and demo
+
+**Report:** [`docs/final/Final_Report.pdf`](docs/final/Final_Report.pdf), IEEE conference format, built from [`docs/final/Final_Report.tex`](docs/final/Final_Report.tex) with `pdflatex Final_Report.tex` (run twice) in `docs/final/`. It covers background and related work, method, experimental setup, results, discussion, ethical reflection and conclusions.
+
+**Main findings:**
+
+1. CLIP score rewards the overall look of an image but does not catch dropped objects, so alignment has to be checked object by object.
+2. Guidance is the setting that matters most. w = 3 to 5 balances realism and alignment better than the common default of 7.5.
+3. The U-Net only works with the text-embedding space it was trained on. Raw BERT embeddings fail, while a small adapter trained on text alone recovers most of the quality.
+4. SD v2.1-base, whose text encoder was trained with its U-Net, draws the named objects as often as they appear in real photos.
+
+**Gallery:** [`docs/final/Gallery.md`](docs/final/Gallery.md) shows 82 generated images, picked automatically from the Milestone 3 per-image scores (`scripts/final/01_select_gallery.py`):
+
+- SD v1.5 and SD v2.1-base at their best,
+- the same captions across guidance scales, text embeddings and models,
+- failure cases, each next to the real COCO photo.
+
+The images come from Google Drive through [`notebooks/final_gallery_colab.ipynb`](notebooks/final_gallery_colab.ipynb) (`02_export_gallery.py`). The figures are built locally with `03_report_figures.py` and `04_gallery_figures.py`, which need only Pillow, NumPy and Matplotlib.
+
+**Live demo:** [`notebooks/demo_live_prompts.ipynb`](notebooks/demo_live_prompts.ipynb) on a Colab T4.
+
+**Web demo:** [`notebooks/web_demo_colab.ipynb`](notebooks/web_demo_colab.ipynb) starts a Gradio page (`src/t2i/web_demo.py`) on the Colab T4 and prints a public link, so anyone can type a prompt from their own browser. Each image is shown with its CLIP score and the COCO objects found. The safety checker is on.

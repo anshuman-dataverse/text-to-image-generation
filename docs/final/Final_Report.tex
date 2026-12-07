@@ -1,0 +1,333 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../../outputs/milestone3/figures/}{../../outputs/milestone1/figures/}{../../outputs/final/figures/}}
+
+\begin{document}
+
+\title{From Words to Worlds: Evaluating Text-to-Image Generation with Transformer Text Encoders and Latent Diffusion}
+
+\author{
+\IEEEauthorblockN{Anshuman Singh}
+\IEEEauthorblockA{\textit{College of Engineering} \\
+\textit{Northeastern University}\\
+Boston, MA, USA}
+\and
+\IEEEauthorblockN{Rohan Prakash Krishna Prakash}
+\IEEEauthorblockA{\textit{College of Engineering} \\
+\textit{Northeastern University}\\
+Boston, MA, USA}
+\and
+\IEEEauthorblockN{Sree Ramya Pasala}
+\IEEEauthorblockA{\textit{College of Engineering} \\
+\textit{Northeastern University}\\
+Boston, MA, USA}
+}
+
+\maketitle
+
+\begin{abstract}
+We study text-to-image generation with pre-trained Stable Diffusion models conditioned on Transformer text embeddings, using captions from MS-COCO as prompts. Instead of fine-tuning, we build a reproducible generation and evaluation pipeline and use it to measure how the output depends on the classifier-free guidance scale, the text embedding given to the denoising network, and the model version. Every image set is scored for realism with FID, KID and Inception Score against 4,000 held-out COCO photos, and for alignment with CLIP score and an object-level recall computed with an open-vocabulary detector. Over 5,700 generated images, Stable Diffusion v1.5 scores higher than the real photos on CLIP score but leaves out a named object more often, and CLIP score does not separate images that drop an object from images that do not. Realism is best at guidance scales of 2 to 3 and alignment saturates near 5, so the common default of 7.5 trades realism for little gain. Raw BERT embeddings are ignored by the network, while a small adapter trained on caption text alone recovers most of the quality. Stable Diffusion v2.1-base, whose text encoder was trained with its network, draws the named objects as often as they appear in real photos.
+\end{abstract}
+
+\begin{IEEEkeywords}
+text-to-image generation, latent diffusion, classifier-free guidance, CLIP, evaluation metrics, FID
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Text-to-image models turn a natural-language description into an image. Current systems combine a Transformer text encoder~\cite{vaswani2017} with a diffusion model~\cite{ho2020} that learns to reverse a gradual noising process, conditioned on the text through cross-attention~\cite{rombach2022}. The resulting images are often convincing, but it is harder to say how well they follow the prompt and how the many settings of the sampler affect the result.
+
+This project asks three questions with pre-trained Stable Diffusion (SD) models and captions from MS-COCO~\cite{lin2014}. (1)~How well do the generated images match their captions and real photos of the same scenes? (2)~How sensitive is the result to the guidance scale and to the text embedding given to the denoising U-Net? (3)~How do three public SD versions compare under identical prompts, seeds and samplers?
+
+Our contributions are: a reproducible pipeline in which caption $i$ is always generated from seed $i$, so that settings are compared on identical noise; an evaluation that reports realism (FID, KID, Inception Score) next to a real-photo baseline at equal sample size, together with prompt alignment measured both globally (CLIP score) and per object (detector-based recall); sensitivity studies of guidance and text embedding, including a BERT-to-CLIP adapter trained on text only; and a comparison of SD v1.4, v1.5 and v2.1-base. No part of SD is fine-tuned.
+
+\section{Background and Related Work}
+
+\textbf{Diffusion models.} Denoising diffusion probabilistic models~\cite{ho2020} learn a network $\epsilon_\theta(x_t, t)$ that predicts the noise added to an image at step $t$; sampling runs the process backwards from Gaussian noise. Latent diffusion~\cite{rombach2022} applies the process in the $64{\times}64{\times}4$ latent space of a variational autoencoder, which makes 512-pixel generation feasible on a single GPU, and conditions the U-Net on text through cross-attention. Fast ODE solvers such as DPM-Solver++~\cite{lu2022} reduce sampling to 20 to 25 steps.
+
+\textbf{Text conditioning.} SD v1.x conditions on the 77 token embeddings of the CLIP ViT-L/14 text encoder~\cite{radford2021}, which was trained contrastively with an image encoder. SD v2.x uses OpenCLIP ViT-H/14~\cite{cherti2023} trained on LAION-5B~\cite{schuhmann2022}. Imagen~\cite{saharia2022} showed that a large frozen language model (T5) can also serve as text encoder when the diffusion model is trained on it; we test what happens when a different encoder (BERT~\cite{devlin2019}) is given to a U-Net that was not.
+
+\textbf{Classifier-free guidance.} Classifier-free guidance~\cite{ho2022} combines the conditional and unconditional noise predictions,
+\begin{equation}
+\hat\epsilon = \epsilon_\theta(x_t, \varnothing) + w\,\bigl(\epsilon_\theta(x_t, c) - \epsilon_\theta(x_t, \varnothing)\bigr),
+\label{eq:cfg}
+\end{equation}
+where $c$ is the text embedding and $w$ the guidance scale. Larger $w$ follows the prompt more closely at the cost of diversity, as also observed for GLIDE~\cite{nichol2022} and DALL-E~2~\cite{ramesh2022}.
+
+\textbf{Evaluation.} FID~\cite{heusel2017} compares Gaussians fitted to Inception features of generated and real images, KID~\cite{binkowski2018} is an unbiased kernel alternative, and Inception Score~\cite{salimans2016} measures confident and varied classification. FID is biased at small sample sizes~\cite{chong2020}. CLIPScore~\cite{hessel2021} measures image-text agreement. Because a single global score can miss compositional errors, recent benchmarks check individual objects with detectors or question answering, e.g. GenEval~\cite{ghosh2023}, T2I-CompBench~\cite{huang2023} and TIFA~\cite{hu2023}. Our object recall follows the detector-based idea with the open-vocabulary detector OWLv2~\cite{minderer2023}.
+
+\section{Methodology}
+
+\subsection{Data}
+We use the 5,000 images of COCO val2017 and their 25,014 captions. We normalize whitespace and punctuation, drop captions shorter than three words and remove exact duplicates within an image, which leaves 25,000 captions (14 were duplicates). We build a working set of 5,000 image-caption pairs, one caption per image, and shuffle it once with a fixed seed. Every experiment uses a prefix of this order (the first 300, 500 or 1,000 captions), and caption $i$ is generated from seed $i$. Two images of the same caption under different settings therefore start from the same latent noise and differ only in the setting under test.
+
+The real photos are split by the same order: positions 0 to 999 are the photos of the prompt captions and form a \emph{real-photo row} that is scored exactly like a generated set; positions 1,000 to 4,999 form a disjoint \emph{reference set} of 4,000 photos used for FID and KID. None of the reference captions is ever used as a prompt. Real photos are 512-pixel center crops.
+
+\subsection{Generation pipeline}
+Fig.~\ref{fig:pipeline} shows the pipeline. A caption is tokenized to 77 tokens and encoded by CLIP ViT-L/14 into a $77{\times}768$ embedding. The U-Net denoises a $64{\times}64{\times}4$ latent over 20 DPM-Solver++ steps with guidance~\eqref{eq:cfg}, and the VAE decodes the latent to a $512{\times}512$ image. We wrote our own text encoding so that embeddings can be modified or replaced. To check it, we passed its output to the pipeline as precomputed embeddings: the first version gave visibly different images because it passed an attention mask to CLIP, which SD does not use; without the mask our embeddings equal the pipeline's exactly and the images are pixel-identical. All runs use half precision on a free Colab Tesla T4 (16~GB) at about 3.1~s per image.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=0.36cm, every node/.style={font=\scriptsize, align=center},
+  box/.style={draw, rounded corners=2pt, minimum height=1.0cm, inner sep=2pt, fill=gray!8},
+  ->, >={Stealth[length=4pt]}]
+\node[box, text width=0.85cm] (cap) {caption};
+\node[box, right=of cap, text width=1.45cm] (enc) {CLIP ViT-L/14 text encoder\\[1pt]{\tiny $77{\times}768$}};
+\node[box, right=of enc, text width=1.55cm] (unet) {U-Net with cross-attention, guidance $w$\\[1pt]{\tiny latent $64{\times}64{\times}4$}};
+\node[box, right=of unet, text width=1.0cm] (vae) {VAE decoder};
+\node[box, right=of vae, text width=0.95cm] (img) {image\\{\tiny $512{\times}512$}};
+\draw (cap) -- (enc);
+\draw (enc) -- (unet);
+\draw (unet) -- (vae);
+\draw (vae) -- (img);
+\node[box, below=0.4cm of unet, text width=2.6cm, minimum height=0.6cm] (noise) {noise from seed $i$; DPM-Solver++, 20 steps};
+\draw (noise) -- (unet);
+\end{tikzpicture}
+\caption{Generation pipeline. The text embedding is the input varied in the embedding experiment (Section~\ref{sec:emb}).}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Text embedding variants and the BERT adapter}\label{sec:emb}
+To test how much the U-Net depends on its text encoder, we keep the U-Net, sampler, seeds and guidance fixed and replace only the embedding $c$ in~\eqref{eq:cfg} (the unconditional branch uses the same variant on the empty caption): the CLIP last layer (default); the CLIP penultimate layer passed through CLIP's final layer norm; the CLIP end-of-text (sentence) vector copied to every token position after the start token; the last layer of BERT-base, padded to 77 tokens; and BERT followed by a trained adapter.
+
+The adapter is a 4-layer Transformer decoder ($d=768$, 8 heads, 39.0M parameters) whose 77 learned queries cross-attend to BERT's token states. It is trained to predict the CLIP embedding of the same caption with mean squared error on per-dimension standardized targets, using about 19,000 COCO captions that exclude all captions of the 1,000 prompt images (1,000 captions of 200 further images held out), for 15 epochs with AdamW (learning rate $3{\cdot}10^{-4}$, batch 128). BERT, CLIP and the U-Net stay frozen, and the adapter never sees an image.
+
+\subsection{Metrics}
+Each image passes once through Inception-v3, CLIP ViT-L/14 and OWLv2, and the features are cached.
+
+\textbf{Realism.} FID is computed from 2,048-dimensional Inception features against the 4,000 reference photos; our implementation matches torchmetrics to four decimal places. KID uses the cubic polynomial kernel over 100 subsets of 100 images (reported $\times 1000$). Inception Score uses 10 splits.
+
+\textbf{Alignment.} CLIP score is $100\cdot\max(\cos(\text{image},\text{caption}),0)$ with ViT-L/14. For object recall, a dictionary of the 80 COCO category names, synonyms and plurals maps each caption to the categories it names (e.g. ``man'' and ``skier'' map to \emph{person}). OWLv2 scores every image against ``a photo of a \{category\}'', and an object is present when its best box score is at least 0.15. Recall is the fraction of named objects found, averaged over captions that name at least one object. The threshold was fixed on real photos before any generated image was scored: with the photo's own caption the detector finds 0.935 of the named objects, with another photo's caption 0.163.
+
+\textbf{Sample size.} Generating the 10,000 to 30,000 images used in published FID comparisons would take about 26 T4 hours per configuration, so we work with 300 to 1,000 images and compare FID only at equal $n$, next to the real-photo row at the same $n$. On real photos, FID falls from 179 at $n=100$ to 43 at $n=1{,}000$, while the gap between SD v1.5 and real photos is stable from $n=300$ (8.3 to 11.0), and KID shows a constant gap of about $5\times10^{-3}$ at every $n$. The ranking of the guidance scales is the same at $n=300$ and $n=500$ (Spearman $\rho=0.94$); FID differences below about 1.5 at $n=300$ or 1 at $n=500$ are not resolved, which is the spread between random subsets. Paired comparisons over the same captions are reported as mean $\pm$ 95\% confidence interval.
+
+\section{Experimental Setup}
+
+\begin{table}[t]
+\caption{Experiments. All use DPM-Solver++ with 20 steps; the default configuration (SD v1.5, $w=7.5$) is generated once and reused.}
+\label{tab:exp}
+\centering
+\footnotesize
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Experiment & Setting varied & Captions & New images\\
+\midrule
+1. Default & none (SD v1.5, $w=7.5$) & 1,000 & 1,000\\
+2. Guidance & $w\in\{1,2,3,5,7.5,10\}$ & 500 & 2,500\\
+3. Embedding & 5 text embeddings & 300 & 1,200\\
+4. Models & SD v1.4, v1.5, v2.1-base & 500 & 1,000\\
+\midrule
+Total & & & 5,700\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:exp} lists the four experiments. An earlier exploratory stage on 1,232 images had compared six schedulers (DDIM, PNDM, Euler, Euler ancestral, DDPM, DPM-Solver++) at 10, 25 and 50 steps and four noise-schedule spacings: none changed CLIP score measurably, and DPM-Solver++ at 25 steps was within 12/255 of its 50-step image, which is why we fix DPM-Solver++ with 20 steps. SD v1.4 and v1.5 share architecture and text encoder and differ in fine-tuning length; SD v2.1-base has a new U-Net trained with OpenCLIP ViT-H/14. The models are loaded from Hugging Face Diffusers. The safety checker is disabled for the COCO experiments because it replaces some harmless images with black squares, which would also distort FID. The evaluation took about 5 GPU hours.
+
+\section{Results}
+
+\subsection{Default configuration against real photos}
+
+\begin{table}[t]
+\caption{SD v1.5 ($w=7.5$) against the photos of the same 1,000 captions. Recall$_2$: captions naming two or more objects.}
+\label{tab:main}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Images & FID$\downarrow$ & KID$\downarrow$ & IS$\uparrow$ & CLIP$\uparrow$ & Recall$\uparrow$ & Recall$_2\uparrow$\\
+\midrule
+Real photos & 42.96 & 0.00 & 23.53 & 25.67 & 0.935 & 0.897\\
+SD v1.5 & 53.91 & 5.74 & 22.32 & 26.76 & 0.896 & 0.858\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main} compares SD v1.5 with the real photos of the same captions. KID is $5.7\times10^{-3}$ above the real photos, several standard deviations above zero, so the generated images are measurably different from COCO: they are more centred, closer, brighter and more saturated (mean saturation 0.349 against 0.322), closer to stock photography than to cluttered everyday snapshots. Paired over the same captions, the generated image has a \emph{higher} CLIP score than the real photo ($+1.09\pm0.24$) but a lower object recall ($-0.039\pm0.020$); 83\% of the generated images contain every named object, against 88\% of the photos. The largest per-category drops are car (0.60 against 0.84), bicycle (0.67 against 1.00), toilet, clock and chair, objects that captions mention as part of the scene rather than as the subject.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{main_failures.png}
+\caption{Multi-object captions with the lowest object recall for SD v1.5 among those whose real photo shows every object. Top: real photo; bottom: generated image. Green: objects the detector finds; red: missed.}
+\label{fig:failures}
+\end{figure*}
+
+Fig.~\ref{fig:failures} shows the captions with the lowest recall. The errors fall into four kinds: a secondary object is left out (a bicycle lane without bicycles, a bus without a car, an office without phones); an object is replaced by a related one (caps and gloves in a dugout become folded jerseys); the viewpoint is reinterpreted (``a man taking a picture of food'' is drawn from his point of view, showing only hands and a phone); and counts are wrong (two children become three). The first image is a detector miss: the children are visible but not found, which is why we always read recall next to the real-photo row.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{main_clip_vs_objects.png}
+\caption{CLIP score of SD v1.5 images by the fraction of the caption's objects found (captions naming two or more objects).}
+\label{fig:clipobj}
+\end{figure}
+
+CLIP score does not flag these errors (Fig.~\ref{fig:clipobj}). For captions with two or more objects, the median CLIP score is 25.5 when half of the objects are found and 27.1 when all are, the interquartile ranges overlap almost completely, and no threshold separates the two groups.
+
+\subsection{Guidance scale}
+
+\begin{table}[t]
+\caption{Guidance sweep, 500 captions. $\Delta$: paired difference from $w=7.5$ (95\% CI).}
+\label{tab:guid}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$w$ & FID$\downarrow$ & KID$\downarrow$ & CLIP$\uparrow$ & Recall$\uparrow$ & $\Delta$CLIP & $\Delta$Recall\\
+\midrule
+Real & 73.70 & $-0.12$ & 25.75 & 0.933 & & \\
+1 & 97.08 & 13.15 & 21.92 & 0.806 & $-4.85\pm0.39$ & $-0.085\pm0.033$\\
+2 & 81.40 & \textbf{1.52} & 25.25 & 0.865 & $-1.51\pm0.27$ & $-0.027\pm0.025$\\
+3 & \textbf{79.89} & 2.01 & 25.96 & 0.886 & $-0.80\pm0.23$ & $-0.006\pm0.022$\\
+5 & 81.03 & 3.95 & 26.53 & \textbf{0.903} & $-0.24\pm0.18$ & $+0.011\pm0.017$\\
+7.5 & 84.09 & 5.59 & 26.76 & 0.892 & 0 & 0\\
+10 & 85.58 & 6.45 & \textbf{26.88} & 0.900 & $+0.12\pm0.15$ & $+0.009\pm0.017$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{guidance_grid_short.png}
+\caption{Two captions, each with the same seed at every guidance scale (SD v1.5, DPM-Solver++ 20 steps).}
+\label{fig:guidgrid}
+\end{figure*}
+
+Table~\ref{tab:guid} and Fig.~\ref{fig:guidgrid} show the guidance sweep. Without guidance ($w=1$) every metric is worst: the images are blurred, cluttered collages in which the subject is hard to find. FID is lowest at $w=3$ and KID at $w=2$ to 3, and both rise steadily above that. CLIP score increases with every step of $w$, but the gains shrink from $+3.3$ between $w=1$ and 2 to $+0.1$ (not significant) between 7.5 and 10. Object recall rises up to $w=5$ and is flat afterwards. Higher scales mainly add contrast and saturation (mean saturation 0.24 at $w=1$, 0.35 at 7.5 and 0.38 at 10, against 0.33 for real photos). This is the realism-alignment trade-off of classifier-free guidance~\cite{ho2022}: $w=3$ to 5 is the best compromise on our metrics, and at $w=5$ CLIP score and recall are within 0.24 and 0.011 of $w=7.5$ while FID is 3 points lower. FID does not separate $w=3$ from $w=5$ at this sample size.
+
+\subsection{Text embedding}
+
+\begin{table}[t]
+\caption{Text embedding given to the SD v1.5 U-Net, 300 captions. Cos: mean token cosine similarity to the default CLIP embedding.}
+\label{tab:emb}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Embedding & Cos & FID$\downarrow$ & KID$\downarrow$ & CLIP$\uparrow$ & Recall$\uparrow$\\
+\midrule
+Real photos & & 103.03 & 0.03 & 25.84 & 0.933\\
+CLIP last layer & 1.000 & 110.53 & 5.89 & \textbf{26.86} & 0.899\\
+CLIP penultimate & 0.824 & 110.49 & 5.81 & 26.13 & \textbf{0.906}\\
+CLIP sentence vector & 0.802 & 116.33 & 6.86 & 25.09 & 0.865\\
+BERT, no adapter & 0.003 & 182.52 & 35.91 & 9.09 & 0.092\\
+BERT + adapter & 0.841 & \textbf{109.59} & \textbf{4.99} & 23.56 & 0.871\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{embedding_grid_short.png}
+\caption{Two captions, each with the same seed and each text embedding given to the SD v1.5 U-Net.}
+\label{fig:embgrid}
+\end{figure*}
+
+Table~\ref{tab:emb} and Fig.~\ref{fig:embgrid} show that the U-Net depends on the embedding space it was trained on. Raw BERT embeddings have the right width but almost zero similarity to CLIP's, and the U-Net ignores the caption: the images are posters with garbled lettering and abstract patterns, CLIP score (9.1) equals that of a real photo paired with a random caption (8.7), and object recall (0.09) is below the detector's false-positive level. The adapter reaches a cosine similarity of 0.848 to CLIP on held-out captions after 15 minutes of training and brings FID and KID to the level of the default embedding, with object recall not significantly lower ($-0.028\pm0.034$). CLIP score stays 3.3 points lower: the adapter keeps the scene and main subject but loses details of the caption, such as the bananas of the banana split, and in Fig.~\ref{fig:embgrid} it does not draw the woman as the caption describes her. Among the CLIP variants, the penultimate layer changes the images but not their quality, while the sentence vector alone costs 5.8 FID and lowers recall for two or more objects from 0.851 to 0.791: the U-Net uses the per-token embeddings to place individual objects.
+
+\subsection{Model comparison}
+
+\begin{table}[t]
+\caption{Three models with the same 500 captions, seeds and sampler. $\Delta$Recall: paired difference from SD v1.5.}
+\label{tab:models}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Model & FID$\downarrow$ & KID$\downarrow$ & CLIP$\uparrow$ & Recall$\uparrow$ & $\Delta$Recall & s/img\\
+\midrule
+Real photos & 73.70 & $-0.12$ & 25.75 & 0.933 & & \\
+SD v1.4 & 83.67 & 5.88 & 26.68 & 0.882 & $-0.009\pm0.020$ & 3.10\\
+SD v1.5 & 84.09 & 5.59 & \textbf{26.76} & 0.892 & 0 & 3.12\\
+SD v2.1-base & 84.99 & 6.20 & 26.35 & \textbf{0.940} & $+0.048\pm0.023$ & \textbf{2.84}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{gallery_models.png}
+\caption{Gallery: captions for which SD v2.1-base draws every named object and SD v1.5 does not. Same caption and seed for each model, next to the real photo; green: objects found, red: missed.}
+\label{fig:modgrid}
+\end{figure*}
+
+The three models are equally realistic at this sample size: their FIDs lie within 1.3 of each other, close to the subset spread, and their KIDs overlap (Table~\ref{tab:models}). SD v1.4 and v1.5 often produce the same composition from the same seed (Fig.~\ref{fig:modgrid}, cat on a television). SD v2.1-base finds the named objects most often, 0.940 or as often as in the real photos, with broad gains (person 0.93 against 0.86, clock 1.00 against 0.69) and 9\% faster sampling. Its CLIP score is nevertheless slightly lower ($-0.41\pm0.25$). A likely reason is that SD v1.x is conditioned on the same CLIP ViT-L/14 encoder that computes CLIP score, which can favour its images. Fig.~\ref{fig:modgrid} also shows a limit of the detector: the people on the pavement in the SD v1.5 bus image are visible but not found.
+
+\subsection{Curated gallery}
+
+The gallery (Figs.~\ref{fig:showcase} and~\ref{fig:modgrid}, and 82 images in total in the repository) was selected automatically from the per-image scores, so the examples are not hand-picked. The first part takes, for SD v1.5 and SD v2.1-base, the captions with the highest CLIP score among those that name at least two objects and have every object found, with at most one caption per main object. The comparison rows take captions where one setting finds every object and another does not, and the failure set takes the lowest object recall among captions whose real photo shows every object. At its best, SD v1.5 draws clean, well-lit and correctly composed scenes with several objects and attributes (``a brown dog standing on a wooden bench near a lemon tree''); the same images also show the stock-photo look that separates them from COCO in KID. Attributes are not always kept even when every object is found: the horse next to the woman with green hair is white rather than brown and white, and in ``a yellow truck near a jumbo jet'' the yellow colour moves from the truck to the jet.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{gallery_showcase.png}
+\caption{Gallery: multi-object captions with every named object found and the highest CLIP score, at most one per main object. Top two rows: SD v1.5; bottom row: SD v2.1-base ($w=7.5$, DPM-Solver++ 20 steps).}
+\label{fig:showcase}
+\end{figure*}
+
+\section{Discussion}
+
+\textbf{Global and per-object alignment disagree.} Generated images beat the real photos on CLIP score yet miss more objects, CLIP score barely changes when objects are dropped, and it ranks SD v2.1-base below SD v1.5 although v2.1 draws more of the named objects. A global image-text similarity rewards an image that looks like the caption as a whole; it does not check that each part is present. Per-object checks, as in GenEval~\cite{ghosh2023}, are needed whenever captions name several objects or models use different text encoders.
+
+\textbf{Guidance matters more than the model.} Across $w=1$ to 10, CLIP score spans 5 points and FID 17, while the three models are within 0.4 CLIP and 1.3 FID. The guidance scale is therefore the first setting to tune, and the usual default of 7.5 lies past the point where alignment stops improving.
+
+\textbf{The text encoder must match the U-Net.} A Transformer encoder of the right width is not enough, as raw BERT shows. A mapping into CLIP's space, learned from text alone, restores most of the quality, which suggests that encoders could be swapped cheaply, but fine attributes are lost. An encoder trained together with its U-Net (OpenCLIP in SD v2.1-base) gives the best object-level alignment.
+
+\textbf{Limitations.} FID at 300 to 1,000 images is only comparable within our study and cannot resolve differences of about one point. The detector misses some objects (6.5\% on real photos) and only covers the 80 COCO categories, so attributes, relations and counts are judged only qualitatively. We used one sampler configuration, 512-pixel images and a single run per setting.
+
+\section{Ethical Reflection}
+
+\textbf{Data and representation.} COCO photos come mostly from certain regions and groups of people, and SD was trained on web-scraped LAION data~\cite{schuhmann2022}, which contains social stereotypes that text-to-image models reproduce and can amplify~\cite{bianchi2023,luccioni2023}. Our results describe how well the models depict COCO-like everyday scenes and say nothing about fairness across groups; we did not measure demographic bias, which is a limitation of this study.
+
+\textbf{Misuse and disclosure.} The same realism that our metrics reward makes such models usable for deepfakes, misinformation and non-consensual imagery. Generated images should be labelled as generated. We disabled the safety checker only for the COCO experiments, where its false positives would have distorted the metrics, and kept it on in the live demonstration, where prompts are typed freely.
+
+\textbf{Consent and copyright.} The training images of SD were collected without the consent of their creators, and imitating the style of living artists raises open legal and ethical questions. We used the models only on COCO captions and our own prompts.
+
+\textbf{Resources.} We did not train or fine-tune any diffusion model; the evaluation used about 5 GPU hours on one T4, and all code, prompts, seeds and per-image scores are public, so the results can be checked without generating the images again.
+
+\section{Conclusion}
+
+We built a reproducible pipeline that generates images from COCO captions with pre-trained Stable Diffusion models and evaluates them for realism and for alignment both globally and per object. We draw five conclusions. Alignment must be measured per object, because CLIP score rewards the overall look and misses dropped objects. Guidance is the most important setting, and $w=3$ to 5 balances realism and alignment better than 7.5. The U-Net only understands the embedding space it was trained on, but a small adapter trained on text alone can bridge another Transformer encoder to it. A text encoder trained together with its U-Net, as in SD v2.1-base, gives the best object-level alignment. And FID on a few hundred images is meaningful only next to a real-photo baseline at the same sample size. Future work could extend the per-object check to attributes, counts and spatial relations, and measure demographic bias with the same pipeline.
+
+\section*{Code Availability}
+Code, configuration, results and notebooks: \url{https://github.com/anshuman-dataverse/text-to-image-generation}.
+
+\begin{thebibliography}{00}
+\bibitem{vaswani2017} A. Vaswani \emph{et al.}, ``Attention is all you need,'' in \emph{Proc. NeurIPS}, 2017.
+\bibitem{ho2020} J. Ho, A. Jain, and P. Abbeel, ``Denoising diffusion probabilistic models,'' in \emph{Proc. NeurIPS}, 2020.
+\bibitem{rombach2022} R. Rombach, A. Blattmann, D. Lorenz, P. Esser, and B. Ommer, ``High-resolution image synthesis with latent diffusion models,'' in \emph{Proc. CVPR}, 2022.
+\bibitem{lin2014} T.-Y. Lin \emph{et al.}, ``Microsoft COCO: Common objects in context,'' in \emph{Proc. ECCV}, 2014.
+\bibitem{lu2022} C. Lu, Y. Zhou, F. Bao, J. Chen, C. Li, and J. Zhu, ``DPM-Solver++: Fast solver for guided sampling of diffusion probabilistic models,'' arXiv:2211.01095, 2022.
+\bibitem{radford2021} A. Radford \emph{et al.}, ``Learning transferable visual models from natural language supervision,'' in \emph{Proc. ICML}, 2021.
+\bibitem{cherti2023} M. Cherti \emph{et al.}, ``Reproducible scaling laws for contrastive language-image learning,'' in \emph{Proc. CVPR}, 2023.
+\bibitem{schuhmann2022} C. Schuhmann \emph{et al.}, ``LAION-5B: An open large-scale dataset for training next generation image-text models,'' in \emph{Proc. NeurIPS Datasets and Benchmarks}, 2022.
+\bibitem{saharia2022} C. Saharia \emph{et al.}, ``Photorealistic text-to-image diffusion models with deep language understanding,'' in \emph{Proc. NeurIPS}, 2022.
+\bibitem{devlin2019} J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, ``BERT: Pre-training of deep bidirectional Transformers for language understanding,'' in \emph{Proc. NAACL}, 2019.
+\bibitem{ho2022} J. Ho and T. Salimans, ``Classifier-free diffusion guidance,'' arXiv:2207.12598, 2022.
+\bibitem{nichol2022} A. Nichol \emph{et al.}, ``GLIDE: Towards photorealistic image generation and editing with text-guided diffusion models,'' in \emph{Proc. ICML}, 2022.
+\bibitem{ramesh2022} A. Ramesh, P. Dhariwal, A. Nichol, C. Chu, and M. Chen, ``Hierarchical text-conditional image generation with CLIP latents,'' arXiv:2204.06125, 2022.
+\bibitem{heusel2017} M. Heusel, H. Ramsauer, T. Unterthiner, B. Nessler, and S. Hochreiter, ``GANs trained by a two time-scale update rule converge to a local Nash equilibrium,'' in \emph{Proc. NeurIPS}, 2017.
+\bibitem{binkowski2018} M. Bi\'nkowski, D. J. Sutherland, M. Arbel, and A. Gretton, ``Demystifying MMD GANs,'' in \emph{Proc. ICLR}, 2018.
+\bibitem{salimans2016} T. Salimans \emph{et al.}, ``Improved techniques for training GANs,'' in \emph{Proc. NeurIPS}, 2016.
+\bibitem{chong2020} M. J. Chong and D. Forsyth, ``Effectively unbiased FID and Inception Score and where to find them,'' in \emph{Proc. CVPR}, 2020.
+\bibitem{hessel2021} J. Hessel, A. Holtzman, M. Forbes, R. Le Bras, and Y. Choi, ``CLIPScore: A reference-free evaluation metric for image captioning,'' in \emph{Proc. EMNLP}, 2021.
+\bibitem{ghosh2023} D. Ghosh, H. Hajishirzi, and L. Schmidt, ``GenEval: An object-focused framework for evaluating text-to-image alignment,'' in \emph{Proc. NeurIPS Datasets and Benchmarks}, 2023.
+\bibitem{huang2023} K. Huang, K. Sun, E. Xie, Z. Li, and X. Liu, ``T2I-CompBench: A comprehensive benchmark for open-world compositional text-to-image generation,'' in \emph{Proc. NeurIPS Datasets and Benchmarks}, 2023.
+\bibitem{hu2023} Y. Hu \emph{et al.}, ``TIFA: Accurate and interpretable text-to-image faithfulness evaluation with question answering,'' in \emph{Proc. ICCV}, 2023.
+\bibitem{minderer2023} M. Minderer, A. Gritsenko, and N. Houlsby, ``Scaling open-vocabulary object detection,'' in \emph{Proc. NeurIPS}, 2023.
+\bibitem{bianchi2023} F. Bianchi \emph{et al.}, ``Easily accessible text-to-image generation amplifies demographic stereotypes at large scale,'' in \emph{Proc. ACM FAccT}, 2023.
+\bibitem{luccioni2023} A. S. Luccioni, C. Akiki, M. Mitchell, and Y. Jernite, ``Stable bias: Evaluating societal representations in diffusion models,'' in \emph{Proc. NeurIPS Datasets and Benchmarks}, 2023.
+\end{thebibliography}
+
+\end{document}

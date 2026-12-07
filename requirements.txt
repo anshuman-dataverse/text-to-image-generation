@@ -13,3 +13,5 @@ matplotlib
 torchmetrics[image]>=1.4   # FID, KID and IS (Inception-v3 from torch-fidelity)
 torch-fidelity
 scipy
+# Final (web demo)
+gradio>=4.44
