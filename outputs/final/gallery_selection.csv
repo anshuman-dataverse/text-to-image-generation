@@ -1,0 +1,83 @@
+section,set,file,idx,caption,clip_score,found,missed,photo
+showcase,sd15_w7.5,0194.png,194,Young servicemen and servicewomen stand next to a blue bus with luggage.,36.194,bus;suitcase,,000000449432.jpg
+showcase,sd15_w7.5,0955.png,955,A small dog sitting on top of a truck.,34.907,truck;dog,,000000474164.jpg
+showcase,sd15_w7.5,0021.png,21,A woman with green hair standing beside a brow and white horse.,34.525,person;horse,,000000353051.jpg
+showcase,sd15_w7.5,0441.png,441,Grey color cat standing on hood of car in garage.,33.691,car;cat,,000000010363.jpg
+showcase,sd15_w7.5,0472.png,472,A brown dog standing on a wooden bench near a lemon tree.,33.596,bench;dog,,000000029393.jpg
+showcase,sd15_w7.5,0876.png,876,A cat sitting on top of a metallic refrigerator freezer.,32.702,cat;refrigerator,,000000243344.jpg
+showcase,sd15_w7.5,0730.png,730,"A stuffed bear, a keyboard, an iPod and microphone.",32.691,bear;keyboard,,000000042889.jpg
+showcase,sd15_w7.5,0990.png,990,A white room with a large window and a glass dining table and white chairs.,31.682,chair;dining table,,000000572678.jpg
+showcase,sd15_w7.5,0515.png,515,A black and tan dog sits in an easy chair near a window with a polka dot shade.,31.601,dog;chair,,000000367082.jpg
+showcase,sd15_w7.5,0112.png,112,A bike on lamppost next to a red and white bus.,30.818,bicycle;bus,,000000476704.jpg
+showcase,sd15_w7.5,0313.png,313,A metal bowl filled with orange slices on a table.,30.722,bowl;dining table,,000000523100.jpg
+showcase,sd15_w7.5,0046.png,46,A living room painted red with black couches and coffee tables.,30.703,couch;dining table,,000000031735.jpg
+showcase_sd21,sd21_w7.5,0055.png,55,A nerdy young man in a baseball cap and leopard print bathrobe stands next to a bed.,35.893,person;bed,,000000170191.jpg
+showcase_sd21,sd21_w7.5,0446.png,446,A yellow tabby cat is shown smelling a keyboard.,34.339,cat;keyboard,,000000245576.jpg
+showcase_sd21,sd21_w7.5,0008.png,8,Ornate cup and saucer clock displayed against red background.,33.566,cup;clock,,000000256407.jpg
+showcase_sd21,sd21_w7.5,0150.png,150,A brown horse stands over a light colored dog.,31.153,dog;horse,,000000049269.jpg
+showcase_sd21,sd21_w7.5,0187.png,187,A yellow truck is parked on grass near a jumbo jet on display.,30.999,airplane;truck,,000000272049.jpg
+showcase_sd21,sd21_w7.5,0159.png,159,A bird is sitting on a railing next to a potted plant.,30.89,bird;potted plant,,000000464251.jpg
+guidance,sd15_w1,0109.png,109,A man in a wet suit riding on a surfboard with a dog.,17.206,person;surfboard,dog,000000490171.jpg
+guidance,sd15_w1,0316.png,316,A dog pants next to a bowl of water on the ground.,12.966,,dog;bowl,000000205834.jpg
+guidance,sd15_w1,0212.png,212,Cat in front of a laptop looking up from the screen.,15.789,,cat;laptop,000000574315.jpg
+guidance,sd15_w1,0257.png,257,Living room featuring a couch and coffee table.,11.991,dining table,couch,000000546325.jpg
+guidance,sd15_w2,0109.png,109,A man in a wet suit riding on a surfboard with a dog.,26.404,person;dog;surfboard,,000000490171.jpg
+guidance,sd15_w2,0316.png,316,A dog pants next to a bowl of water on the ground.,22.933,dog,bowl,000000205834.jpg
+guidance,sd15_w2,0212.png,212,Cat in front of a laptop looking up from the screen.,28.42,cat;laptop,,000000574315.jpg
+guidance,sd15_w2,0257.png,257,Living room featuring a couch and coffee table.,21.117,couch;dining table,,000000546325.jpg
+guidance,sd15_w3,0109.png,109,A man in a wet suit riding on a surfboard with a dog.,31.217,person;dog;surfboard,,000000490171.jpg
+guidance,sd15_w3,0316.png,316,A dog pants next to a bowl of water on the ground.,27.039,dog,bowl,000000205834.jpg
+guidance,sd15_w3,0212.png,212,Cat in front of a laptop looking up from the screen.,28.503,cat;laptop,,000000574315.jpg
+guidance,sd15_w3,0257.png,257,Living room featuring a couch and coffee table.,21.19,couch;dining table,,000000546325.jpg
+guidance,sd15_w5,0109.png,109,A man in a wet suit riding on a surfboard with a dog.,31.593,person;dog;surfboard,,000000490171.jpg
+guidance,sd15_w5,0316.png,316,A dog pants next to a bowl of water on the ground.,25.296,dog;bowl,,000000205834.jpg
+guidance,sd15_w5,0212.png,212,Cat in front of a laptop looking up from the screen.,24.095,cat;laptop,,000000574315.jpg
+guidance,sd15_w5,0257.png,257,Living room featuring a couch and coffee table.,21.62,couch;dining table,,000000546325.jpg
+guidance,sd15_w7.5,0109.png,109,A man in a wet suit riding on a surfboard with a dog.,33.26,person;surfboard,dog,000000490171.jpg
+guidance,sd15_w7.5,0316.png,316,A dog pants next to a bowl of water on the ground.,24.412,dog;bowl,,000000205834.jpg
+guidance,sd15_w7.5,0212.png,212,Cat in front of a laptop looking up from the screen.,25.977,cat;laptop,,000000574315.jpg
+guidance,sd15_w7.5,0257.png,257,Living room featuring a couch and coffee table.,20.894,couch;dining table,,000000546325.jpg
+guidance,sd15_w10,0109.png,109,A man in a wet suit riding on a surfboard with a dog.,24.894,person;surfboard,dog,000000490171.jpg
+guidance,sd15_w10,0316.png,316,A dog pants next to a bowl of water on the ground.,26.032,dog;bowl,,000000205834.jpg
+guidance,sd15_w10,0212.png,212,Cat in front of a laptop looking up from the screen.,24.769,cat;laptop,,000000574315.jpg
+guidance,sd15_w10,0257.png,257,Living room featuring a couch and coffee table.,23.014,couch;dining table,,000000546325.jpg
+embedding,sd15_w7.5,0082.png,82,A plush giraffe is posed to look out a window.,31.021,giraffe,,000000442661.jpg
+embedding,sd15_w7.5,0186.png,186,A dog on a baseball field playing with a baseball bat.,29.36,dog;baseball bat,,000000292330.jpg
+embedding,sd15_w7.5,0013.png,13,A girl is skate boarding on a short skateboard.,31.053,person;skateboard,,000000489924.jpg
+embedding,sd15_w7.5,0169.png,169,A orange calico cat on top of a vehicle.,35.37,cat,,000000530099.jpg
+embedding,sd15_emb_clip_penultimate,0082.png,82,A plush giraffe is posed to look out a window.,34.178,giraffe,,000000442661.jpg
+embedding,sd15_emb_clip_penultimate,0186.png,186,A dog on a baseball field playing with a baseball bat.,25.496,dog;baseball bat,,000000292330.jpg
+embedding,sd15_emb_clip_penultimate,0013.png,13,A girl is skate boarding on a short skateboard.,28.638,person;skateboard,,000000489924.jpg
+embedding,sd15_emb_clip_penultimate,0169.png,169,A orange calico cat on top of a vehicle.,32.526,cat,,000000530099.jpg
+embedding,sd15_emb_clip_pooled,0082.png,82,A plush giraffe is posed to look out a window.,25.57,giraffe,,000000442661.jpg
+embedding,sd15_emb_clip_pooled,0186.png,186,A dog on a baseball field playing with a baseball bat.,30.343,dog;baseball bat,,000000292330.jpg
+embedding,sd15_emb_clip_pooled,0013.png,13,A girl is skate boarding on a short skateboard.,26.858,person,skateboard,000000489924.jpg
+embedding,sd15_emb_clip_pooled,0169.png,169,A orange calico cat on top of a vehicle.,34.012,cat,,000000530099.jpg
+embedding,sd15_emb_bert_raw,0082.png,82,A plush giraffe is posed to look out a window.,14.439,,giraffe,000000442661.jpg
+embedding,sd15_emb_bert_raw,0186.png,186,A dog on a baseball field playing with a baseball bat.,6.96,,dog;baseball bat,000000292330.jpg
+embedding,sd15_emb_bert_raw,0013.png,13,A girl is skate boarding on a short skateboard.,11.809,,person;skateboard,000000489924.jpg
+embedding,sd15_emb_bert_raw,0169.png,169,A orange calico cat on top of a vehicle.,7.09,,cat,000000530099.jpg
+embedding,sd15_emb_bert_adapter,0082.png,82,A plush giraffe is posed to look out a window.,34.793,giraffe,,000000442661.jpg
+embedding,sd15_emb_bert_adapter,0186.png,186,A dog on a baseball field playing with a baseball bat.,32.05,dog;baseball bat,,000000292330.jpg
+embedding,sd15_emb_bert_adapter,0013.png,13,A girl is skate boarding on a short skateboard.,30.869,person;skateboard,,000000489924.jpg
+embedding,sd15_emb_bert_adapter,0169.png,169,A orange calico cat on top of a vehicle.,30.809,cat,,000000530099.jpg
+models,sd14_w7.5,0016.png,16,"The bathroom has a wall sink, medicine cabinet, toothbrush holder, and bare walls.",24.957,sink;toothbrush,,000000051598.jpg
+models,sd14_w7.5,0051.png,51,A bus full of people drives down a city street.,23.85,bus,person,000000497867.jpg
+models,sd14_w7.5,0102.png,102,A cat is relaxing on top of an old television.,31.572,cat;tv,,000000357941.jpg
+models,sd14_w7.5,0168.png,168,A group of cows walking in front of several cars.,28.101,cow,car,000000356612.jpg
+models,sd15_w7.5,0016.png,16,"The bathroom has a wall sink, medicine cabinet, toothbrush holder, and bare walls.",23.38,sink,toothbrush,000000051598.jpg
+models,sd15_w7.5,0051.png,51,A bus full of people drives down a city street.,24.452,bus,person,000000497867.jpg
+models,sd15_w7.5,0102.png,102,A cat is relaxing on top of an old television.,30.131,cat,tv,000000357941.jpg
+models,sd15_w7.5,0168.png,168,A group of cows walking in front of several cars.,26.474,cow,car,000000356612.jpg
+models,sd21_w7.5,0016.png,16,"The bathroom has a wall sink, medicine cabinet, toothbrush holder, and bare walls.",23.155,sink;toothbrush,,000000051598.jpg
+models,sd21_w7.5,0051.png,51,A bus full of people drives down a city street.,24.136,person;bus,,000000497867.jpg
+models,sd21_w7.5,0102.png,102,A cat is relaxing on top of an old television.,29.112,cat;tv,,000000357941.jpg
+models,sd21_w7.5,0168.png,168,A group of cows walking in front of several cars.,29.434,car;cow,,000000356612.jpg
+failures,sd15_w7.5,0878.png,878,Two children smiling on top of luggage in parking lot.,21.59,,person;suitcase,000000055150.jpg
+failures,sd15_w7.5,0303.png,303,A rode that has car and bicycle lane that cars are driving on the left side of the road.,22.886,,bicycle;car,000000093154.jpg
+failures,sd15_w7.5,0907.png,907,An office chair at a desk filled with computers and phones.,19.499,chair,cell phone,000000516916.jpg
+failures,sd15_w7.5,0304.png,304,On the road a bus and a car are going.,21.339,bus,car,000000315187.jpg
+failures,sd15_w7.5,0465.png,465,Some pots and pans a clock a sink and some cabinets.,22.063,sink,clock,000000156278.jpg
+failures,sd15_w7.5,0324.png,324,A couple of carrots sit next to a spoon.,22.419,carrot,spoon,000000196009.jpg
+failures,sd15_w7.5,0174.png,174,Cows in a field being rounded up by a herding dog.,23.277,cow,dog,000000329447.jpg
+failures,sd15_w7.5,0834.png,834,A pregnant zebra eating grass close to two elephants.,23.663,zebra,elephant,000000379533.jpg
