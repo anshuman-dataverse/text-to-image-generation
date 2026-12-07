@@ -217,7 +217,7 @@ Locally: `python scripts/milestone3/02_main_eval.py` (and the others). `--n` set
 1. CLIP score rewards the overall look of an image but does not catch dropped objects, so alignment has to be checked object by object.
 2. Guidance is the setting that matters most. w = 3 to 5 balances realism and alignment better than the common default of 7.5.
 3. The U-Net only works with the text-embedding space it was trained on. Raw BERT embeddings fail, while a small adapter trained on text alone recovers most of the quality.
-4. SD v2.1-base, whose text encoder was trained with its U-Net, draws the named objects as often as they appear in real photos.
+4. SD v2.1-base, with its larger OpenCLIP text encoder, draws the named objects as often as they appear in real photos.
 
 **Gallery:** [`docs/final/Gallery.md`](docs/final/Gallery.md) shows 82 generated images, picked automatically from the Milestone 3 per-image scores (`scripts/final/01_select_gallery.py`):
 

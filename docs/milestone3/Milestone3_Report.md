@@ -117,7 +117,7 @@ Experiment 4 runs three pre-trained models with the same 500 captions, seeds, sa
 | SD v1.5 | `stable-diffusion-v1-5/stable-diffusion-v1-5` | CLIP ViT-L/14 | the model used everywhere else |
 | SD v2.1-base | `sd2-community/stable-diffusion-2-1-base` (mirror of `stabilityai/stable-diffusion-2-1-base`) | OpenCLIP ViT-H/14 (1024-d) | new text encoder, U-Net trained from scratch on a filtered LAION subset |
 
-SD v2.1-base also extends the embedding experiment: it is the only model with a different text encoder that was trained together with its U-Net.
+SD v2.1-base also extends the embedding experiment: it is the only model with a different text encoder, the larger OpenCLIP ViT-H/14, with a U-Net trained on it from scratch.
 
 ## 3. Results
 
@@ -310,7 +310,7 @@ Table 6. Every image set scored on the same first 300 captions, so that all rows
 3. **CLIP score alone is not enough.** It does not separate images that drop an object from images that do not, and it ranks SD v2.1-base below SD v1.5 although SD v2.1-base finds more objects.
 4. **Guidance.** Realism is best at w = 2 to 3, alignment levels off at w = 5, and w = 7.5 to 10 mainly adds contrast and saturation. w = 3 to 5 is the best compromise on our metrics.
 5. **Embedding.** The U-Net only works with embeddings in the space it was trained on. Raw BERT fails completely. A 39M-parameter adapter trained on text alone recovers the realism and most of the object recall, but not the fine details of the caption.
-6. **Models.** The three models are equally realistic at this n. SD v2.1-base, whose OpenCLIP encoder was trained with its U-Net, has the best object recall (0.940, equal to real photos) and is the fastest.
+6. **Models.** The three models are equally realistic at this n. SD v2.1-base, with its larger OpenCLIP encoder, has the best object recall (0.940, equal to real photos) and is the fastest.
 
 ## References
 
