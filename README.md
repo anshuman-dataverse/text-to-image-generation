@@ -2,7 +2,7 @@
 
 **IE 7615, Northeastern University, Fall 2026, Group 1**
 
-Text-to-image generation with a Transformer text encoder (CLIP ViT-L/14) and a latent diffusion model (Stable Diffusion v1.5). We study noise schedulers, sampling steps, classifier-free guidance and text-encoder choice, and evaluate with FID, Inception Score and CLIP score on COCO Captions.
+Text-to-image generation with Transformer text encoders and pre-trained latent diffusion models (Stable Diffusion v1.4, v1.5 and v2.1-base) on COCO captions. We study classifier-free guidance, the text embedding given to the U-Net (CLIP variants, BERT and a trained BERT-to-CLIP adapter), schedulers and sampling steps, and the model version. Images are evaluated for realism with FID, KID and Inception Score against held-out COCO photos, and for prompt alignment with CLIP score and per-object recall from an open-vocabulary detector.
 
 ## Team
 

@@ -9,6 +9,8 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={From Words to Worlds: Evaluating Text-to-Image Generation with Transformer Text Encoders and Latent Diffusion},
+  pdfauthor={Anshuman Singh, Rohan Prakash Krishna Prakash, Sree Ramya Pasala}}
 \graphicspath{{../../outputs/milestone3/figures/}{../../outputs/milestone1/figures/}{../../outputs/final/figures/}}
 
 \begin{document}
@@ -108,7 +110,7 @@ Each image passes once through Inception-v3, CLIP ViT-L/14 and OWLv2, and the fe
 
 \textbf{Alignment.} CLIP score is $100\cdot\max(\cos(\text{image},\text{caption}),0)$ with ViT-L/14. For object recall, a dictionary of the 80 COCO category names, synonyms and plurals maps each caption to the categories it names (e.g. ``man'' and ``skier'' map to \emph{person}). OWLv2 scores every image against ``a photo of a \{category\}'', and an object is present when its best box score is at least 0.15. Recall is the fraction of named objects found, averaged over captions that name at least one object. The threshold was fixed on real photos before any generated image was scored: with the photo's own caption the detector finds 0.935 of the named objects, with another photo's caption 0.163.
 
-\textbf{Sample size.} Generating the 10,000 to 30,000 images used in published FID comparisons would take about 26 T4 hours per configuration, so we work with 300 to 1,000 images and compare FID only at equal $n$, next to the real-photo row at the same $n$. On real photos, FID falls from 179 at $n=100$ to 43 at $n=1{,}000$, while the gap between SD v1.5 and real photos is stable from $n=300$ (8.3 to 11.0), and KID shows a constant gap of about $5\times10^{-3}$ at every $n$. The ranking of the guidance scales is the same at $n=300$ and $n=500$ (Spearman $\rho=0.94$); FID differences below about 1.5 at $n=300$ or 1 at $n=500$ are not resolved, which is the spread between random subsets. Paired comparisons over the same captions are reported as mean $\pm$ 95\% confidence interval.
+\textbf{Sample size.} Generating the 10,000 to 30,000 images used in published FID comparisons would take about 26 T4 hours per configuration, so we work with 300 to 1,000 images and compare FID only at equal $n$, next to the real-photo row at the same $n$. On real photos, FID falls from 179 at $n=100$ to 43 at $n=1{,}000$, while the gap between SD v1.5 and real photos is stable from $n=300$ (8.3 to 11.0), and KID shows a constant gap of about $5\times10^{-3}$ at every $n$. The ranking of the guidance scales is almost the same at $n=300$ and $n=500$ (Spearman $\rho=0.94$, with the same best scale); FID differences below about 1.5 at $n=300$ or 1 at $n=500$ are not resolved, which is the spread between random subsets. Paired comparisons over the same captions are reported as mean $\pm$ 95\% confidence interval.
 
 \section{Experimental Setup}
 
